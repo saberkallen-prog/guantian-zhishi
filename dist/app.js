@@ -68,6 +68,7 @@
     $('#story-meaning').textContent=window.FarmModel.getTermInfo(index).meaning;
     $('#term-read-link').href=`terms.html?term=${index}`;
     $('#term-sun-link').href=`sun.html?term=${index}`;
+    document.getElementById('nav-sky-link').href=`sky.html?term=${index}`;
     $('#stage-label').textContent = term.label;
     $('#rice-label').textContent = term.phase >= 4 && term.phase <= 5 ? '看看稻穗' : term.phase === 6 ? '冬闲稻田' : term.phase < 2 ? '看看田地' : '看看秧苗';
     $('#landscape').setAttribute('aria-label', `${term.name}的江南稻田，${term.label}，作物随节气进度实时变化`);

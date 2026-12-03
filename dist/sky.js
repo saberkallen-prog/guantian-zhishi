@@ -1,0 +1,81 @@
+/* Local Stellarium integration. The rendering engine and catalogues are vendored. */
+(()=>{
+  'use strict';
+  const $=s=>document.querySelector(s),M=window.SkyModel,params=new URLSearchParams(location.search);
+  let term=params.has('term')?Number(params.get('term')):3;if(!Number.isInteger(term)||term<0||term>23)term=3;
+  let stel=null,selected=null,playing=false,last=0,simTime=0,ready=false;
+  $('#date').value=M.termDate(term);$('#time').value=1200;
+  const starButtons=M.stars.map(star=>{const b=document.createElement('button');b.textContent=star.name;b.disabled=true;b.addEventListener('click',()=>focusStar(star));$('#star-buttons').append(b);return b;});
+  function dateValid(){return $('#date').checkValidity()&&Number.isFinite(M.toUTC($('#date').value,$('#time').value));}
+  function reflect(){
+    const city=M.cities[$('#city').value],minutes=Number($('#time').value),clock=`${String(Math.floor(minutes/60)).padStart(2,'0')}:${String(minutes%60).padStart(2,'0')}`;
+    $('#time-output').value=clock;$('#clock-label').textContent=`${$('#date').value} ${clock} · UTC+8`;
+    $('#place-label').textContent=`${city.name} · 北纬${city.lat.toFixed(2)}°`;
+    $('#farm-link').href=term>=0?`index.html?term=${term}`:'index.html';$('#sun-link').href=term>=0?`sun.html?term=${term}`:'sun.html';
+    document.querySelectorAll('[data-term]').forEach(b=>b.classList.toggle('selected',Number(b.dataset.term)===term));
+  }
+  function pause(){playing=false;if(stel)stel.core.time_speed=0;$('#play').textContent='播放星移';$('#play').setAttribute('aria-pressed','false');}
+  function applyTime(){if(!dateValid())return;pause();simTime=M.toUTC($('#date').value,$('#time').value);if(stel)stel.observer.utc=stel.date2MJD(simTime);reflect();updateFacts();}
+  function resetNorth(){if(!stel)return;stel.core.lock=null;stel.observer.yaw=0;stel.observer.pitch=35*stel.D2R;stel.zoomTo(90*stel.D2R,0);}
+  function updateFacts(){
+    if(!stel||!selected)return;
+    try{
+      const v=selected.getInfo('radec'),observed=stel.convertFrame(stel.observer,'ICRF','OBSERVED',v),alt=stel.c2s(observed)[1]*stel.R2D,mag=selected.getInfo('vmag');
+      $('#star-alt').textContent=`${alt.toFixed(1)}°`;$('#star-mag').textContent=Number.isFinite(mag)?mag.toFixed(2):'—';
+      $('#visibility-note').textContent=alt<0?'当前目标在地平线以下。可改变时刻，或暂时关闭地景观察其位置。':'当前目标在地平线上方；实际肉眼可见度还取决于日光、天气和光污染。';
+    }catch{ $('#visibility-note').textContent='目标坐标正在加载。'; }
+  }
+  function showObject(obj){
+    selected=obj;if(!obj)return;
+    let names=[];try{names=obj.designations();}catch{}
+    const known=M.stars.find(s=>names.some(n=>n===`HIP ${s.hip}`));
+    $('#object-name').textContent=known?.name||(names[0]||'已选天体').replace(/^NAME /,'');
+    $('#object-kind').textContent=known?`北斗七星 · ${known.part}`:'现代星表中的天体';
+    $('#object-description').textContent=known?.text||'这是引擎星表中的天体。当前版本重点提供北斗七星的中文学习内容。';
+    $('#star-id').textContent=known?`HIP ${known.hip}`:(names.find(n=>n.startsWith('HIP '))||'—');
+    $('#star-facts').hidden=false;starButtons.forEach((b,i)=>b.classList.toggle('selected',M.stars[i]===known));updateFacts();
+  }
+  function focusStar(star){
+    if(!stel)return;const obj=stel.getObj(`HIP ${star.hip}`);
+    if(!obj){$('#save-status').textContent='星表正在准备，请稍后再试。';return;}
+    pause();stel.core.selection=obj;
+    // Look at a fixed horizon direction, rather than locking onto a star during playback.
+    stel.core.lock=null;stel.lookAt(stel.convertFrame(stel.observer,'ICRF','OBSERVED',obj.getInfo('radec')),matchMedia('(prefers-reduced-motion: reduce)').matches?0:0.7);
+    stel.zoomTo(65*stel.D2R,0.5);showObject(obj);
+  }
+  $('#date').addEventListener('change',()=>{if(!dateValid()){ $('#date').reportValidity();return;}term=-1;applyTime();$('#term-note').textContent='当前为自选日期。所有时刻均按北京时间（UTC+8）显示。';$('#farm-link').href='index.html';$('#sun-link').href='sun.html';});
+  $('#time').addEventListener('input',applyTime);
+  $('#city').addEventListener('change',()=>{const c=M.cities[$('#city').value];if(stel){stel.observer.latitude=c.lat*stel.D2R;stel.observer.longitude=c.lon*stel.D2R;}applyTime();});
+  document.querySelectorAll('[data-term]').forEach(b=>b.addEventListener('click',()=>{term=Number(b.dataset.term);$('#date').value=M.termDate(term);$('#time').value=1200;applyTime();resetNorth();$('#term-note').textContent=`${FarmModel.getTerm(term).name}夜空 · 使用2026年节气附近示例日期，20:00比较，非精确交节时刻。`;}));
+  $('#now').addEventListener('click',()=>{const n=M.fromUTC(Date.now());$('#date').value=n.date;$('#time').value=n.minutes;term=-1;applyTime();$('#farm-link').href='index.html';$('#sun-link').href='sun.html';$('#term-note').textContent='当前真实日期与时刻；时间显示精确到分钟。';});
+  $('#north').addEventListener('click',resetNorth);$('#find-dipper').addEventListener('click',()=>focusStar(M.stars[3]));
+  $('#zoom-in').addEventListener('click',()=>stel.zoomTo(Math.max(10*stel.D2R,stel.core.fov*.8),.2));$('#zoom-out').addEventListener('click',()=>stel.zoomTo(Math.min(120*stel.D2R,stel.core.fov/ .8),.2));
+  $('#play').addEventListener('click',()=>{if(!stel||!dateValid())return;if(playing){pause();return;}stel.core.lock=null;playing=true;simTime=M.toUTC($('#date').value,$('#time').value);last=performance.now();$('#play').textContent='暂停星移';$('#play').setAttribute('aria-pressed','true');});
+  function tick(t){if(playing&&stel){simTime+=Math.min(t-last,100)*600;const n=M.fromUTC(simTime);if(n.date>'2100-12-31'){pause();return;}$('#date').value=n.date;$('#time').value=n.minutes;stel.observer.utc=stel.date2MJD(simTime);reflect();}last=t;requestAnimationFrame(tick);}requestAnimationFrame(tick);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
+  const toggles={lines:()=>stel.core.constellations.lines_visible=$('#lines').checked,atmosphere:()=>stel.core.atmosphere.visible=$('#atmosphere').checked,landscape:()=>stel.core.landscapes.visible=$('#landscape').checked,grid:()=>stel.core.lines.azimuthal.visible=$('#grid').checked};
+  Object.keys(toggles).forEach(id=>$('#'+id).addEventListener('change',()=>{if(stel)toggles[id]();}));
+  $('#save-note').addEventListener('click',()=>{try{let records=JSON.parse(localStorage.getItem('guantian-sky-journal-v1')||'[]');if(!Array.isArray(records))records=[];records.push({date:$('#date').value,minutes:Number($('#time').value),city:$('#city').value,target:$('#object-name').textContent,savedAt:new Date().toISOString()});localStorage.setItem('guantian-sky-journal-v1',JSON.stringify(records));$('#save-status').textContent=`已保存在此浏览器，共 ${records.length} 次观天记录。`;}catch{$('#save-status').textContent='浏览器未能保存记录，请检查存储设置。';}});
+  $('#about-open').addEventListener('click',()=>$('#about').showModal());$('#about-close').addEventListener('click',()=>$('#about').close());
+  $('#sky-canvas').addEventListener('keydown',e=>{if(!stel)return;const delta={ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,5],ArrowDown:[0,-5]}[e.key];if(delta){e.preventDefault();stel.core.lock=null;stel.observer.yaw+=delta[0]*stel.D2R;stel.observer.pitch=Math.max(-Math.PI/2,Math.min(Math.PI/2,stel.observer.pitch+delta[1]*stel.D2R));}});
+  function fail(message){$('#loading').hidden=false;$('#load-message').textContent=message;$('#retry').hidden=false;$('#engine-status').textContent='引擎未就绪';}
+  reflect();applyTime();
+  if(location.protocol==='file:'){fail('请运行项目中的 node preview.cjs，再通过本地网址打开。WASM 资源需要 HTTP 服务加载。');return;}
+  if(typeof StelWebEngine!=='function'){fail('未找到本地引擎文件，请检查 vendor/stellarium 中的构建产物。');return;}
+  const watchdog=setTimeout(()=>{if(!ready)fail('加载超时。请检查浏览器是否支持 WebGL，以及本地资源是否完整。');},30000);
+  try{
+    StelWebEngine({canvas:$('#sky-canvas'),wasmFile:new URL('vendor/stellarium/stellarium-web-engine.wasm',location.href).href,onAbort:()=>fail('天文引擎启动失败，请尝试支持 WebGL 的浏览器。'),onReady(engine){
+      stel=engine;window.guantianSky={engine,getState:()=>({ready,date:$('#date').value,city:$('#city').value,minutes:Number($('#time').value),playing})};
+      const base=new URL('vendor/stellarium/skydata/',location.href).href,c=stel.core,city=M.cities[$('#city').value];
+      c.time_speed=0;stel.observer.latitude=city.lat*stel.D2R;stel.observer.longitude=city.lon*stel.D2R;
+      c.stars.addDataSource({url:base+'stars'});c.skycultures.addDataSource({url:base+'skycultures/guantian',key:'guantian'});c.skycultures.current_id='guantian';
+      c.landscapes.addDataSource({url:base+'landscapes/guereins',key:'guereins'});c.milkyway.addDataSource({url:base+'surveys/milkyway'});
+      c.planets.addDataSource({url:base+'surveys/sso/moon',key:'moon'});c.planets.addDataSource({url:base+'surveys/sso/sun',key:'sun'});
+      c.constellations.labels_visible=false;c.constellations.images_visible=false;Object.values(toggles).forEach(fn=>fn());
+      applyTime();resetNorth();stel.change((obj,attr)=>{if(obj.path==='core'&&attr==='selection'&&c.selection)showObject(c.selection);});
+      const check=setInterval(()=>{if(!stel.getObj('HIP 59774'))return;clearInterval(check);clearTimeout(watchdog);ready=true;$('#loading').hidden=true;$('#engine-status').textContent='本地引擎 · 本地基础星表 · 无需 API Key';document.querySelectorAll('button:disabled').forEach(b=>b.disabled=false);},300);
+      setTimeout(()=>{if(!ready){clearInterval(check);fail('引擎已启动，但基础星表尚未就绪，请检查本地 skydata 资源。');}},28000);
+      setInterval(updateFacts,1000);
+    }});
+  }catch(error){console.error(error);fail('引擎初始化失败：'+error.message);}
+})();

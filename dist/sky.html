@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b141c"><title>观天知时 · 星空探索</title><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="sky.css"><script src="model.js" defer></script><script src="sky-model.js" defer></script><script src="vendor/stellarium/stellarium-web-engine.js" defer></script><script src="sky.js" defer></script></head>
+<body>
+<header class="sky-header"><a class="brand" href="index.html"><span class="seal">观天<br>知时</span><span>观天知时<small>循天时 · 识星辰</small></span></a><nav aria-label="页面导航"><a id="farm-link" href="index.html">节气农田</a><a href="terms.html">节气图鉴</a><a id="sun-link" href="sun.html">节气看太阳</a><a class="active" href="sky.html" aria-current="page">星空探索</a></nav><button id="about-open" class="quiet">体验说明</button></header>
+<main>
+  <div class="heading"><div><p class="eyebrow">星空探索 · 北斗初识</p><h1>抬头，认得一片星空。</h1></div><p>让时间流动，看看星辰如何移转。<br>从北斗七星，开始一次观天。</p></div>
+  <section class="observatory" aria-label="星空观测区">
+    <div class="sky-view"><canvas id="sky-canvas" tabindex="0" aria-label="互动星空，拖动改变视角，滚轮缩放；也可使用旁边的星名按钮定位"></canvas>
+      <div class="view-caption"><span id="place-label">杭州 · 北纬30.27°</span><span id="clock-label"></span></div>
+      <div class="view-tools"><button id="north" disabled>面向北方</button><button id="find-dipper" disabled>寻找北斗</button><button id="zoom-in" disabled aria-label="放大星空">＋</button><button id="zoom-out" disabled aria-label="缩小星空">−</button></div>
+      <div id="loading" class="loading" role="status"><span class="loading-orbit"></span><strong>正在展开星空</strong><p id="load-message">加载本地天文引擎与星表…</p><button id="retry" hidden onclick="location.reload()">重新加载</button></div>
+      <p class="view-hint">拖动环顾 · 滚轮缩放 · 点击恒星查看信息</p><span class="engine-credit">Stellarium Web Engine</span>
+    </div>
+    <aside class="knowledge"><p class="eyebrow">今晚，先认识</p><h2 id="object-name">北斗七星</h2><p id="object-kind" class="object-kind">四星成魁 · 三星为柄</p><p id="object-description">找到形似勺子的七颗星。点击下方星名可以定位，再试着关闭连线，自己辨认它们。</p><div id="star-buttons" class="star-buttons" aria-label="北斗七星"></div><dl id="star-facts" hidden><div><dt>目录编号</dt><dd id="star-id"></dd></div><div><dt>地平高度</dt><dd id="star-alt"></dd></div><div><dt>视星等</dt><dd id="star-mag"></dd></div></dl><p id="visibility-note" class="note"></p><div class="exercise"><strong>试一试 · 让一夜流动</strong><p>面向北方，播放时间。留意星辰位置的变化，再切换季节比较。</p></div><button id="save-note" class="primary" disabled>记下这次观天</button><p id="save-status" role="status" class="note"></p></aside>
+  </section>
+  <section class="time-panel" aria-label="观测条件">
+    <div class="control-row"><label>观测地点<select id="city"><option value="hangzhou">杭州</option><option value="beijing">北京</option><option value="luoyang">洛阳</option></select></label><label>观测日期<input type="date" id="date" min="1900-01-01" max="2100-12-31" required></label><span class="timezone">北京时间 UTC+8</span><button id="play" class="primary" disabled aria-pressed="false">播放星移</button><button id="now">此刻</button></div>
+    <div class="time-track"><span>00:00</span><input type="range" id="time" min="0" max="1439" step="1" value="1200" aria-label="北京时间"><output id="time-output" for="time">20:00</output><span>24:00</span></div>
+    <div class="control-row bottom"><div class="seasons" aria-label="四季夜空"><button data-term="3">春分</button><button data-term="9">夏至</button><button data-term="15">秋分</button><button data-term="21">冬至</button></div><div class="toggles"><label><input id="lines" type="checkbox" checked>北斗连线</label><label><input id="atmosphere" type="checkbox" checked>大气</label><label><input id="landscape" type="checkbox" checked>地景</label><label><input id="grid" type="checkbox">方位网格</label></div></div><p class="note" id="term-note">季节按钮使用2026年节气附近的示例日期，统一在20:00比较，不代表精确交节时刻。</p>
+  </section>
+</main>
+<footer><span>观天知时 · 观象与生活</span><span id="engine-status">引擎准备中</span><a href="sky-sources.html">开源引擎、素材与源码</a></footer>
+<dialog id="about"><button id="about-close" class="dialog-close" aria-label="关闭说明">关闭</button><h2>从一颗星开始观天</h2><p>拖动天空改变朝向，滚轮缩放；点击北斗星名可定位目标。播放以每秒约10分钟推进观测时间，保持地面视角。</p><p>本版以现代观测条件认识北斗，不是特定朝代的星空复原。节气按钮使用示例日期；地景为引擎附带的法国 Guéreins 示例，不对应所选城市实景。</p><p>引擎、基础星表、银河与地景均从本项目本地加载。无需 API Key，不会向云端提交观察记录。手记保存在当前浏览器。</p><a href="sky-sources.html">查看实现与资料来源</a></dialog>
+</body></html>

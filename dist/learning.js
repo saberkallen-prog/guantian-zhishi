@@ -13,7 +13,7 @@
       $('#article-season').textContent=`${t.season} · 四时有序`;$('#article-number').textContent=`${String(selected+1).padStart(2,'0')} / 24`;
       for(const [id,key] of [['name','name'],['english','english'],['date','date'],['meaning','meaning'],['nature','nature'],['life','life']])$(`#article-${id}`).textContent=t[key];
       $('#article-longitude').textContent=`${t.longitude}°`;
-      $('#article-sun').href=`sun.html?term=${selected}`;$('#article-farm').href=`index.html?term=${selected}`;
+      document.getElementById('nav-sky-link').href=`sky.html?term=${selected}`;$('#article-sun').href=`sun.html?term=${selected}`;$('#article-farm').href=`index.html?term=${selected}`;
       $('.term-article').dataset.season=t.season;
     }
     $('#term-catalog').addEventListener('click',event=>{const button=event.target.closest('[data-term-index]');if(button){selected=Number(button.dataset.termIndex);render();if(matchMedia('(max-width:850px)').matches)$('.term-article').scrollIntoView({behavior:'smooth',block:'start'});}});
@@ -45,7 +45,7 @@
       $('#solar-progress').value=position;$('#solar-progress').style.setProperty('--progress',`${position/23*100}%`);
       const label=position%1===0?term.name:`${getTerm(Math.floor(position)).name} → ${getTerm(Math.min(23,Math.ceil(position))).name}`;
       $('#solar-output').textContent=label;$('#solar-progress').setAttribute('aria-valuetext',label);
-      $('#solar-term-link').href=`terms.html?term=${index}`;$('#solar-farm-link').href=`index.html?term=${index}`;
+      document.getElementById('nav-sky-link').href=`sky.html?term=${index}`;$('#solar-term-link').href=`terms.html?term=${index}`;$('#solar-farm-link').href=`index.html?term=${index}`;
       $('#noon-altitude').textContent=`${s.noonAltitude.toFixed(1)}°`;$('#shadow-length').textContent=`${s.shadowRatio.toFixed(2)} m`;
       const minutes=Math.round(s.daylight*60);$('#daylight').textContent=`${Math.floor(minutes/60)}时${String(minutes%60).padStart(2,'0')}分`;
       const shadow=s.shadowRatio*90,sunX=180-80/Math.tan(s.noonAltitude*rad);
