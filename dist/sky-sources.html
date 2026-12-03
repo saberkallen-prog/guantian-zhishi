@@ -1,1 +1,26 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星空探索 · 素材与源码</title><link rel="stylesheet" href="sky.css"></head><body><main style="max-width:900px"><a href="sky.html">返回星空探索</a><h1 style="margin:28px 0">星空背后的资料与技术</h1><h2>本地运行，无需 API Key</h2><p>本版 JavaScript、WASM、基础恒星目录、银河和示例地景均随项目分发。浏览器在本机计算和绘制天空，不调用大模型或云端天文计算服务。需要通过本地 HTTP 服务启动；直接双击 HTML 无法可靠加载 WASM。基础星表用于入门观测，不包含完整 Gaia 数据库或高分辨率巡天影像。</p><h2>开源引擎</h2><p><a href="https://github.com/Stellarium/stellarium-web-engine">Stellarium Web Engine</a>，Copyright © Stellarium Labs SRL 及各贡献者。固定上游提交 <code>2103935134e09ba1715171241769fce03cebebe4</code>，使用 Emscripten 1.39.17 从源码编译。本集成按 AGPL-3.0 提供，保留各第三方组件原有许可。</p><p><a href="vendor/stellarium/LICENSE-AGPL-3.0.txt">阅读 AGPL-3.0</a> · <a href="vendor/stellarium/engine-source.zip" download>下载本次引擎源码和构建说明</a> · <a href="source/guantian-source.zip" download>下载项目对应源码</a></p><h2>数据和示例素材</h2><p>基础恒星数据、银河、日月纹理与 Guéreins 地景取自同一上游提交的 <code>apps/test-skydata</code>。原始属性文件、描述和作者信息随资源保留；引擎源码包包含上游第三方库与相关许可。Guéreins 为法国示例地景，非杭州、北京或洛阳的实景。这里没有接入天气或当地光污染数据。</p><h2>北斗七星</h2><p>教学图层使用 Hipparcos 编号：天枢 HIP 54061、天璇 HIP 53910、天玑 HIP 58001、天权 HIP 59774、玉衡 HIP 62956、开阳 HIP 65378、摇光 HIP 67301。中文释义为本项目编写的入门观察提示，不代表某一朝代完整星官体系。可与 <a href="https://github.com/Stellarium/stellarium-skycultures">Stellarium 中国星官数据</a> 对照查核。</p><h2>时间与观察边界</h2><p>界面统一使用北京时间 UTC+8。四季按钮选择2026年节气附近的示例日期与20:00，不计算精确交节瞬间。恒星位置由引擎根据时间和地点计算。农田页面仍为江南稻作示意，太阳页面仍使用其原有北纬35°教学模型。</p><h2>二次开发</h2><p>页面交互位于 <code>sky.js</code>，观测状态与恒星教学内容位于 <code>sky-model.js</code>，自定义星官位于 <code>vendor/stellarium/skydata/skycultures/guantian</code>。引擎、数据和页面分开组织，可继续增加星官、知识卡片和观察任务。</p></main></body></html>
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星空探索 · 素材与源码</title><link rel="stylesheet" href="sky.css"></head>
+<body><main style="max-width:900px"><a href="sky.html">返回星空探索</a><h1 style="margin:28px 0">星空背后的资料与技术</h1>
+<h2 id="chinese">中国星官资料</h2>
+<p>采用 <a href="https://github.com/Stellarium/stellarium-skycultures/tree/2d80ce70984c14bba7da2d31a0f9b27e292861c9/chinese">Stellarium 的 Chinese 星官资料</a>，固定版本 <code>2d80ce70984c14bba7da2d31a0f9b27e292861c9</code>。这是综合整理版本，包含后世增补，并非某一个朝代的完整复原，也不能代表所有历史版本。</p>
+<p>共收录 318 个星官，其中 60 个提供单星图形，6 个仅有名称而未提供成员图形。图形成员共涉及 1,385 颗恒星；计入增星名称及其他天体后，有 3,034 个天体条目。星官不是现代88星座的一一对应翻译；单星、较小星群和大型组合均可能构成星官。</p>
+<p>使用 HIP（Hipparcos）编号与本地引擎星表精确配对，匹配 2,954 个天体。现代名称保留引擎提供的专名、拜耳和佛兰斯蒂德标识，例如摇光／瑶光：HIP 67301、Alkaid、η UMa（原字段 <code>* eta UMa</code>）、85 UMa。没有专名的恒星仍可通过目录编号辨认。</p>
+<p>300 个星官图形成员全部匹配，12 个仅部分匹配，6 个缺少原始图形。当前可绘制 312 个星官。缺失成员不以猜测坐标补齐，也不跨越缺星另造连线。另有星团、星云、星系等条目保留资料，当前本地引擎尚未接入相应深空目标目录。</p>
+<p>中文名称优先采用原数据和简体中文译表。带序号的名称按照译表中的基本名称与原始罗马数字生成，如 Net I → 毕宿一；Added 译为“增”，生成记录保留在数据的 <code>derivedNames</code> 字段。无名称条目保留目录编号。增星的命名关联与原始连线成员分开记录，不自动把增星接入图形。</p>
+<p>资料署名依原文件：Karrie Berglund（Digitalis Education Solutions，依据香港太空馆星图）、Sun Shuwei 及 Stellarium 贡献者；原说明提及伊世同《中西对照恒星图表（1950.0）》等参考资料。原许可写作 <strong>“Text and line: CC BY-SA”</strong>，未注明版本。原始资料、译表、署名和参考文献均随项目保留。本项目的转换与配对属于对原资料的改编；文化故事尚未编写，原译表亦不是经过本项目全面史料校勘的定本。</p>
+<p><a href="data/chinese-asterisms.json" download>完整星官及天体数据 JSON</a> · <a href="data/chinese-star-mapping.csv" download>中文星名与现代标识 CSV</a> · <a href="data/chinese-match-report.json" download>配对缺项报告</a> · <a href="data/chinese-source/description.md">原始说明、署名与参考文献</a> · <a href="data/chinese-source/index.json">原始星官数据</a> · <a href="data/chinese-source/zh_CN.po">原始中文译表</a></p>
+<h2>高亮规则</h2>
+<p><a href="data/chinese-asterism-list.csv" download>下载318个星官基本信息表 CSV</a></p>
+<p>“全部星官”默认关闭，开启后显示当前视野中可绘制的星官。多星结构沿资料中的原始线段绘制，单星用圆环标记。关闭后仅突出所选恒星的关联星官；切换选择时移除上一目标的高亮。信息卡仍显示实际选择的恒星，所属星官可展开查看成员和缺项。</p>
+<h2>本地运行，无需 API Key</h2>
+<p>JavaScript、WASM、基础恒星目录、星官资料、银河和示例地景均随项目分发。浏览器在本机计算和绘制天空，不调用云端天文计算服务。需要通过本地 HTTP 服务启动；基础星表不包含完整 Gaia 数据库或高分辨率巡天影像。</p>
+<h2>开源引擎</h2>
+<p><a href="https://github.com/Stellarium/stellarium-web-engine">Stellarium Web Engine</a>，Copyright © Stellarium Labs SRL 及各贡献者。上游提交 <code>2103935134e09ba1715171241769fce03cebebe4</code>，使用 Emscripten 1.39.17 从源码编译。本集成代码按 AGPL-3.0 提供，数据及各第三方组件保留原许可。新增了独立星官高亮属性、单星圆环及清除选择的接口修复。</p>
+<p><a href="vendor/stellarium/LICENSE-AGPL-3.0.txt">AGPL-3.0</a> · <a href="vendor/stellarium/engine-source.zip" download>引擎对应源码和构建说明</a> · <a href="source/guantian-source.zip" download>项目对应源码</a></p>
+<h2>数据和示例素材</h2>
+<p>基础恒星数据、银河、日月纹理与 Guéreins 地景取自同一引擎提交的 <code>apps/test-skydata</code>。原属性、描述与作者信息保留。Guéreins 为法国示例地景，非杭州、北京或洛阳的实景，未接入当地天气及光污染数据。</p>
+<h2>时间与观察边界</h2>
+<p>界面统一使用北京时间 UTC+8。四季按钮选择2026年节气附近的示例日期与20:00，不计算精确交节瞬间。恒星位置由引擎根据时间和地点计算。农田页面为江南稻作示意，太阳页面采用北纬35°教学模型。</p>
+<h2>二次开发</h2>
+<p><code>sky.js</code> 负责页面和引擎适配，<code>asterism-model.js</code> 管理星官关联及检索。原始资料在 <code>data-sources/chinese</code>，先运行 <code>node tools/match-chinese-stars.cjs</code> 核对本地星表，再运行 <code>python tools/build-chinese-catalogue.py</code> 生成运行数据和报告。数据保存稳定星官ID、对象ID、直接成员关系、命名关联及来源版本，后续文化内容可另表按ID关联，不需改动恒星坐标或连线。</p>
+</main></body></html>

@@ -4,6 +4,8 @@ const path=require('node:path');
 const assert=require('node:assert/strict');
 const base=path.resolve(__dirname,'../dist/vendor/stellarium');
 const {stars}=require('../dist/sky-model.js');
+const catalogue=require('../dist/data/chinese-asterisms.json');
+const A=require('../dist/asterism-model.js')(catalogue);
 global.XMLHttpRequest=class LocalCatalogueRequest{
   open(method,url){this.url=url;}
   send(){setImmediate(()=>{try{const file=path.resolve(base,this.url.split("?")[0]);assert.ok(file.startsWith(base+path.sep));const b=fs.readFileSync(file);this.response=b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength);this.status=200;}catch(e){console.error(this.url,e.message);this.status=404;}this.onload();});}
@@ -29,7 +31,18 @@ require(path.join(base,'stellarium-web-engine.js'))({wasmBinary:fs.readFileSync(
         console.log(`HIP ${stars[i].hip}: altitude ${alt.toFixed(2)} deg`);
       }
       c.selection=objects[3];assert.ok(c.selection);assert.equal(c.skycultures.current_id,'guantian');
-      clearInterval(timer);clearTimeout(timeout);console.log('PASS: actual WASM initialization, 7 local stars, coordinate conversion and selection');process.exit(0);
+      // Independent highlight does not replace the selected star with a constellation.
+      c.selection=objects[6];c.constellations.lines_visible=false;
+      for(const group of catalogue.asterisms.filter(g=>g.runtimeLines.length)){
+        const con=stel.getObj(group.id);assert.ok(con,group.id);assert.equal(con.highlighted,false);
+        con.highlighted=true;assert.equal(con.highlighted,true);con.highlighted=false;con.destroy();
+      }
+      const dipper=stel.getObj(A.highlightIds(A.objects['HIP 67301'])[0]);dipper.highlighted=true;
+      assert.ok(c.selection.designations().includes('HIP 67301'));
+      c.constellations.lines_visible=true;assert.equal(dipper.highlighted,true);
+      c.constellations.lines_visible=false;assert.equal(dipper.highlighted,true);
+      dipper.highlighted=false;c.selection=null;assert.equal(c.selection,null);
+      clearInterval(timer);clearTimeout(timeout);console.log('PASS: actual WASM, coordinates, 312 asterisms, independent star selection and highlight properties');process.exit(0);
     }catch(e){console.error(e);process.exit(1);}
   },50);
 }});

@@ -1,0 +1,2847 @@
+{
+  "stats": {
+    "asterisms": 318,
+    "singleStarAsterisms": 60,
+    "lineStars": 1385,
+    "objects": 3034,
+    "matchedObjects": 2954,
+    "completeAsterisms": 300,
+    "partialAsterisms": 12,
+    "unmappedAsterisms": 6,
+    "drawableAsterisms": 312
+  },
+  "unmatchedObjects": [
+    {
+      "id": "HIP 53975",
+      "names": [
+        "翼宿十二"
+      ],
+      "englishNames": [
+        "Wings XII"
+      ],
+      "groups": [
+        "CON chinese 029"
+      ],
+      "nameGroups": [],
+      "matched": false,
+      "modernNames": [
+        "HIP 53975"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "翼宿十二",
+          "from": "Wings XII",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 4714",
+      "names": [
+        "传舍三"
+      ],
+      "englishNames": [
+        "Guest House III"
+      ],
+      "groups": [
+        "CON chinese 057"
+      ],
+      "nameGroups": [],
+      "matched": false,
+      "modernNames": [
+        "HIP 4714"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "传舍三",
+          "from": "Guest House III",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 79634",
+      "names": [
+        "斗三"
+      ],
+      "englishNames": [
+        "Dipper for Liquids III"
+      ],
+      "groups": [
+        "CON chinese 067"
+      ],
+      "nameGroups": [],
+      "matched": false,
+      "modernNames": [
+        "HIP 79634"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "斗三",
+          "from": "Dipper for Liquids III",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 81354",
+      "names": [
+        "斗五"
+      ],
+      "englishNames": [
+        "Dipper for Liquids V"
+      ],
+      "groups": [
+        "CON chinese 067"
+      ],
+      "nameGroups": [],
+      "matched": false,
+      "modernNames": [
+        "HIP 81354"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "斗五",
+          "from": "Dipper for Liquids V",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 9802",
+      "names": [
+        "杠四"
+      ],
+      "englishNames": [
+        "Canopy Support IV"
+      ],
+      "groups": [
+        "CON chinese 080"
+      ],
+      "nameGroups": [],
+      "matched": false,
+      "modernNames": [
+        "HIP 9802"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "杠四",
+          "from": "Canopy Support IV",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 52558",
+      "names": [],
+      "englishNames": [],
+      "groups": [
+        "CON chinese 090"
+      ],
+      "nameGroups": [],
+      "matched": false,
+      "modernNames": [
+        "HIP 52558"
+      ],
+      "magnitude": null
+    },
+    {
+      "id": "HIP 55203",
+      "names": [
+        "三台六",
+        "下台二"
+      ],
+      "englishNames": [
+        "Three Steps VI",
+        "Lower Steps II"
+      ],
+      "groups": [
+        "CON chinese 179"
+      ],
+      "nameGroups": [],
+      "matched": false,
+      "modernNames": [
+        "HIP 55203"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "三台六",
+          "from": "Three Steps VI",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        },
+        {
+          "name": "下台二",
+          "from": "Lower Steps II",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 72181",
+      "names": [
+        "天床六"
+      ],
+      "englishNames": [
+        "Celestial Bed VI"
+      ],
+      "groups": [
+        "CON chinese 214"
+      ],
+      "nameGroups": [],
+      "matched": false,
+      "modernNames": [
+        "HIP 72181"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "天床六",
+          "from": "Celestial Bed VI",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 99731",
+      "names": [
+        "天钩二"
+      ],
+      "englishNames": [
+        "Celestial Hook II"
+      ],
+      "groups": [
+        "CON chinese 220"
+      ],
+      "nameGroups": [],
+      "matched": false,
+      "modernNames": [
+        "HIP 99731"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "天钩二",
+          "from": "Celestial Hook II",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 78727",
+      "names": [
+        "西咸一"
+      ],
+      "englishNames": [
+        "Western Door I"
+      ],
+      "groups": [
+        "CON chinese 271"
+      ],
+      "nameGroups": [],
+      "matched": false,
+      "modernNames": [
+        "HIP 78727"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "西咸一",
+          "from": "Western Door I",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 51734",
+      "names": [
+        "阴德二"
+      ],
+      "englishNames": [
+        "Hidden Virtue II"
+      ],
+      "groups": [
+        "CON chinese 285"
+      ],
+      "nameGroups": [],
+      "matched": false,
+      "modernNames": [
+        "HIP 51734"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "阴德二",
+          "from": "Hidden Virtue II",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 110641",
+      "names": [
+        "羽林军七"
+      ],
+      "englishNames": [
+        "Palace Guard VII"
+      ],
+      "groups": [
+        "CON chinese 290"
+      ],
+      "nameGroups": [],
+      "matched": false,
+      "modernNames": [
+        "HIP 110641"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "羽林军七",
+          "from": "Palace Guard VII",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 112161",
+      "names": [
+        "羽林军二十一"
+      ],
+      "englishNames": [
+        "Palace Guard XXI"
+      ],
+      "groups": [
+        "CON chinese 290"
+      ],
+      "nameGroups": [],
+      "matched": false,
+      "modernNames": [
+        "HIP 112161"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "羽林军二十一",
+          "from": "Palace Guard XXI",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 115125",
+      "names": [
+        "羽林军三十六"
+      ],
+      "englishNames": [
+        "Palace Guard XXXVI"
+      ],
+      "groups": [
+        "CON chinese 290"
+      ],
+      "nameGroups": [],
+      "matched": false,
+      "modernNames": [
+        "HIP 115125"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "羽林军三十六",
+          "from": "Palace Guard XXXVI",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 114164",
+      "names": [
+        "羽林军四十"
+      ],
+      "englishNames": [
+        "Palace Guard XL"
+      ],
+      "groups": [
+        "CON chinese 290"
+      ],
+      "nameGroups": [],
+      "matched": false,
+      "modernNames": [
+        "HIP 114164"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "羽林军四十",
+          "from": "Palace Guard XL",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 71652",
+      "names": [
+        "折威三"
+      ],
+      "englishNames": [
+        "Executions III"
+      ],
+      "groups": [
+        "CON chinese 301"
+      ],
+      "nameGroups": [],
+      "matched": false,
+      "modernNames": [
+        "HIP 71652"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "折威三",
+          "from": "Executions III",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 73808",
+      "names": [
+        "庶子增三"
+      ],
+      "englishNames": [
+        "Bastard Added III"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 041"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 73808"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "庶子增三",
+          "from": "Bastard Added III",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 52650",
+      "names": [
+        "天璇增六"
+      ],
+      "englishNames": [
+        "The Celestial Rotating Jade Added VI"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 039"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 52650"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "天璇增六",
+          "from": "The Celestial Rotating Jade Added VI",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 50857",
+      "names": [
+        "势增六"
+      ],
+      "englishNames": [
+        "Eunuch Added VI"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 190"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 50857"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "势增六",
+          "from": "Eunuch Added VI",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 46239",
+      "names": [
+        "文昌增三"
+      ],
+      "englishNames": [
+        "Administrative Center Added III"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 265"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 46239"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "文昌增三",
+          "from": "Administrative Center Added III",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 30278",
+      "names": [
+        "八谷增二十二"
+      ],
+      "englishNames": [
+        "Eight Kinds of Crops Added XXII"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 035"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 30278"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "八谷增二十二",
+          "from": "Eight Kinds of Crops Added XXII",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 62857",
+      "names": [
+        "郎将增二"
+      ],
+      "englishNames": [
+        "Captain of the Bodyguards Added II"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 131"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 62857"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "郎将增二",
+          "from": "Captain of the Bodyguards Added II",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 64355",
+      "names": [
+        "常陈增二"
+      ],
+      "englishNames": [
+        "Royal Guards Added II"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 049"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 64355"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "常陈增二",
+          "from": "Royal Guards Added II",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 64244",
+      "names": [
+        "常陈增四"
+      ],
+      "englishNames": [
+        "Royal Guards Added IV"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 049"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 64244"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "常陈增四",
+          "from": "Royal Guards Added IV",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 52240",
+      "names": [
+        "少微增一"
+      ],
+      "englishNames": [
+        "Junior Officers Added I"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 181"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 52240"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "少微增一",
+          "from": "Junior Officers Added I",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 54196",
+      "names": [
+        "少微增五"
+      ],
+      "englishNames": [
+        "Junior Officers Added V"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 181"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 54196"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "少微增五",
+          "from": "Junior Officers Added V",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 53439",
+      "names": [
+        "少微增八"
+      ],
+      "englishNames": [
+        "Junior Officers Added VIII"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 181"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 53439"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "少微增八",
+          "from": "Junior Officers Added VIII",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 51592",
+      "names": [
+        "长垣增三"
+      ],
+      "englishNames": [
+        "Long Wall Added III"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 297"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 51592"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "长垣增三",
+          "from": "Long Wall Added III",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 52763",
+      "names": [
+        "长垣增九"
+      ],
+      "englishNames": [
+        "Long Wall Added IX"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 297"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 52763"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "长垣增九",
+          "from": "Long Wall Added IX",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 86041",
+      "names": [
+        "候增四"
+      ],
+      "englishNames": [
+        "Astrologer Added IV"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 096"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 86041"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "候增四",
+          "from": "Astrologer Added IV",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 79704",
+      "names": [
+        "斗增二"
+      ],
+      "englishNames": [
+        "Dipper for Liquids Added II"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 067"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 79704"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "斗增二",
+          "from": "Dipper for Liquids Added II",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 83830",
+      "names": [
+        "魏增四"
+      ],
+      "englishNames": [
+        "Wei Added IV"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 022"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 83830"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "魏增四",
+          "from": "Wei Added IV",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 95744",
+      "names": [
+        "齐增六"
+      ],
+      "englishNames": [
+        "Qi Added VI"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 022"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 95744"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "齐增六",
+          "from": "Qi Added VI",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 82000",
+      "names": [
+        "天纪增八"
+      ],
+      "englishNames": [
+        "Celestial Discipline Added VIII"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 228"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 82000"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "天纪增八",
+          "from": "Celestial Discipline Added VIII",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 66465",
+      "names": [
+        "角宿增五"
+      ],
+      "englishNames": [
+        "Horn Added V"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 009"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 66465"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "角宿增五",
+          "from": "Horn Added V",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 69754",
+      "names": [
+        "南门增一"
+      ],
+      "englishNames": [
+        "Southern Gate Added I"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 151"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 69754"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "南门增一",
+          "from": "Southern Gate Added I",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 69403",
+      "names": [
+        "亢宿增四"
+      ],
+      "englishNames": [
+        "Neck Added IV"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 011"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 69403"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "亢宿增四",
+          "from": "Neck Added IV",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 82245",
+      "names": [
+        "心宿增七"
+      ],
+      "englishNames": [
+        "Heart Added VII"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 026"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 82245"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "心宿增七",
+          "from": "Heart Added VII",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 85703",
+      "names": [
+        "天籥增一"
+      ],
+      "englishNames": [
+        "Celestial Keyhole Added I"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 254"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 85703"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "天籥增一",
+          "from": "Celestial Keyhole Added I",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 95486",
+      "names": [
+        "狗增五"
+      ],
+      "englishNames": [
+        "Dog Added V"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 085"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 95486"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "狗增五",
+          "from": "Dog Added V",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 94484",
+      "names": [
+        "渐台增七"
+      ],
+      "englishNames": [
+        "Clepsydra Terrace Added VII"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 111"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 94484"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "渐台增七",
+          "from": "Clepsydra Terrace Added VII",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 108571",
+      "names": [
+        "天钱增二"
+      ],
+      "englishNames": [
+        "Celestial Money Added II"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 240"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 108571"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "天钱增二",
+          "from": "Celestial Money Added II",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 115481",
+      "names": [
+        "雷电增六"
+      ],
+      "englishNames": [
+        "Thunder and Lightning Added VI"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 134"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 115481"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "雷电增六",
+          "from": "Thunder and Lightning Added VI",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 106768",
+      "names": [
+        "垒壁阵增八"
+      ],
+      "englishNames": [
+        "Line of Ramparts Added VIII"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 135"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 106768"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "垒壁阵增八",
+          "from": "Line of Ramparts Added VIII",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 1340",
+      "names": [
+        "壁宿增十一"
+      ],
+      "englishNames": [
+        "Wall Added XI"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 002"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 1340"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "壁宿增十一",
+          "from": "Wall Added XI",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 1427",
+      "names": [
+        "壁宿增十七"
+      ],
+      "englishNames": [
+        "Wall Added XVII"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 002"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 1427"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "壁宿增十七",
+          "from": "Wall Added XVII",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 2343",
+      "names": [
+        "土公增九"
+      ],
+      "englishNames": [
+        "Official for Earthworks and Buildings Added IX"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 258"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 2343"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "土公增九",
+          "from": "Official for Earthworks and Buildings Added IX",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 7948",
+      "names": [
+        "奎宿增十二"
+      ],
+      "englishNames": [
+        "Legs Added XII"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 012"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 7948"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "奎宿增十二",
+          "from": "Legs Added XII",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 4832",
+      "names": [
+        "外屏增七"
+      ],
+      "englishNames": [
+        "Outer Fence Added VII"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 262"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 4832"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "外屏增七",
+          "from": "Outer Fence Added VII",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 7364",
+      "names": [
+        "右更增四"
+      ],
+      "englishNames": [
+        "Official in Charge of Pasturing Added IV"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 286"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 7364"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "右更增四",
+          "from": "Official in Charge of Pasturing Added IV",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 13579",
+      "names": [
+        "左更增三"
+      ],
+      "englishNames": [
+        "Official in Charge of the Forest Added III"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 315"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 13579"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "左更增三",
+          "from": "Official in Charge of the Forest Added III",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 14066",
+      "names": [
+        "大陵增十七"
+      ],
+      "englishNames": [
+        "Mausoleum Added XVII"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 062"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 14066"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "大陵增十七",
+          "from": "Mausoleum Added XVII",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 10033",
+      "names": [
+        "天囷增一"
+      ],
+      "englishNames": [
+        "Circular Celestial Granary Added I"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 242"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 10033"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "天囷增一",
+          "from": "Circular Celestial Granary Added I",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 11287",
+      "names": [
+        "天苑增七"
+      ],
+      "englishNames": [
+        "Celestial Meadows Added VII"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 253"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 11287"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "天苑增七",
+          "from": "Celestial Meadows Added VII",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 24748",
+      "names": [
+        "五车增十八"
+      ],
+      "englishNames": [
+        "Five Chariots Added XVIII"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 266"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 24748"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "五车增十八",
+          "from": "Five Chariots Added XVIII",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 28455",
+      "names": [
+        "司怪增一"
+      ],
+      "englishNames": [
+        "Deity in Charge of Monsters Added I"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 195"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 28455"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "司怪增一",
+          "from": "Deity in Charge of Monsters Added I",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 35731",
+      "names": [
+        "座旗增十一"
+      ],
+      "englishNames": [
+        "Seat Flags Added XI"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 318"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 35731"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "座旗增十一",
+          "from": "Seat Flags Added XI",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 23802",
+      "names": [
+        "玉井增三"
+      ],
+      "englishNames": [
+        "Jade Well Added III"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 291"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 23802"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "玉井增三",
+          "from": "Jade Well Added III",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 31404",
+      "names": [
+        "井宿增九"
+      ],
+      "englishNames": [
+        "Well Added IX"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 010"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 31404"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "井宿增九",
+          "from": "Well Added IX",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 34858",
+      "names": [
+        "井宿增十六"
+      ],
+      "englishNames": [
+        "Well Added XVI"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 010"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 34858"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "井宿增十六",
+          "from": "Well Added XVI",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 38495",
+      "names": [
+        "积薪增三"
+      ],
+      "englishNames": [
+        "Pile of Firewood Added III"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 107"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 38495"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "积薪增三",
+          "from": "Pile of Firewood Added III",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 31149",
+      "names": [
+        "四渎增七"
+      ],
+      "englishNames": [
+        "Four Channels Added VII"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 199"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 31149"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "四渎增七",
+          "from": "Four Channels Added VII",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 43463",
+      "names": [
+        "鬼宿增九"
+      ],
+      "englishNames": [
+        "Ghosts Added IX"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 007"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 43463"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "鬼宿增九",
+          "from": "Ghosts Added IX",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 44336",
+      "names": [
+        "鬼宿增十二"
+      ],
+      "englishNames": [
+        "Ghosts Added XII"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 007"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 44336"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "鬼宿增十二",
+          "from": "Ghosts Added XII",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 44637",
+      "names": [
+        "鬼宿增十三"
+      ],
+      "englishNames": [
+        "Ghosts Added XIII"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 007"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 44637"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "鬼宿增十三",
+          "from": "Ghosts Added XIII",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 44918",
+      "names": [
+        "鬼宿增十四"
+      ],
+      "englishNames": [
+        "Ghosts Added XIV"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 007"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 44918"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "鬼宿增十四",
+          "from": "Ghosts Added XIV",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 40205",
+      "names": [
+        "外厨增十五"
+      ],
+      "englishNames": [
+        "Outer Kitchen Added XV"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 261"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 40205"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "外厨增十五",
+          "from": "Outer Kitchen Added XV",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 48087",
+      "names": [
+        "星宿增十"
+      ],
+      "englishNames": [
+        "Star Added X"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 027"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 48087"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "星宿增十",
+          "from": "Star Added X",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 48286",
+      "names": [
+        "星宿增十一"
+      ],
+      "englishNames": [
+        "Star Added XI"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 027"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 48286"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "星宿增十一",
+          "from": "Star Added XI",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 50100",
+      "names": [
+        "天相增三"
+      ],
+      "englishNames": [
+        "Celestial Premier Added III"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 247"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 50100"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "天相增三",
+          "from": "Celestial Premier Added III",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 49850",
+      "names": [
+        "轩辕增三十四"
+      ],
+      "englishNames": [
+        "Xuanyuan Added XXXIV"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 278"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 49850"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "轩辕增三十四",
+          "from": "Xuanyuan Added XXXIV",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 51614",
+      "names": [
+        "张宿增二"
+      ],
+      "englishNames": [
+        "Extended Net Added II"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 030"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 51614"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "张宿增二",
+          "from": "Extended Net Added II",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 52884",
+      "names": [
+        "翼宿增二"
+      ],
+      "englishNames": [
+        "Wings Added II"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 029"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 52884"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "翼宿增二",
+          "from": "Wings Added II",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "HIP 56623",
+      "names": [
+        "青丘增三"
+      ],
+      "englishNames": [
+        "Green Hill Added III"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 171"
+      ],
+      "matched": false,
+      "modernNames": [
+        "HIP 56623"
+      ],
+      "magnitude": null,
+      "derivedNames": [
+        {
+          "name": "青丘增三",
+          "from": "Green Hill Added III",
+          "rule": "资料中文译名 + 原资料序号；Added 译为增"
+        }
+      ]
+    },
+    {
+      "id": "C 76",
+      "names": [
+        "神宫"
+      ],
+      "englishNames": [
+        "God's Palace"
+      ],
+      "groups": [],
+      "nameGroups": [],
+      "matched": false,
+      "modernNames": [
+        "C 76"
+      ],
+      "magnitude": null
+    },
+    {
+      "id": "M 7",
+      "names": [
+        "鱼"
+      ],
+      "englishNames": [
+        "Fish"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 289"
+      ],
+      "matched": false,
+      "modernNames": [
+        "M 7"
+      ],
+      "magnitude": null
+    },
+    {
+      "id": "NAME Beehive Cluster",
+      "names": [
+        "积尸"
+      ],
+      "englishNames": [
+        "Cumulative Corpses"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 104"
+      ],
+      "matched": false,
+      "modernNames": [
+        "NAME Beehive Cluster"
+      ],
+      "magnitude": null
+    },
+    {
+      "id": "NAME ω Cen Cluster",
+      "names": [
+        "库楼增一"
+      ],
+      "englishNames": [
+        "Arsenal Added I"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 130"
+      ],
+      "matched": false,
+      "modernNames": [
+        "NAME ω Cen Cluster"
+      ],
+      "magnitude": null
+    },
+    {
+      "id": "NAME Andromeda Galaxy",
+      "names": [
+        "奎宿增廿一"
+      ],
+      "englishNames": [
+        "Legs Mansion XXI"
+      ],
+      "groups": [],
+      "nameGroups": [],
+      "matched": false,
+      "modernNames": [
+        "NAME Andromeda Galaxy"
+      ],
+      "magnitude": null
+    },
+    {
+      "id": "NAME Carina Nebula",
+      "names": [
+        "海山二"
+      ],
+      "englishNames": [
+        "Sea and Mountain II"
+      ],
+      "groups": [],
+      "nameGroups": [
+        "CON chinese 090"
+      ],
+      "matched": false,
+      "modernNames": [
+        "NAME Carina Nebula"
+      ],
+      "magnitude": null
+    }
+  ],
+  "incompleteAsterisms": [
+    {
+      "id": "CON chinese 029",
+      "name": "翼宿",
+      "englishName": "Wings",
+      "pronunciation": "Yìxiù",
+      "kind": "multiple",
+      "members": [
+        "HIP 53740",
+        "HIP 55705",
+        "HIP 55598",
+        "HIP 52943",
+        "HIP 57283",
+        "HIP 58188",
+        "HIP 55282",
+        "HIP 56802",
+        "HIP 55874",
+        "HIP 55687",
+        "HIP 53975",
+        "HIP 56633",
+        "HIP 57587",
+        "HIP 54682",
+        "HIP 54204"
+      ],
+      "lines": [
+        [
+          53740,
+          55705
+        ],
+        [
+          53740,
+          55598
+        ],
+        [
+          53740,
+          52943
+        ],
+        [
+          55705,
+          57283,
+          55598
+        ],
+        [
+          57283,
+          58188
+        ],
+        [
+          55705,
+          55282,
+          56802,
+          55874,
+          55687,
+          53975
+        ],
+        [
+          55687,
+          56633,
+          57587
+        ],
+        [
+          55598,
+          54682,
+          54204
+        ]
+      ],
+      "missingMembers": [
+        "HIP 53975"
+      ],
+      "runtimeLines": [
+        [
+          53740,
+          55705
+        ],
+        [
+          53740,
+          55598
+        ],
+        [
+          53740,
+          52943
+        ],
+        [
+          55705,
+          57283
+        ],
+        [
+          57283,
+          55598
+        ],
+        [
+          57283,
+          58188
+        ],
+        [
+          55705,
+          55282
+        ],
+        [
+          55282,
+          56802
+        ],
+        [
+          56802,
+          55874
+        ],
+        [
+          55874,
+          55687
+        ],
+        [
+          55687,
+          56633
+        ],
+        [
+          56633,
+          57587
+        ],
+        [
+          55598,
+          54682
+        ],
+        [
+          54682,
+          54204
+        ]
+      ]
+    },
+    {
+      "id": "CON chinese 057",
+      "name": "传舍",
+      "englishName": "Guest House",
+      "pronunciation": "Zhuànshè",
+      "kind": "multiple",
+      "members": [
+        "HIP 117371",
+        "HIP 2707",
+        "HIP 4714",
+        "HIP 5589",
+        "HIP 10438",
+        "HIP 13665",
+        "HIP 16228",
+        "HIP 16281",
+        "HIP 16292"
+      ],
+      "lines": [
+        [
+          117371,
+          2707,
+          4714,
+          5589,
+          10438,
+          13665,
+          16228,
+          16281,
+          16292
+        ]
+      ],
+      "missingMembers": [
+        "HIP 4714"
+      ],
+      "runtimeLines": [
+        [
+          117371,
+          2707
+        ],
+        [
+          5589,
+          10438
+        ],
+        [
+          10438,
+          13665
+        ],
+        [
+          13665,
+          16228
+        ],
+        [
+          16228,
+          16281
+        ],
+        [
+          16281,
+          16292
+        ]
+      ]
+    },
+    {
+      "id": "CON chinese 063",
+      "name": "天庙",
+      "englishName": "Celestial Temple",
+      "pronunciation": "Tiānmiào",
+      "kind": "unmapped",
+      "members": [],
+      "lines": [],
+      "missingMembers": [],
+      "runtimeLines": []
+    },
+    {
+      "id": "CON chinese 067",
+      "name": "斗",
+      "englishName": "Dipper for Liquids",
+      "pronunciation": "Dǒu",
+      "kind": "multiple",
+      "members": [
+        "HIP 80463",
+        "HIP 79492",
+        "HIP 79634",
+        "HIP 81008",
+        "HIP 81354"
+      ],
+      "lines": [
+        [
+          80463,
+          79492,
+          79634,
+          81008,
+          81354
+        ]
+      ],
+      "missingMembers": [
+        "HIP 79634",
+        "HIP 81354"
+      ],
+      "runtimeLines": [
+        [
+          80463,
+          79492
+        ],
+        [
+          81008,
+          81008
+        ]
+      ]
+    },
+    {
+      "id": "CON chinese 080",
+      "name": "杠 (附华盖)",
+      "englishName": "Canopy Support (Vassal of Canopy of the Emperor)",
+      "pronunciation": "Gàng",
+      "kind": "multiple",
+      "members": [
+        "HIP 17959",
+        "HIP 14862",
+        "HIP 9763",
+        "HIP 9802",
+        "HIP 9598",
+        "HIP 10031",
+        "HIP 9480",
+        "HIP 8016",
+        "HIP 7078"
+      ],
+      "lines": [
+        [
+          17959,
+          14862,
+          9763,
+          9802,
+          9598,
+          10031,
+          9480,
+          8016,
+          7078
+        ]
+      ],
+      "missingMembers": [
+        "HIP 9802"
+      ],
+      "runtimeLines": [
+        [
+          17959,
+          14862
+        ],
+        [
+          14862,
+          9763
+        ],
+        [
+          9598,
+          10031
+        ],
+        [
+          10031,
+          9480
+        ],
+        [
+          9480,
+          8016
+        ],
+        [
+          8016,
+          7078
+        ]
+      ]
+    },
+    {
+      "id": "CON chinese 090",
+      "name": "海山",
+      "englishName": "Sea and Mountain",
+      "pronunciation": "Hǎishān",
+      "kind": "multiple",
+      "members": [
+        "HIP 51232",
+        "HIP 52558",
+        "HIP 56561",
+        "HIP 57363"
+      ],
+      "lines": [
+        [
+          51232,
+          52558,
+          56561,
+          57363
+        ]
+      ],
+      "missingMembers": [
+        "HIP 52558"
+      ],
+      "runtimeLines": [
+        [
+          56561,
+          57363
+        ],
+        [
+          51232,
+          51232
+        ]
+      ]
+    },
+    {
+      "id": "CON chinese 092",
+      "name": "军门",
+      "englishName": "Military Gate",
+      "pronunciation": "Jūnmén",
+      "kind": "unmapped",
+      "members": [],
+      "lines": [],
+      "missingMembers": [],
+      "runtimeLines": []
+    },
+    {
+      "id": "CON chinese 150",
+      "name": "东瓯",
+      "englishName": "Dongou",
+      "pronunciation": "Dōngōu",
+      "kind": "unmapped",
+      "members": [],
+      "lines": [],
+      "missingMembers": [],
+      "runtimeLines": []
+    },
+    {
+      "id": "CON chinese 166",
+      "name": "器府",
+      "englishName": "House for Musical Instruments",
+      "pronunciation": "Qìfǔ",
+      "kind": "unmapped",
+      "members": [],
+      "lines": [],
+      "missingMembers": [],
+      "runtimeLines": []
+    },
+    {
+      "id": "CON chinese 170",
+      "name": "天稷",
+      "englishName": "Celestial Cereals",
+      "pronunciation": "Tiānjì",
+      "kind": "unmapped",
+      "members": [],
+      "lines": [],
+      "missingMembers": [],
+      "runtimeLines": []
+    },
+    {
+      "id": "CON chinese 179",
+      "name": "三台",
+      "englishName": "Three Steps",
+      "pronunciation": "Sāntái",
+      "kind": "multiple",
+      "members": [
+        "HIP 44127",
+        "HIP 44471",
+        "HIP 50372",
+        "HIP 50801",
+        "HIP 55219",
+        "HIP 55203"
+      ],
+      "lines": [
+        [
+          44127,
+          44471,
+          50372,
+          50801,
+          55219,
+          55203
+        ]
+      ],
+      "missingMembers": [
+        "HIP 55203"
+      ],
+      "runtimeLines": [
+        [
+          44127,
+          44471
+        ],
+        [
+          44471,
+          50372
+        ],
+        [
+          50372,
+          50801
+        ],
+        [
+          50801,
+          55219
+        ]
+      ]
+    },
+    {
+      "id": "CON chinese 214",
+      "name": "天床",
+      "englishName": "Celestial Bed",
+      "pronunciation": "Tiānchuáng",
+      "kind": "multiple",
+      "members": [
+        "HIP 69373",
+        "HIP 74605",
+        "HIP 77277",
+        "HIP 79414",
+        "HIP 73199",
+        "HIP 72181"
+      ],
+      "lines": [
+        [
+          69373,
+          74605,
+          77277
+        ],
+        [
+          79414,
+          73199,
+          72181
+        ]
+      ],
+      "missingMembers": [
+        "HIP 72181"
+      ],
+      "runtimeLines": [
+        [
+          69373,
+          74605
+        ],
+        [
+          74605,
+          77277
+        ],
+        [
+          79414,
+          73199
+        ]
+      ]
+    },
+    {
+      "id": "CON chinese 220",
+      "name": "天钩",
+      "englishName": "Celestial Hook",
+      "pronunciation": "Tiāngōu",
+      "kind": "multiple",
+      "members": [
+        "HIP 102253",
+        "HIP 99731",
+        "HIP 101093",
+        "HIP 102422",
+        "HIP 105199",
+        "HIP 108917",
+        "HIP 110817",
+        "HIP 112724",
+        "HIP 115088"
+      ],
+      "lines": [
+        [
+          102253,
+          99731,
+          101093,
+          102422,
+          105199,
+          108917,
+          110817,
+          112724,
+          115088
+        ]
+      ],
+      "missingMembers": [
+        "HIP 99731"
+      ],
+      "runtimeLines": [
+        [
+          101093,
+          102422
+        ],
+        [
+          102422,
+          105199
+        ],
+        [
+          105199,
+          108917
+        ],
+        [
+          108917,
+          110817
+        ],
+        [
+          110817,
+          112724
+        ],
+        [
+          112724,
+          115088
+        ],
+        [
+          102253,
+          102253
+        ]
+      ]
+    },
+    {
+      "id": "CON chinese 264",
+      "name": "王良 (土司空)",
+      "englishName": "Master of Constructions (In Legs Mansion)",
+      "pronunciation": "Tǔsīkōng",
+      "kind": "unmapped",
+      "members": [],
+      "lines": [],
+      "missingMembers": [],
+      "runtimeLines": []
+    },
+    {
+      "id": "CON chinese 271",
+      "name": "西咸",
+      "englishName": "Western Door",
+      "pronunciation": "Xīxián",
+      "kind": "multiple",
+      "members": [
+        "HIP 78727",
+        "HIP 78207",
+        "HIP 77853",
+        "HIP 77060"
+      ],
+      "lines": [
+        [
+          78727,
+          78207,
+          77853,
+          77060
+        ]
+      ],
+      "missingMembers": [
+        "HIP 78727"
+      ],
+      "runtimeLines": [
+        [
+          78207,
+          77853
+        ],
+        [
+          77853,
+          77060
+        ]
+      ]
+    },
+    {
+      "id": "CON chinese 285",
+      "name": "阴德",
+      "englishName": "Hidden Virtue",
+      "pronunciation": "Yīndé",
+      "kind": "multiple",
+      "members": [
+        "HIP 51734",
+        "HIP 51808"
+      ],
+      "lines": [
+        [
+          51734,
+          51808
+        ]
+      ],
+      "missingMembers": [
+        "HIP 51734"
+      ],
+      "runtimeLines": [
+        [
+          51808,
+          51808
+        ]
+      ]
+    },
+    {
+      "id": "CON chinese 290",
+      "name": "羽林军",
+      "englishName": "Palace Guard",
+      "pronunciation": "Yǔlínjūn",
+      "kind": "multiple",
+      "members": [
+        "HIP 108797",
+        "HIP 109332",
+        "HIP 109786",
+        "HIP 110391",
+        "HIP 110529",
+        "HIP 109789",
+        "HIP 110641",
+        "HIP 111954",
+        "HIP 112862",
+        "HIP 112362",
+        "HIP 111449",
+        "HIP 112529",
+        "HIP 112211",
+        "HIP 111539",
+        "HIP 110778",
+        "HIP 111086",
+        "HIP 110602",
+        "HIP 110179",
+        "HIP 111200",
+        "HIP 111843",
+        "HIP 112161",
+        "HIP 112615",
+        "HIP 113031",
+        "HIP 112716",
+        "HIP 112542",
+        "HIP 113136",
+        "HIP 113148",
+        "HIP 114341",
+        "HIP 114375",
+        "HIP 114119",
+        "HIP 116247",
+        "HIP 116118",
+        "HIP 115669",
+        "HIP 115438",
+        "HIP 115404",
+        "HIP 115125",
+        "HIP 115115",
+        "HIP 115033",
+        "HIP 114855",
+        "HIP 114164",
+        "HIP 114054",
+        "HIP 113996",
+        "HIP 114939",
+        "HIP 116758",
+        "HIP 116971"
+      ],
+      "lines": [
+        [
+          108797,
+          109332,
+          109786
+        ],
+        [
+          110391,
+          110529,
+          109789
+        ],
+        [
+          110641,
+          111954,
+          112862
+        ],
+        [
+          112362,
+          111449,
+          112529
+        ],
+        [
+          112211,
+          111539,
+          110778
+        ],
+        [
+          111086,
+          110602,
+          110179
+        ],
+        [
+          111200,
+          111843,
+          112161
+        ],
+        [
+          112615,
+          113031,
+          112716
+        ],
+        [
+          112542,
+          113136,
+          113148
+        ],
+        [
+          114341,
+          114375,
+          114119
+        ],
+        [
+          116247,
+          116118,
+          115669
+        ],
+        [
+          115438,
+          115404,
+          115125
+        ],
+        [
+          115115,
+          115033,
+          114855
+        ],
+        [
+          114164,
+          114054,
+          113996
+        ],
+        [
+          114939,
+          116758,
+          116971
+        ]
+      ],
+      "missingMembers": [
+        "HIP 110641",
+        "HIP 112161",
+        "HIP 115125",
+        "HIP 114164"
+      ],
+      "runtimeLines": [
+        [
+          108797,
+          109332
+        ],
+        [
+          109332,
+          109786
+        ],
+        [
+          110391,
+          110529
+        ],
+        [
+          110529,
+          109789
+        ],
+        [
+          111954,
+          112862
+        ],
+        [
+          112362,
+          111449
+        ],
+        [
+          111449,
+          112529
+        ],
+        [
+          112211,
+          111539
+        ],
+        [
+          111539,
+          110778
+        ],
+        [
+          111086,
+          110602
+        ],
+        [
+          110602,
+          110179
+        ],
+        [
+          111200,
+          111843
+        ],
+        [
+          112615,
+          113031
+        ],
+        [
+          113031,
+          112716
+        ],
+        [
+          112542,
+          113136
+        ],
+        [
+          113136,
+          113148
+        ],
+        [
+          114341,
+          114375
+        ],
+        [
+          114375,
+          114119
+        ],
+        [
+          116247,
+          116118
+        ],
+        [
+          116118,
+          115669
+        ],
+        [
+          115438,
+          115404
+        ],
+        [
+          115115,
+          115033
+        ],
+        [
+          115033,
+          114855
+        ],
+        [
+          114054,
+          113996
+        ],
+        [
+          114939,
+          116758
+        ],
+        [
+          116758,
+          116971
+        ]
+      ]
+    },
+    {
+      "id": "CON chinese 301",
+      "name": "折威",
+      "englishName": "Executions",
+      "pronunciation": "Zhéwēi",
+      "kind": "multiple",
+      "members": [
+        "HIP 69415",
+        "HIP 71652",
+        "HIP 71974",
+        "HIP 72929",
+        "HIP 73714"
+      ],
+      "lines": [
+        [
+          69415,
+          71652,
+          71974,
+          72929,
+          73714
+        ]
+      ],
+      "missingMembers": [
+        "HIP 71652"
+      ],
+      "runtimeLines": [
+        [
+          71974,
+          72929
+        ],
+        [
+          72929,
+          73714
+        ],
+        [
+          69415,
+          69415
+        ]
+      ]
+    }
+  ]
+}

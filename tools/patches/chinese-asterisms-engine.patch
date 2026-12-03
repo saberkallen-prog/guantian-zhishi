@@ -1,0 +1,141 @@
+--- a/src/modules/constellations.c
++++ b/src/modules/constellations.c
+@@ -36,6 +36,7 @@
+     constellation_infos_t info;
+     fader_t     visible;
+     fader_t     image_loaded_fader;
++    bool        highlighted; // Application-level asterism highlight; keep star selection.
+ 
+     struct {
+         int         nb_stars;
+@@ -650,7 +651,10 @@
+     if (painter_is_cap_clipped(&painter, FRAME_ICRF, con->lines.cap))
+         return 0;
+ 
+-    vec4_set(lines_color, 0.65, 1.0, 1.0, 0.4);
++    if (selected)
++        vec4_set(lines_color, 1.0, 0.78, 0.35, 0.95);
++    else
++        vec4_set(lines_color, 0.65, 1.0, 1.0, 0.4);
+     vec4_emul(lines_color, painter.color, painter.color);
+ 
+     lines = calloc(con->lines.nb_stars, sizeof(*lines));
+@@ -662,6 +666,8 @@
+ 
+     for (i = 0; i < con->lines.nb_stars; i += 2) {
+         if (!con->lines.stars[i + 0] || !con->lines.stars[i + 1]) continue;
++        // A repeated HIP encodes a single-star asterism, not a zero-length line.
++        if (con->info.lines[i / 2].hip[0] == con->info.lines[i / 2].hip[1]) continue;
+         obj_get_info(con->lines.stars[i + 0], obs, INFO_VMAG, &mag[0]);
+         obj_get_info(con->lines.stars[i + 1], obs, INFO_VMAG, &mag[1]);
+         core_get_point_for_mag(mag[0], &radius[0], NULL);
+@@ -679,6 +685,13 @@
+     for (i = 0; i < con->lines.nb_stars; i += 2) {
+         if (!con->lines.stars[i + 0] || !con->lines.stars[i + 1]) continue;
+         painter.color[3] = opacity;
++        if (con->info.lines[i / 2].hip[0] == con->info.lines[i / 2].hip[1]) {
++            double pos[2], size[2] = {9, 9};
++            painter.color[3] *= visible;
++            if (painter_project(&painter, FRAME_ICRF, lines[i], true, true, pos))
++                paint_2d_ellipse(&painter, NULL, 0, pos, size, NULL);
++            continue;
++        }
+         if (con->info.lines[i / 2].line_weight == LINE_WEIGHT_THIN)
+             painter.color[3] *= 0.25;
+         else if (con->info.lines[i / 2].line_weight == LINE_WEIGHT_BOLD)
+@@ -872,7 +885,7 @@
+     if (!con->first_update_complete) return false;
+ 
+     // Show selected constellation no matter what.
+-    if (core->selection && &con->obj == core->selection)
++    if (con->highlighted || (core->selection && &con->obj == core->selection))
+         return true;
+ 
+     // Only show non centered constellations if 'show_only_pointed' is set.
+@@ -891,16 +904,9 @@
+ {
+     constellation_t *con = (constellation_t*)obj;
+     painter_t painter = *_painter;
+-    const bool selected = core->selection && obj == core->selection;
++    const bool selected = con->highlighted || (core->selection && obj == core->selection);
+     const constellations_t *cons = (const constellations_t*)con->obj.parent;
+     assert(cons);
+-
+-    if (constellation_update(con, painter.obs))
+-        return 0;
+-    if (con->error)
+-        return 0;
+-
+-    assert(con->first_update_complete);
+ 
+     // Early exit if nothing should be rendered.
+     if (    !selected
+@@ -910,11 +916,15 @@
+             && cons->bounds_visible.value == 0.0)
+         return 0;
+ 
++    if (constellation_update(con, painter.obs) || con->error) return 0;
++    assert(con->first_update_complete);
++
+     con->visible.target = constellation_is_visible(con, &painter);
+     if (con->visible.value == 0.0) return 0;
+ 
+     render_lines(con, &painter, selected);
+-    render_label(con, &painter, selected);
++    // Application highlights use the HTML information panel for Chinese text.
++    render_label(con, &painter, core->selection && obj == core->selection);
+     render_img(con, &painter, selected);
+     render_bounds(con, &painter, selected);
+ 
+@@ -994,13 +1004,6 @@
+     fader_update(&cons->labels_visible, dt);
+     fader_update(&cons->bounds_visible, dt);
+ 
+-    // Skip update if not visible.
+-    if (cons->lines_visible.value == 0.0 &&
+-        cons->images_visible.value == 0.0 &&
+-        cons->bounds_visible.value == 0.0 &&
+-        cons->labels_visible.value == 0.0 &&
+-        (!core->selection || core->selection->parent != obj)) return 0;
+-
+     MODULE_ITER(obj, con, "constellation") {
+         fader_update(&con->image_loaded_fader, dt);
+         fader_update(&con->visible, dt);
+@@ -1010,13 +1013,7 @@
+ 
+ static int constellations_render(obj_t *obj, const painter_t *painter)
+ {
+-    constellations_t *cons = (constellations_t*)obj;
+     constellation_t *con;
+-    if (cons->lines_visible.value == 0.0 &&
+-        cons->labels_visible.value == 0.0 &&
+-        cons->images_visible.value == 0.0 &&
+-        cons->bounds_visible.value == 0.0 &&
+-        (!core->selection || core->selection->parent != obj)) return 0;
+ 
+     MODULE_ITER(obj, con, "constellation") {
+         obj_render((obj_t*)con, painter);
+@@ -1051,6 +1048,7 @@
+     .get_designations = constellation_get_designations,
+     .get_2d_ellipse = constellation_get_2d_ellipse,
+     .attributes = (attribute_t[]) {
++        PROPERTY(highlighted, TYPE_BOOL, MEMBER(constellation_t, highlighted)),
+         PROPERTY(description, TYPE_STRING_PTR,
+                  MEMBER(constellation_t, info.description)),
+         {}
+--- a/src/js/obj.js
++++ b/src/js/obj.js
+@@ -304,9 +304,11 @@
+   })
+ 
+   SweObj.prototype._call = function(attr, arg) {
+-    // Replace null and undefined to 0.
+-    if (arg === undefined || arg === null)
++    // Missing argument is a getter; explicit null clears an object pointer.
++    if (arg === undefined)
+       arg = 0
++    else if (arg === null)
++      arg = '0'
+     else
+       arg = JSON.stringify(arg)
+     var cret = obj_call_json_str(this.v, attr, arg)

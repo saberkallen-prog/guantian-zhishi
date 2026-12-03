@@ -1,0 +1,319 @@
+﻿星官ID,中文名,英文名,拼音,图形类型,图形成员数,现代目录成员,本地缺项,资料版本
+CON chinese 001,毕宿,Net,Bìxiù,multiple,9,HIP 20889 / HIP 20648 / HIP 20455 / HIP 20205 / HIP 21421 / HIP 20885 / HIP 20713 / HIP 18724 / HIP 21683,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 002,壁宿,Wall,Bìxiù,multiple,2,HIP 1067 / HIP 677,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 003,参宿,Three Stars,Shēnxiù,multiple,7,HIP 27989 / HIP 26727 / HIP 26311 / HIP 25930 / HIP 24436 / HIP 25336 / HIP 27366,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 004,氐宿,Root,Dīxiù,multiple,4,HIP 72622 / HIP 74392 / HIP 76333 / HIP 74785,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 005,斗宿,Dipper,Dǒuxiù,multiple,6,HIP 89341 / HIP 90496 / HIP 92041 / HIP 92855 / HIP 93864 / HIP 93506,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 006,房宿,Room,Fángxiù,multiple,4,HIP 78820 / HIP 78401 / HIP 78265 / HIP 78104,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 007,鬼宿,Ghosts,Guǐxiù,multiple,4,HIP 41822 / HIP 41909 / HIP 42806 / HIP 42911,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 008,箕宿,Winnowing Basket,Jīxiù,multiple,4,HIP 88635 / HIP 89931 / HIP 90185 / HIP 89642,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 009,角宿,Horn,Jiǎoxiù,multiple,2,HIP 65474 / HIP 66249,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 010,井宿,Well,Jǐngxiù,multiple,9,HIP 35350 / HIP 34088 / HIP 32921 / HIP 32246 / HIP 30883 / HIP 30343 / HIP 31681 / HIP 32362 / HIP 29655,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 011,亢宿,Neck,Kàngxiù,multiple,4,HIP 69427 / HIP 69701 / HIP 70755 / HIP 69974,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 012,奎宿,Legs,Kuíxiù,multiple,16,HIP 4463 / HIP 3693 / HIP 3885 / HIP 3031 / HIP 3092 / HIP 2912 / HIP 3881 / HIP 4436 / HIP 5447 / HIP 5175 / HIP 5586 / HIP 6315 / HIP 6193 / HIP 5742 / HIP 5571 / HIP 5131,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 013,柳宿,Willow,Liǔxiù,multiple,8,HIP 42402 / HIP 42799 / HIP 43234 / HIP 43109 / HIP 42313 / HIP 43813 / HIP 44659 / HIP 45336,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 014,娄宿,Bond,Loúxiù,multiple,3,HIP 9884 / HIP 8903 / HIP 8832,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 015,昴宿,Hairy Head,Mǎoxiù,multiple,7,HIP 17499 / HIP 17531 / HIP 17579 / HIP 17573 / HIP 17608 / HIP 17702 / HIP 17847,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 016,牛宿,Ox,Niúxiù,multiple,6,HIP 100345 / HIP 100064 / HIP 99572 / HIP 100881 / HIP 101123 / HIP 101027,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 017,女宿,Girl,Nǚxiù,multiple,4,HIP 102618 / HIP 103045 / HIP 102945 / HIP 102624,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 018,室宿,Encampment,Shìxiù,multiple,2,HIP 113963 / HIP 113881,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 019,太微右垣,Supreme Palace Right Wall,Tàiwēi Yòuyuán,multiple,5,HIP 57757 / HIP 55434 / HIP 55642 / HIP 54879 / HIP 54872,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 020,太微左垣,Supreme Palace Left Wall,Tàiwēi Zuǒyuán,multiple,5,HIP 60129 / HIP 61941 / HIP 63090 / HIP 63608 / HIP 64241,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 021,天市右垣,Heavenly Market Right Wall,Tiānshì Yòuyuán,multiple,11,HIP 80816 / HIP 80170 / HIP 79043 / HIP 78072 / HIP 77233 / HIP 76276 / HIP 77070 / HIP 77622 / HIP 79593 / HIP 79882 / HIP 81377,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 022,天市左垣,Heavenly Market Left Wall,Tiānshì Zuǒyuán,multiple,11,HIP 84379 / HIP 85693 / HIP 86974 / HIP 88794 / HIP 92614 / HIP 93747 / HIP 92946 / HIP 89962 / HIP 88048 / HIP 86263 / HIP 84012,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 023,危宿,Rooftop,Wēixiù,multiple,3,HIP 109074 / HIP 109427 / HIP 107315,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 024,尾宿,Tail,Wěixiù,multiple,10,HIP 82396 / HIP 82514 / HIP 82671 / HIP 84143 / HIP 86228 / HIP 87073 / HIP 86670 / HIP 85927 / HIP 85696 / HIP 82545,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 025,胃宿,Stomach,Wèixiù,multiple,3,HIP 12719 / HIP 13061 / HIP 13209,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 026,心宿,Heart,Xīnxiù,multiple,3,HIP 80112 / HIP 80763 / HIP 81266,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 027,星宿,Star,Xing Xiu,multiple,7,HIP 46390 / HIP 46509 / HIP 46776 / HIP 47431 / HIP 45811 / HIP 45751 / HIP 46744,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 028,虚宿,Emptiness,Xūxiù,multiple,2,HIP 106278 / HIP 104987,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 029,翼宿,Wings,Yìxiù,multiple,15,HIP 53740 / HIP 55705 / HIP 55598 / HIP 52943 / HIP 57283 / HIP 58188 / HIP 55282 / HIP 56802 / HIP 55874 / HIP 55687 / HIP 53975 / HIP 56633 / HIP 57587 / HIP 54682 / HIP 54204,HIP 53975,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 030,张宿,Extended Net,Zhāngxiù,multiple,6,HIP 48356 / HIP 49841 / HIP 51069 / HIP 49321 / HIP 47452 / HIP 52085,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 031,轸宿,Chariot,Zhěnxiù,multiple,7,HIP 61359 / HIP 60965 / HIP 59803 / HIP 59316 / HIP 60189 / HIP 61174 / HIP 59199,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 032,紫微右垣,Purple Forbidden Right Wall,Zǐwēi Yòuyuán,multiple,7,HIP 68756 / HIP 61281 / HIP 56211 / HIP 46977 / HIP 33104 / HIP 22783 / HIP 15520,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 033,紫微左垣,Purple Forbidden Left Wall,Zǐwēi Zuǒyuán,multiple,8,HIP 75458 / HIP 78527 / HIP 80331 / HIP 83895 / HIP 92782 / HIP 101260 / HIP 114222 / HIP 3721,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 034,觜宿,Turtle Beak,Zīxiù,multiple,3,HIP 26207 / HIP 26176 / HIP 26366,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 035,八谷,Eight Kinds of Crops,Bāgǔ,multiple,8,HIP 28358 / HIP 27949 / HIP 27249 / HIP 24348 / HIP 23040 / HIP 23783 / HIP 23734 / HIP 27971,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 036,八魁,Net for Catching Birds,Bākuí,multiple,6,HIP 910 / HIP 301 / HIP 118178 / HIP 355 / HIP 1803 / HIP 1170,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 037,败瓜,Rotten Gourd,Bàiguā,multiple,5,HIP 101421 / HIP 101483 / HIP 101882 / HIP 101800 / HIP 101916,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 038,败臼,Decayed Mortar,Bàijiù,multiple,4,HIP 108085 / HIP 109111 / HIP 112948 / HIP 112102,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 039,北斗,Northern Dipper,Běidǒu,multiple,7,HIP 54061 / HIP 53910 / HIP 58001 / HIP 59774 / HIP 62956 / HIP 65378 / HIP 67301,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 040,北河,North River,Běihé,multiple,3,HIP 37826 / HIP 36850 / HIP 36366,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 041,北极,Northern Pole,Běijí,multiple,5,HIP 75097 / HIP 72607 / HIP 70692 / HIP 69112 / HIP 62572,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 042,北落师门,North Gate of the Military Camp,Běiluò Shīmén,single,1,HIP 113368,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 043,鳖,River Turtle,Biē,multiple,11,HIP 90422 / HIP 92308 / HIP 93542 / HIP 94005 / HIP 94160 / HIP 94114 / HIP 93825 / HIP 93174 / HIP 92989 / HIP 90968 / HIP 90982,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 044,波斯,Persia,Bōsī,single,1,HIP 101772,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 045,帛度,Textile Ruler,Bódù,multiple,2,HIP 88267 / HIP 88886,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 046,参旗,Banner of Three Stars,Shēnqí,multiple,9,HIP 22667 / HIP 22957 / HIP 22833 / HIP 22845 / HIP 22509 / HIP 22449 / HIP 22549 / HIP 22797 / HIP 23123,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 047,厕,Toilet,Cé,multiple,4,HIP 25985 / HIP 25606 / HIP 27072 / HIP 27654,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 048,策,Whip,Cè,single,1,HIP 4427,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 049,常陈,Royal Guards,Chángchén,multiple,7,HIP 63125 / HIP 62207 / HIP 61692 / HIP 61317 / HIP 60646 / HIP 59831 / HIP 58684,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 050,车府,Big Yard for Chariots,Chēfǔ,multiple,7,HIP 112917 / HIP 111944 / HIP 110351 / HIP 106481 / HIP 103632 / HIP 104060 / HIP 106711,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 051,车骑,Chariots and Cavalry,Chēqí,multiple,3,HIP 74395 / HIP 71536 / HIP 71121,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 052,车肆,Commodity Market,Chēsì,multiple,2,HIP 80628 / HIP 82369,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 053,刍藁,Hay,Chúhāo,multiple,6,HIP 11345 / HIP 12002 / HIP 10642 / HIP 11261 / HIP 11029 / HIP 12390,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 054,杵 (箕宿),Pestle (In Winnowing Basket Mansion),Chǔ (Jīxiù),multiple,3,HIP 86092 / HIP 85792 / HIP 85258,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 055,杵 (危宿),Pestle (In Rooftop Mansion),Chǔ (Wēixiù),multiple,3,HIP 109937 / HIP 109410 / HIP 109056,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 056,长沙 (附轸宿),Changsha (Vassal of Chariot),Chángshā,single,1,HIP 60189,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 057,传舍,Guest House,Zhuànshè,multiple,9,HIP 117371 / HIP 2707 / HIP 4714 / HIP 5589 / HIP 10438 / HIP 13665 / HIP 16228 / HIP 16281 / HIP 16292,HIP 4714,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 058,从官 (房宿),Retinue (In Room Mansion),Cóngguān (Fángxiù),multiple,2,HIP 77634 / HIP 76945,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 059,从官 (太微垣),Retinue (In Supreme Palace Enclosure),Cóngguān (Tàiwēiyuán),single,1,HIP 56975,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 060,大角,Great Horn,Dàjiǎo,single,1,HIP 69673,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 061,大理,Chief Judge,Dàlǐ,single,1,HIP 59504,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 062,大陵,Mausoleum,Dàlíng,multiple,8,HIP 11060 / HIP 13531 / HIP 14632 / HIP 14668 / HIP 14576 / HIP 14354 / HIP 13254 / HIP 12623,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 063,天庙,Celestial Temple,Tiānmiào,unmapped,原资料未提供,,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 064,帝席,Mattress of the Emperor,Dìxí,multiple,3,HIP 69226 / HIP 68478 / HIP 68103,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 065,帝座,Emperor's Seat,Dì zuò,single,1,HIP 84345,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 066,东咸,Eastern Door,Dōngxián,multiple,4,HIP 80894 / HIP 80569 / HIP 80343 / HIP 80975,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 067,斗,Dipper for Liquids,Dǒu,multiple,5,HIP 80463 / HIP 79492 / HIP 79634 / HIP 81008 / HIP 81354,HIP 79634 / HIP 81354,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 068,顿顽,Trials,Dùnwán,multiple,2,HIP 74604 / HIP 75177,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 069,伐 (附参宿),Send Armed Forces To Suppress (Vassal of Three Stars),Fá,multiple,4,HIP 26237 / HIP 26235 / HIP 26241 / HIP 26311,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 070,罚,Punishment,Fá,multiple,3,HIP 79672 / HIP 79005 / HIP 78400,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 071,飞鱼,Flying Fish,Fēiyú,multiple,6,HIP 44382 / HIP 34481 / HIP 41312 / HIP 40817 / HIP 35228 / HIP 37504,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 072,坟墓 (附危宿),Tomb (Vassal of Rooftop),Fénmù,multiple,5,HIP 110960 / HIP 110395 / HIP 111497 / HIP 110672 / HIP 109074,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 073,鈇钺,Axe,Fūyuè,multiple,3,HIP 116889 / HIP 117089 / HIP 117629,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 074,鈇锧,Sickle,Fūzhì,multiple,3,HIP 6960 / HIP 9347 / HIP 9061,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 075,扶筐,Basket for Mulberry Leaves,Fúkuāng,multiple,7,HIP 91755 / HIP 90905 / HIP 90156 / HIP 92512 / HIP 92997 / HIP 93340 / HIP 93713,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 076,附白,White Patched Nearby,Fùbái,multiple,2,HIP 17678 / HIP 13244,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 077,附路,Auxiliary Road,Fùlù,single,1,HIP 2920,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 078,傅说,Fu Yue,Fù Yuè,single,1,HIP 87261,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 079,盖屋,Roofing,Gàiwū,multiple,2,HIP 108874 / HIP 108991,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 080,杠 (附华盖),Canopy Support (Vassal of Canopy of the Emperor),Gàng,multiple,9,HIP 17959 / HIP 14862 / HIP 9763 / HIP 9802 / HIP 9598 / HIP 10031 / HIP 9480 / HIP 8016 / HIP 7078,HIP 9802,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 081,阁道,Flying Corridor,Gédào,multiple,6,HIP 11569 / HIP 8886 / HIP 6686 / HIP 5542 / HIP 3801 / HIP 3504,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 082,梗河,Celestial Lance,Gěnghé,multiple,3,HIP 72105 / HIP 71284 / HIP 71053,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 083,勾陈,Curved Array,Gōuchén,multiple,6,HIP 113116 / HIP 5372 / HIP 11767 / HIP 85822 / HIP 82080 / HIP 77055,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 084,钩钤 (附房宿),Lock (Vassal of Room),Gōuqián,multiple,3,HIP 78933 / HIP 78990 / HIP 78820,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 085,狗,Dog,Gǒu,multiple,2,HIP 96465 / HIP 95477,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 086,狗国,Territory of Dog,Gǒuguó,multiple,4,HIP 98066 / HIP 98353 / HIP 98688 / HIP 98162,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 087,贯索,Coiled Thong,Guànsuǒ,multiple,9,HIP 77048 / HIP 76127 / HIP 75695 / HIP 76267 / HIP 76952 / HIP 77512 / HIP 78159 / HIP 78493 / HIP 78459,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 088,爟,Beacon Fire,Guàn,multiple,4,HIP 40023 / HIP 40881 / HIP 41377 / HIP 40240,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 089,龟,Tortoise,Gui,multiple,5,HIP 83153 / HIP 85267 / HIP 85727 / HIP 82363 / HIP 83081,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 090,海山,Sea and Mountain,Hǎishān,multiple,4,HIP 51232 / HIP 52558 / HIP 56561 / HIP 57363,HIP 52558,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 091,海石,Sea Rock,Hǎishí,multiple,5,HIP 41037 / HIP 45556 / HIP 46974 / HIP 47854 / HIP 48002,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 092,军门,Military Gate,Jūnmén,unmapped,原资料未提供,,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 093,河鼓,Drum at the River,Hégǔ,multiple,3,HIP 98036 / HIP 97649 / HIP 97278,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 094,鹤,Crane,Hè,multiple,12,HIP 109268 / HIP 112122 / HIP 112623 / HIP 112374 / HIP 114996 / HIP 113638 / HIP 114421 / HIP 114131 / HIP 112203 / HIP 110936 / HIP 111043 / HIP 109908,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 095,衡,Railings,Héng,multiple,4,HIP 67464 / HIP 67472 / HIP 68245 / HIP 68862,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 096,候,Astrologer,Hòu,single,1,HIP 86032,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 097,弧矢,Bow and Arrow,Húshǐ,multiple,9,HIP 34444 / HIP 35904 / HIP 37819 / HIP 38901 / HIP 38070 / HIP 37229 / HIP 33579 / HIP 32759 / HIP 35264,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 098,斛,Dipper for Solids,Hú,multiple,4,HIP 82673 / HIP 83000 / HIP 82402 / HIP 82073,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 099,虎贲,Emperor's Bodyguard,Yézhě,single,1,HIP 54951,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 100,瓠瓜,Good Gourd,Hùguā,multiple,5,HIP 102532 / HIP 101958 / HIP 101769 / HIP 102281 / HIP 101589,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 101,华盖,Canopy of the Emperor,Huágài,multiple,7,HIP 7078 / HIP 7650 / HIP 5926 / HIP 5518 / HIP 6692 / HIP 7965 / HIP 9009,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 102,宦者,Eunuch Official,Huàngzhě,multiple,4,HIP 83430 / HIP 83478 / HIP 83613 / HIP 84177,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 103,火鸟,Firebird,Huǒniǎo,multiple,10,HIP 116231 / HIP 116389 / HIP 116602 / HIP 765 / HIP 2072 / HIP 2081 / HIP 3245 / HIP 2472 / HIP 5165 / HIP 6867,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 104,积尸,Cumulative Corpses,Jīshī,single,1,HIP 42673,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 105,积尸,Heap of Corpses,JīShī,single,1,HIP 13879,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 106,积水,Stored water,Jīshuǐ,single,1,HIP 19167,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 107,积薪,Pile of Firewood,Jīxīn,single,1,HIP 37740,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 108,积卒,Group of Soldiers,Jīzú,multiple,2,HIP 78918 / HIP 78384,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 109,夹白,White Patches Attached,Jiābái,multiple,2,HIP 24372 / HIP 19780,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 110,建,Establishment,Jiàn,multiple,6,HIP 93085 / HIP 93683 / HIP 94141 / HIP 94820 / HIP 95168 / HIP 95176,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 111,渐台,Clepsydra Terrace,Jiàntái,multiple,4,HIP 92791 / HIP 92420 / HIP 93194 / HIP 93903,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 112,键闭,Door Bolt,Jiànbì,single,1,HIP 79374,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 113,金鱼,Goldfish,Jīnyú,multiple,5,HIP 19893 / HIP 21281 / HIP 26069 / HIP 27100 / HIP 29134,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 114,进贤,Recommending Virtuous Men,Jìnxiǎn,single,1,HIP 63414,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 115,积水,Accumulated Water,Jīshuǐ,single,1,HIP 35710,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 116,九坎,Nine Water Wells,Jiǔkǎn,single,1,HIP 104680,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 117,九卿,Nine Senior Officers,Jiǔqīng,multiple,3,HIP 61960 / HIP 62267 / HIP 61579,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 118,九斿,Imperial Military Flag,Jiǔyoú,multiple,9,HIP 21515 / HIP 22109 / HIP 22701 / HIP 23221 / HIP 23231 / HIP 22479 / HIP 22263 / HIP 21763 / HIP 23474,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 119,九州殊口,Interpreters of Nine Dialects,Jiǔzhōu Shūkǒu,multiple,6,HIP 19777 / HIP 19587 / HIP 20507 / HIP 21444 / HIP 22024 / HIP 21986,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 120,酒旗,Banner of Wine Shop,Jiǔqí,multiple,3,HIP 47723 / HIP 46771 / HIP 46454,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 121,臼,Mortar,Jiù,multiple,4,HIP 110371 / HIP 109176 / HIP 107354 / HIP 107310,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 122,卷舌,Rolled Tongue,Juǎnshé,multiple,6,HIP 17529 / HIP 18532 / HIP 18614 / HIP 18246 / HIP 17448 / HIP 17313,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 123,军井,Military Well,Jūnjǐng,multiple,4,HIP 24244 / HIP 24327 / HIP 24845 / HIP 24873,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 124,军南门,Southern Military Gate,Nánjūnmén,single,1,HIP 5434,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 125,军市,Market for Soldiers,Jūnshì,multiple,6,HIP 30324 / HIP 31700 / HIP 33092 / HIP 33248 / HIP 33152 / HIP 31125,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 126,糠,Chaff,Kāng,single,1,HIP 85423,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 127,亢池,Boats and Lake,Kàngchí,multiple,4,HIP 70027 / HIP 69260 / HIP 69536 / HIP 69989,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 128,孔雀,Peafowl,Kǒngquè,multiple,11,HIP 86929 / HIP 88866 / HIP 90797 / HIP 92609 / HIP 93015 / HIP 99240 / HIP 102395 / HIP 91792 / HIP 98495 / HIP 105858 / HIP 100751,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 129,哭,Crying,Kū,multiple,2,HIP 108036 / HIP 109472,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 130,库楼,Arsenal,Kùlóu,multiple,10,HIP 68002 / HIP 71352 / HIP 68933 / HIP 67457 / HIP 65936 / HIP 63945 / HIP 61932 / HIP 61622 / HIP 60517 / HIP 60823,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 131,郎将,Captain of the Bodyguards,Lángjiàng,single,1,HIP 62763,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 132,郎位,Officers of the Imperial Guard,Lángwèi,multiple,14,HIP 60742 / HIP 60697 / HIP 60746 / HIP 60904 / HIP 60514 / HIP 60351 / HIP 61071 / HIP 60941 / HIP 59847 / HIP 61394 / HIP 61724 / HIP 60957 / HIP 59501 / HIP 58858,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 133,老人,Old Man,Lǎorén,single,1,HIP 30438,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 134,雷电,Thunder and Lightning,Léidiàn,multiple,6,HIP 115919 / HIP 115444 / HIP 114144 / HIP 112935 / HIP 112447 / HIP 112029,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 135,垒壁阵,Line of Ramparts,Lěibìzhèn,multiple,12,HIP 145 / HIP 118209 / HIP 154 / HIP 443 / HIP 114724 / HIP 112961 / HIP 111123 / HIP 109139 / HIP 107556 / HIP 106985 / HIP 106723 / HIP 107188,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 136,离宫 (附室宿),Resting Palace (Vassal of Encampment),Lígōng,multiple,7,HIP 112440 / HIP 112748 / HIP 112051 / HIP 112158 / HIP 115250 / HIP 115623 / HIP 113881,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 137,离瑜,Jade Ornament on Ladies' Wear,Líyù,multiple,2,HIP 105140 / HIP 106067,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 138,离珠,Pearls on Ladies' Wear,Lízhū,multiple,4,HIP 101936 / HIP 101847 / HIP 101692 / HIP 101101,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 139,砺石,Whetstone,Lìshí,multiple,4,HIP 19205 / HIP 19513 / HIP 20430 / HIP 20250,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 140,列肆,Jewel Market,Lièsì,multiple,2,HIP 80179 / HIP 80883,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 141,灵台,Astronomical Observatory,Língtaí,multiple,3,HIP 54182 / HIP 53824 / HIP 53807,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 142,六甲,Six Jia,Liùjiǎ,multiple,6,HIP 32439 / HIP 33694 / HIP 39538 / HIP 36547 / HIP 23265 / HIP 25110,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 143,罗堰,Network of Dykes,Luóyàn,multiple,3,HIP 101923 / HIP 101984 / HIP 102487,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 144,马腹,Horse's Abdomen,Mǎfù,single,1,HIP 68702,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 145,马尾,Horse's Tail,Mǎwěi,multiple,3,HIP 60710 / HIP 59449 / HIP 59196,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 146,蜜蜂,Bee,Mìfēng,multiple,2,HIP 62322 / HIP 61585,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 147,明堂,The Hall of Glory,Míngtáng,multiple,3,HIP 55945 / HIP 56647 / HIP 56127,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 148,南船,Southern Boat,Nánchuán,multiple,5,HIP 50371 / HIP 51576 / HIP 52419 / HIP 50099 / HIP 45238,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 149,南河,South River,Nánhé,multiple,3,HIP 36041 / HIP 36188 / HIP 37279,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 150,东瓯,Dongou,Dōngōu,unmapped,原资料未提供,,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 151,南门,Southern Gate,Nánmén,multiple,2,HIP 66657 / HIP 71683,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 152,内厨,Inner Kitchen,Nèichú,multiple,2,HIP 62423 / HIP 63076,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 153,内阶,Inner Steps,Nèijiē,multiple,6,HIP 41704 / HIP 45333 / HIP 43903 / HIP 46733 / HIP 43644 / HIP 45455,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 154,内平,High Judge,Nèipíng,multiple,4,HIP 50218 / HIP 49593 / HIP 47631 / HIP 48742,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 155,内屏,Inner Screen,Nèipíng,multiple,4,HIP 57328 / HIP 57380 / HIP 58590 / HIP 58948,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 156,辇道,Imperial Passageway,Niǎndào,multiple,5,HIP 92862 / HIP 94481 / HIP 94713 / HIP 95556 / HIP 97295,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 157,鸟喙,Bird's Beak,Niǎohuì,multiple,7,HIP 110130 / HIP 110838 / HIP 118092 / HIP 2484 / HIP 3330 / HIP 1599 / HIP 118322,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 158,农丈人,Peasant,Nóngzhàngrén,single,1,HIP 91918,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 159,女床,Woman's Bed,Nǚchuáng,multiple,3,HIP 84380 / HIP 84606 / HIP 85112,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 160,女史,Female Protocol,Nǚshǐ,single,1,HIP 87728,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 161,霹雳,Thunderbolt,Pīlì,multiple,5,HIP 113889 / HIP 114971 / HIP 115830 / HIP 116771 / HIP 118268,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 162,平,Judging,Ping,multiple,2,HIP 64962 / HIP 68895,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 163,平道,Flat Road,Píngdào,multiple,2,HIP 64238 / HIP 66803,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 164,屏,Screen,Píng,multiple,2,HIP 24305 / HIP 23685,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 165,七公,Seven Excellencies,Qīgōng,multiple,7,HIP 81497 / HIP 79992 / HIP 79101 / HIP 77760 / HIP 75973 / HIP 75411 / HIP 74666,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 166,器府,House for Musical Instruments,Qìfǔ,unmapped,原资料未提供,,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 167,骑官,Imperial Guards,Qíguān,multiple,10,HIP 76297 / HIP 75141 / HIP 73334 / HIP 73273 / HIP 74117 / HIP 75264 / HIP 74911 / HIP 73807 / HIP 72683 / HIP 71860,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 168,骑阵将军,Chariots and Cavalry General,Qízhèn Jiāngjūn,single,1,HIP 74376,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 169,泣,Weeping,Qì,multiple,2,HIP 110273 / HIP 110003,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 170,天稷,Celestial Cereals,Tiānjì,unmapped,原资料未提供,,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 171,青丘,Green Hill,Qīngqiū,multiple,7,HIP 57936 / HIP 58158 / HIP 56280 / HIP 56332 / HIP 56343 / HIP 56452 / HIP 56922,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 172,阙丘,Palace Gate,Quèqiū,multiple,2,HIP 34724 / HIP 32578,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 173,人,Humans,Rén,multiple,4,HIP 106140 / HIP 105502 / HIP 107348 / HIP 107472,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 174,日,Solar Star,Rì,single,1,HIP 76880,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 175,三公 (太微垣),Three Excellencies (In Supreme Palace Enclosure),Sāngōng(Tàiwēiyuán),multiple,2,HIP 61968 / HIP 62443,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 176,三公 (紫微垣),Three Excellencies (In Purple Forbidden Enclosure),Sāngōng(Zǐwēiyuán),multiple,2,HIP 66234 / HIP 64906,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 177,三角形,Triangle,Sānjiǎoxíng,multiple,3,HIP 74946 / HIP 77952 / HIP 82273,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 178,三师,Three Top Instructors,Sānshī,multiple,2,HIP 44390 / HIP 44857,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 179,三台,Three Steps,Sāntái,multiple,6,HIP 44127 / HIP 44471 / HIP 50372 / HIP 50801 / HIP 55219 / HIP 55203,HIP 55203,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 180,尚书,Royal Secretary,Shàngshū,multiple,5,HIP 85805 / HIP 80650 / HIP 81660 / HIP 80161 / HIP 82860,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 181,少微,Junior Officers,Shàowēi,multiple,4,HIP 54347 / HIP 53417 / HIP 52457 / HIP 52686,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 182,蛇腹,Snake's Abdomen,Shéfù,multiple,4,HIP 12876 / HIP 12394 / HIP 11001 / HIP 8928,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 183,蛇首,Snake's Head,Shéshǒu,multiple,2,HIP 9236 / HIP 17440,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 184,蛇尾,Snake's Tail,Shéwěi,multiple,4,HIP 2021 / HIP 110078 / HIP 107089 / HIP 104043,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 185,神宫 (附尾宿),Changing Room (Vassal of Tail),shéngōng,single,1,HIP 82676,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 186,十二国,Twelve States,Shíèrguó,multiple,8,HIP 104019 / HIP 103703 / HIP 104139 / HIP 105143 / HIP 105515 / HIP 106568 / HIP 104429 / HIP 104452,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 187,十字架,Cross,Shízìjià,multiple,4,HIP 61084 / HIP 60718 / HIP 62434 / HIP 59747,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 188,屎,Excrement,Shǐ,single,1,HIP 27204,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 189,市楼,Municipal Office,Shìlóu,multiple,6,HIP 86284 / HIP 86565 / HIP 88404 / HIP 84880 / HIP 85397 / HIP 86768,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 190,势,Eunuch,Shì,multiple,4,HIP 51685 / HIP 51556 / HIP 52638 / HIP 53229,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 191,水府,Official for Irrigation,Shuǐfǔ,multiple,4,HIP 29038 / HIP 29426 / HIP 29704 / HIP 29434,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 192,水委,Crooked Running Water,Shuǐweǐ,multiple,3,HIP 7588 / HIP 5348 / HIP 3405,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 193,水位,Water Level,Shuǐweì,multiple,4,HIP 36425 / HIP 37921 / HIP 39567 / HIP 40167,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 194,司非,Deified Judge of Right and Wrong,Sīfēi,multiple,2,HIP 104521 / HIP 104858,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 195,司怪,Deity in Charge of Monsters,Sīguài,multiple,4,HIP 28237 / HIP 28734 / HIP 28716 / HIP 27913,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 196,司禄,Deified Judge of Rank,Sīlù,multiple,2,HIP 107575 / HIP 106944,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 197,司命,Deified Judge of Life,Sīmìng,multiple,2,HIP 106942 / HIP 107144,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 198,司危,Deified Judge of Disaster and Good Fortune,Sīwēi,multiple,2,HIP 105570 / HIP 105413,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 199,四渎,Four Channels,Sìdú,multiple,4,HIP 34033 / HIP 32533 / HIP 31216 / HIP 30419,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 200,四辅,Four Advisors,Sìfǔ,multiple,2,HIP 51502 / HIP 51384,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 201,孙,Grandson,Sūn,multiple,2,HIP 29807 / HIP 29034,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 202,太阳守,Guard of the Sun,Tàiyángshǒu,single,1,HIP 57399,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 203,太乙,First Great One,Tàiyǐ,single,1,HIP 66798,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 204,太子,Crown Prince,Tàizǐ,single,1,HIP 57565,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 205,太尊,Royals,Tiānláo,single,1,HIP 54539,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 206,螣蛇,Flying Serpent,Téngshé,multiple,20,HIP 111169 / HIP 110609 / HIP 107533 / HIP 107136 / HIP 106886 / HIP 108165 / HIP 109857 / HIP 110538 / HIP 118243 / HIP 117863 / HIP 117301 / HIP 115990 / HIP 111674 / HIP 113919 / HIP 114570 / HIP 115022 / HIP 116584 / HIP 117221 / HIP 116805 / HIP 116631,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 207,天阿,Celestial Concave,Tiānē,single,1,HIP 15696,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 208,天棓,Celestial Flail,Tiānbàng,multiple,5,HIP 87585 / HIP 85829 / HIP 85670 / HIP 87833 / HIP 86414,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 209,天弁,Market Officer,Tiānbiàn,multiple,9,HIP 91117 / HIP 91726 / HIP 91845 / HIP 92175 / HIP 93026 / HIP 93429 / HIP 93805 / HIP 93717 / HIP 93526,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 210,天仓,Square Celestial Granary,Tiāncāng,multiple,6,HIP 1562 / HIP 5364 / HIP 6537 / HIP 8645 / HIP 8102 / HIP 9326,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 211,天谗,Celestial Slander,Tiānchán,single,1,HIP 17886,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 212,天厨,Celestial Kitchen,Tiānchú,multiple,6,HIP 94376 / HIP 96100 / HIP 97433 / HIP 98702 / HIP 98583 / HIP 95081,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 213,天船,Celestial Boat,Tiānchuán,multiple,9,HIP 13268 / HIP 14328 / HIP 15863 / HIP 16826 / HIP 17358 / HIP 19343 / HIP 19812 / HIP 20156 / HIP 19949,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 214,天床,Celestial Bed,Tiānchuáng,multiple,6,HIP 69373 / HIP 74605 / HIP 77277 / HIP 79414 / HIP 73199 / HIP 72181,HIP 72181,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 215,天大将军,Great General of Heaven,Tiāndàjiāngjūn,multiple,11,HIP 9640 / HIP 8068 / HIP 7607 / HIP 6999 / HIP 7719 / HIP 7513 / HIP 7818 / HIP 9021 / HIP 10064 / HIP 10670 / HIP 10644,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 216,天桴,Celestial Drumstick,Tiānfú,multiple,4,HIP 99473 / HIP 98844 / HIP 97980 / HIP 97804,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 217,天辐,Celestial Spokes,Tiānfú,multiple,2,HIP 76470 / HIP 76600,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 218,天纲,Materials for Making Tents,Tiāngāng,single,1,HIP 113246,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 219,天高,Celestial High Terrace,Tiāngāo,multiple,4,HIP 23497 / HIP 22565 / HIP 23949 / HIP 24822,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 220,天钩,Celestial Hook,Tiāngōu,multiple,9,HIP 102253 / HIP 99731 / HIP 101093 / HIP 102422 / HIP 105199 / HIP 108917 / HIP 110817 / HIP 112724 / HIP 115088,HIP 99731,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 221,天狗,Celestial Dog,Tiāngǒu,multiple,6,HIP 42312 / HIP 42884 / HIP 42515 / HIP 42828 / HIP 43409 / HIP 43825,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 222,天关,Celestial Pass,Tiānguān,single,1,HIP 26451,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 223,天皇大帝,Great Emperor of Heaven,Tiānhuángdàdì,single,1,HIP 109693,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 224,天潢,Celestial Pier,Tiānhua8ng,multiple,5,HIP 24879 / HIP 25541 / HIP 25292 / HIP 24340 / HIP 24504,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 225,天溷,Celestial Pigsty,Tiānhùn,multiple,4,HIP 4257 / HIP 4371 / HIP 3559 / HIP 3455,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 226,天鸡,Celestial Cock,Tiānjī,multiple,2,HIP 96950 / HIP 97290,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 227,天记,Judge for Estimating the Age of Animals,Tiānjì,single,1,HIP 44816,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 228,天纪,Celestial Discipline,Tiānjì,multiple,8,HIP 80181 / HIP 81693 / HIP 83207 / HIP 83313 / HIP 83462 / HIP 84573 / HIP 86178 / HIP 87808,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 229,天江,Celestial River,Tiānjiāng,multiple,4,HIP 84314 / HIP 84405 / HIP 84970 / HIP 85340,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 230,天街,Celestial Street,Tiānjiē,multiple,2,HIP 20641 / HIP 19990,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 231,天节,Celestial Tally,Tiānjié,multiple,8,HIP 20732 / HIP 21273 / HIP 20219 / HIP 20901 / HIP 21589 / HIP 21735 / HIP 21402 / HIP 20522,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 232,天津,Celestial Ford,Tiānjīn,multiple,9,HIP 104732 / HIP 105138 / HIP 104887 / HIP 103413 / HIP 102098 / HIP 99639 / HIP 97165 / HIP 100453 / HIP 102488,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 233,天厩,Celestial Stable,Tiānjiù,multiple,3,HIP 1366 / HIP 1686 / HIP 1473,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 234,天狼,Celestial Wolf,Tiānláng,single,1,HIP 32349,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 235,天牢,Celestial Prison,Tàizūn,multiple,6,HIP 53295 / HIP 56034 / HIP 53721 / HIP 56148 / HIP 53838 / HIP 55560,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 236,天垒城,Celestial Ramparts,Tiānlěichéng,multiple,13,HIP 106786 / HIP 107382 / HIP 107487 / HIP 107517 / HIP 107527 / HIP 105668 / HIP 104974 / HIP 103728 / HIP 103640 / HIP 104459 / HIP 105019 / HIP 105574 / HIP 105761,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 237,天理,Judge for Nobility,Tiānlǐ,multiple,4,HIP 55060 / HIP 55797 / HIP 58181 / HIP 58259,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 238,天廪,Celestial Foodstuff,Tiānlǐn,multiple,4,HIP 16369 / HIP 16322 / HIP 16083 / HIP 15900,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 239,天门,Celestial Gate,Tiānmén,multiple,2,HIP 64407 / HIP 65639,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 240,天钱,Celestial Money,Tiānqián,multiple,5,HIP 108952 / HIP 107608 / HIP 107380 / HIP 109285 / HIP 109422,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 241,天枪,Celestial Spear,Tiānqiāng,multiple,3,HIP 69481 / HIP 69713 / HIP 70497,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 242,天囷,Circular Celestial Granary,Tiānqūn,multiple,13,HIP 14135 / HIP 15619 / HIP 13954 / HIP 12828 / HIP 10324 / HIP 11484 / HIP 12093 / HIP 12706 / HIP 12387 / HIP 11791 / HIP 11046 / HIP 10234 / HIP 10305,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 243,天乳,Celestial Milk,Tiānrǔ,single,1,HIP 77516,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 244,天社,Celestial Earth God's Temple,Tiānshè,multiple,5,HIP 39953 / HIP 42570 / HIP 42913 / HIP 45941 / HIP 46701,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 245,天田 (角宿),Celestial Farmland (In Horn Mansion),Tiāntián (Jiǎoxiù),multiple,2,HIP 68520 / HIP 66200,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 246,天田 (牛宿),Celestial Farmland (In Ox Mansion),Tiāntián (Niúxiù),multiple,4,HIP 104750 / HIP 102978 / HIP 104234 / HIP 102485,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 247,天相,Celestial Premier,Tiānxiàng,multiple,2,HIP 49812 / HIP 50414,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 248,天乙,Celestial Great One,Tiānyǐ,single,1,HIP 67627,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 249,天阴,Celestial Yin Force,Tiānyīn,multiple,3,HIP 15737 / HIP 15110 / HIP 14838,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 250,天庾,Ricks of Grain,Tiānyǔ,single,1,HIP 11918,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 251,天渊,Celestial Spring,Tiānyuān,multiple,3,HIP 95294 / HIP 95241 / HIP 95347,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 252,天园,Celestial Orchard,Tiānyuán,multiple,13,HIP 7083 / HIP 9007 / HIP 10602 / HIP 11407 / HIP 12413 / HIP 13847 / HIP 17351 / HIP 17797 / HIP 17874 / HIP 20042 / HIP 20535 / HIP 21393 / HIP 21248,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 253,天苑,Celestial Meadows,Tiānyuàn,multiple,16,HIP 18543 / HIP 17593 / HIP 17378 / HIP 16537 / HIP 15197 / HIP 13701 / HIP 12770 / HIP 12843 / HIP 13288 / HIP 14146 / HIP 15474 / HIP 16611 / HIP 17651 / HIP 17717 / HIP 18216 / HIP 18673,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 254,天籥,Celestial Keyhole,Tiānyuè,multiple,7,HIP 87706 / HIP 86736 / HIP 86352 / HIP 86060 / HIP 85755 / HIP 85783 / HIP 87072,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 255,天柱,Celestial Pillar,Tiānzhù,multiple,5,HIP 102208 / HIP 104105 / HIP 98401 / HIP 94083 / HIP 88127,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 256,天樽,Celestial Wine Cup,Tiānzūn,multiple,3,HIP 35846 / HIP 35550 / HIP 33927,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 257,屠肆,Butcher's Shops,Túsì,multiple,2,HIP 90139 / HIP 88657,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 258,土公,Official for Earthworks and Buildings,Tǔgōng,multiple,2,HIP 194 / HIP 2025,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 259,土公吏,Official for Materials Supply,Tǔgōnglì,multiple,2,HIP 110386 / HIP 110986,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 260,土司空,Master of Constructions,Tǔsīkōng,single,1,HIP 3419,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 261,外厨,Outer Kitchen,Wàichú,multiple,3,HIP 41375 / HIP 42835 / HIP 43305,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 262,外屏,Outer Fence,Wàipíng,multiple,7,HIP 9487 / HIP 8833 / HIP 7884 / HIP 7007 / HIP 5737 / HIP 4906 / HIP 3786,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 263,王良,Wang Liang,Wáng Liáng,multiple,5,HIP 746 / HIP 2599 / HIP 3821 / HIP 3179 / HIP 2505,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 264,王良 (土司空),Master of Constructions (In Legs Mansion),Tǔsīkōng,unmapped,原资料未提供,,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 265,文昌,Administrative Center,Wénchāng,multiple,5,HIP 48319 / HIP 48402 / HIP 46853 / HIP 44901 / HIP 45493,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 266,五车,Five Chariots,Wǔchē,multiple,5,HIP 23015 / HIP 24608 / HIP 28360 / HIP 28380 / HIP 25428,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 267,五帝内座,Interior Seats of the Five Emperors,Wǔdì NèiZuò,multiple,5,HIP 14417 / HIP 9727 / HIP 13055 / HIP 15547 / HIP 19461,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 268,五帝座,Seats of the Five Emperors,Wǔdì Zuò,multiple,5,HIP 57632 / HIP 57646 / HIP 57320 / HIP 58159 / HIP 57779,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 269,五诸侯,Five Feudal Kings,Wǔ Zhūhóu,multiple,5,HIP 33018 / HIP 34693 / HIP 36046 / HIP 36962 / HIP 38538,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 270,五诸侯,Five Lords,Wǔ Zhūhóu,multiple,4,HIP 63948 / HIP 63355 / HIP 62356 / HIP 59819,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 271,西咸,Western Door,Xīxián,multiple,4,HIP 78727 / HIP 78207 / HIP 77853 / HIP 77060,HIP 78727,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 272,奚仲,Xi Zhong,Xī Zhòng,multiple,4,HIP 94779 / HIP 95853 / HIP 96441 / HIP 96895,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 273,咸池,Pool of Harmony,Xiánchí,multiple,3,HIP 25048 / HIP 25810 / HIP 24813,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 274,相,Prime Minister,Xiàng,single,1,HIP 60485,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 275,小斗,Little Dipper,Xiǎodǒu,multiple,9,HIP 60000 / HIP 58484 / HIP 51839 / HIP 52633 / HIP 46928 / HIP 46107 / HIP 43012 / HIP 40888 / HIP 36982,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 276,幸臣,Officer of Honour,Xìngchén,single,1,HIP 58519,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 277,虚梁,Temple,Xūliáng,multiple,4,HIP 110023 / HIP 110578 / HIP 111710 / HIP 113345,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 278,轩辕,Xuanyuan,Xuānyuán,multiple,17,HIP 44248 / HIP 44700 / HIP 45688 / HIP 45860 / HIP 47617 / HIP 47701 / HIP 46146 / HIP 46750 / HIP 47908 / HIP 48455 / HIP 50335 / HIP 50583 / HIP 49583 / HIP 49669 / HIP 47508 / HIP 51624 / HIP 49637,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 279,玄戈,Sombre Lance,Xuángē,single,1,HIP 69732,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 280,钺 (附井宿),Battle Axe (Vassal of Well),Yué,single,1,HIP 29655,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 281,阳门,Gate of Yang,Yángmén,multiple,2,HIP 71865 / HIP 72010,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 282,野鸡,Wild Cockerel,Yějī,single,1,HIP 31592,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 283,谒者,Usher to the Court,Yézhě,single,1,HIP 60172,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 284,异雀,Exotic Bird,Yìquè,multiple,9,HIP 84969 / HIP 84979 / HIP 81852 / HIP 81065 / HIP 70638 / HIP 80047 / HIP 69896 / HIP 72370 / HIP 70248,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 285,阴德,Hidden Virtue,Yīndé,multiple,2,HIP 51734 / HIP 51808,HIP 51734,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 286,右更,Official in Charge of Pasturing,Yòugēng,multiple,5,HIP 6706 / HIP 7097 / HIP 7535 / HIP 8198 / HIP 7710,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 287,右旗,Right Flag,Yòuqí,multiple,9,HIP 96229 / HIP 96665 / HIP 95501 / HIP 95585 / HIP 96468 / HIP 96392 / HIP 96556 / HIP 96483 / HIP 97928,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 288,右摄提,Right Conductor,Yòushètí,multiple,3,HIP 67927 / HIP 67275 / HIP 67459,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 289,鱼,Fish,Yú,single,1,HIP 87616,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 290,羽林军,Palace Guard,Yǔlínjūn,multiple,45,HIP 108797 / HIP 109332 / HIP 109786 / HIP 110391 / HIP 110529 / HIP 109789 / HIP 110641 / HIP 111954 / HIP 112862 / HIP 112362 / HIP 111449 / HIP 112529 / HIP 112211 / HIP 111539 / HIP 110778 / HIP 111086 / HIP 110602 / HIP 110179 / HIP 111200 / HIP 111843 / HIP 112161 / HIP 112615 / HIP 113031 / HIP 112716 / HIP 112542 / HIP 113136 / HIP 113148 / HIP 114341 / HIP 114375 / HIP 114119 / HIP 116247 / HIP 116118 / HIP 115669 / HIP 115438 / HIP 115404 / HIP 115125 / HIP 115115 / HIP 115033 / HIP 114855 / HIP 114164 / HIP 114054 / HIP 113996 / HIP 114939 / HIP 116758 / HIP 116971,HIP 110641 / HIP 112161 / HIP 115125 / HIP 114164,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 291,玉井,Jade Well,Yùjǐng,multiple,4,HIP 23972 / HIP 23364 / HIP 23875 / HIP 24674,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 292,御女,Maids-in-waiting,Yùnǚ,multiple,4,HIP 94648 / HIP 92112 / HIP 85852 / HIP 89937,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 293,月,Lunar Star,Yuè,single,1,HIP 19038,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 294,附耳 (附毕宿),Whisper (Vassal of Net),Fùěr,single,1,HIP 21683,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 295,云雨,Cloud and Rain,Yúnyǔ,multiple,4,HIP 115738 / HIP 115951 / HIP 117491 / HIP 116928,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 296,造父,Zaofu,Zàofǔ,multiple,5,HIP 110991 / HIP 109492 / HIP 109556 / HIP 107259 / HIP 107418,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 297,长垣,Long Wall,Chángyuán,multiple,4,HIP 51585 / HIP 52689 / HIP 52911 / HIP 51775,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 298,丈人,Grandfather,Zhàngrén,multiple,2,HIP 26634 / HIP 25859,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 299,招摇,Twinkling Indicator,Zhāoyáo,single,1,HIP 71075,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 300,辅 (附北斗),Assistant (Vassal of Northern Dipper),Fǔ,single,1,HIP 65477,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 301,折威,Executions,Zhéwēi,multiple,5,HIP 69415 / HIP 71652 / HIP 71974 / HIP 72929 / HIP 73714,HIP 71652,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 302,阵车,Battle Chariots,Zhènchē,multiple,3,HIP 72571 / HIP 73566 / HIP 74857,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 303,右辖 (附轸宿),Right linchpin (Vassal of Chariot),Yoùxiá,single,1,HIP 59199,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 304,织女,Weaving Girl,Zhinǚ,multiple,3,HIP 91919 / HIP 91262 / HIP 91971,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 305,左辖 (附轸宿),Left linchpin (Vassal of Chariot),Zuǒxiá,single,1,HIP 61174,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 306,周鼎,Tripod of the Zhou,Zhōudǐng,multiple,3,HIP 64394 / HIP 63462 / HIP 64022,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 307,诸王,Feudal Kings,Zhūwáng,multiple,6,HIP 27830 / HIP 26640 / HIP 25695 / HIP 23900 / HIP 23068 / HIP 21881,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 308,柱 (毕宿),Pillars (In Net Mansion),Zhù (Bìxiù),multiple,8,HIP 23416 / HIP 23453 / HIP 23767 / HIP 27639 / HIP 27673 / HIP 27483 / HIP 25984 / HIP 26536,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 309,柱 (角宿),Pillars (In Horn Mansion),Zhù (Jiǎoxiù),multiple,10,HIP 70300 / HIP 70090 / HIP 68523 / HIP 68282 / HIP 69996 / HIP 70574 / HIP 67786 / HIP 67669 / HIP 67153 / HIP 65109,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 310,柱史,Official of Royal Archives,Zhùshǐ,single,1,HIP 89908,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 311,子,Son,Zǐ,multiple,2,HIP 27810 / HIP 27628,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 312,宗,Patriarchal Clan,Zōng,multiple,2,HIP 92043 / HIP 92161,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 313,宗人,Official of Religious Ceremonies,Zōngrén,multiple,4,HIP 88149 / HIP 88192 / HIP 88290 / HIP 88601,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 314,宗正,Official for the Royal Clan,Zōngzhèng,multiple,2,HIP 86742 / HIP 87108,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 315,左更,Official in Charge of the Forest,Zuǒgēng,multiple,5,HIP 12332 / HIP 12640 / HIP 12803 / HIP 13327 / HIP 13165,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 316,左旗,Left Flag,Zuǒqí,multiple,9,HIP 96757 / HIP 96837 / HIP 97365 / HIP 97496 / HIP 98337 / HIP 98438 / HIP 98234 / HIP 98754 / HIP 99742,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 317,左摄提,Left Conductor,Zuǒshètí,multiple,3,HIP 72125 / HIP 71762 / HIP 71795,,2d80ce70984c14bba7da2d31a0f9b27e292861c9
+CON chinese 318,座旗,Seat Flags,Zuòqí,multiple,9,HIP 32562 / HIP 33485 / HIP 32173 / HIP 32480 / HIP 31832 / HIP 32844 / HIP 31789 / HIP 31771 / HIP 33041,,2d80ce70984c14bba7da2d31a0f9b27e292861c9

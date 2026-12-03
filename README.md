@@ -6,11 +6,11 @@
 
 - Stellarium Web Engine 已从固定源码提交 `2103935134e09ba1715171241769fce03cebebe4` 编译为本地 JS/WASM；无需 API Key，无云端计算费用。
 - 基础星表、银河、日月低分辨率纹理和 Guéreins 示例地景均位于 `dist/vendor/stellarium`，本版运行所需资源不依赖外部 CDN。并非完整 Gaia 星表。
-- 支持北斗七星定位和说明、时间滑块/播放、杭州/北京/洛阳切换、北斗连线、大气、地景、方位网格开关，以及浏览器本地观察记录。
+- 收录318个中国星官及3,034个天体条目，提供中文名／现代名称／HIP搜索、成员列表、全部星官总开关、选中恒星关联高亮和单星圆环。300个星官成员完整匹配、12个部分匹配、6个原资料缺图形；2,954个天体匹配本地星表，缺项保留说明。另支持时间播放、三城市切换、大气／地景／网格开关及本地手记。
 - 固定 UTC+8 显示，季节按钮选择2026年节气附近示例日期的20:00，不代表精确交节瞬间；原太阳页仍使用北纬35°教学模型。
-- `sky-model.js` 管理观测数据，`sky.js` 负责引擎适配和页面交互；新增星官应扩展数据与教学图层。
+- `sky-model.js` 管理观测数据，`sky.js` 负责引擎适配和页面交互，`asterism-model.js` 管理星官关联。固定来源、可重建数据管线、统计口径和后续扩展方式见 `data-sources/chinese/README.md`。文化故事暂未扩展。
 - `sky-sources.html` 提供来源、许可与源码下载。新接入代码按 AGPL-3.0 提供，上游依赖和素材保留各自许可。
-- 校验：`node --test tests/model.test.cjs tests/learning.test.cjs tests/sky.test.cjs`；`node tests/engine-smoke.cjs` 验证实际 WASM 初始化、本地七星检索、坐标转换和对象选择，不包含画面渲染测试。
+- 校验：`node --test tests/model.test.cjs tests/learning.test.cjs tests/sky.test.cjs tests/asterisms.test.cjs`；`node tests/engine-smoke.cjs` 验证实际 WASM 初始化、坐标转换、312个星官对象及独立于恒星选择的高亮，不包含画面渲染测试。
 - 验证限制：当前浏览器自动化连接不可用，桌面/手机实际渲染、触摸和视觉布局仍需在浏览器检查。不得将核心测试通过视为视觉验收通过。
 
 引擎构建使用 Emscripten 1.39.17（与上游 Dockerfile 一致），工具仅安装于被 Git 忽略的 `.build-tools/`。对应源码包包含 Windows 构建适配、高分屏画布尺寸修复、触屏坐标修复，以及具名恒星 HIP 编号补全。完整步骤见源码包中的 `BUILDING-GUANTIAN.txt`。新修改后运行 `python tools/package-sky-source.py` 更新下载包。

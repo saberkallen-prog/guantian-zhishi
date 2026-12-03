@@ -1,0 +1,13 @@
+.search-label{display:block;font-size:13px;color:#d9bd82;margin-bottom:6px}
+#sky-search{width:100%;min-width:0;padding:9px 10px;color:#eef1ed;background:#ffffff0c;border:1px solid #ffffff35;border-radius:6px;font-size:13px}
+#search-results{display:grid;gap:5px;max-height:230px;overflow:auto;margin-top:8px;font-size:13px}
+#search-results:empty{display:none}
+#search-results button{text-align:left;padding:7px 9px;border-color:#ffffff30}
+#asterism-info details{border-top:1px solid #ffffff25;padding:10px 0;font-size:13px}
+#asterism-info summary{cursor:pointer;color:#d9bd82}
+#asterism-info .member-button{font-size:12px;padding:5px 8px;margin:3px 4px 3px 0;border-color:#ffffff30}
+#asterism-info button:disabled{cursor:default;opacity:.5}
+#modern-names{overflow-wrap:anywhere}
+.knowledge{max-height:760px;overflow:auto}
+.note a{text-decoration:underline}
+@media(max-width:760px){.knowledge{max-height:none}}

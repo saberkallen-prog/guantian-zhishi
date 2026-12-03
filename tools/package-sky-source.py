@@ -20,7 +20,7 @@ def package():
     source = ROOT / 'dist/source'
     source.mkdir(exist_ok=True)
     with zipfile.ZipFile(source / 'guantian-source.zip', 'w', zipfile.ZIP_DEFLATED) as z:
-        for base in [ROOT / 'dist', ROOT / 'tests', ROOT / 'tools']:
+        for base in [ROOT / 'dist', ROOT / 'tests', ROOT / 'tools', ROOT / 'data-sources']:
             for p in sorted(base.rglob('*')):
                 if not p.is_file() or source in p.parents or '__pycache__' in p.parts:
                     continue

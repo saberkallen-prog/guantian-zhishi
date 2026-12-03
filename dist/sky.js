@@ -2,10 +2,49 @@
 (()=>{
   'use strict';
   const $=s=>document.querySelector(s),M=window.SkyModel,params=new URLSearchParams(location.search);
+  const data=window.ChineseSkyData,A=window.AsterismModel(data),highlighted=new Map();
   let term=params.has('term')?Number(params.get('term')):3;if(!Number.isInteger(term)||term<0||term>23)term=3;
   let stel=null,selected=null,playing=false,last=0,simTime=0,ready=false;
   $('#date').value=M.termDate(term);$('#time').value=1200;
   const starButtons=M.stars.map(star=>{const b=document.createElement('button');b.textContent=star.name;b.disabled=true;b.addEventListener('click',()=>focusStar(star));$('#star-buttons').append(b);return b;});
+  const clearSelection=document.createElement('button');clearSelection.textContent='清除选择';clearSelection.disabled=true;clearSelection.addEventListener('click',()=>{stel.core.selection=null;showObject(null);});$('.view-tools').append(clearSelection);
+  $('#catalogue-summary').textContent=`已收录 ${data.stats.asterisms} 个星官（${data.stats.singleStarAsterisms} 个单星星官）。${data.stats.completeAsterisms} 个成员全部匹配；其余保留缺项说明。`;
+  function highlight(object){
+    const ids=new Set(A.highlightIds(object));
+    for(const [id,con] of highlighted){if(!ids.has(id)){con.highlighted=false;con.destroy();highlighted.delete(id);}}
+    for(const id of ids){if(highlighted.has(id))continue;const con=stel.getObj(id);if(con){con.highlighted=true;highlighted.set(id,con);}}
+  }
+  function renderGroups(object){
+    const container=$('#asterism-info');container.replaceChildren();
+    for(const g of A.groupsFor(object)){
+      const details=document.createElement('details'),summary=document.createElement('summary');
+      summary.textContent=`${g.name} · ${g.members.length} 星${g.kind==='single'?' · 单星标记':''}`;details.append(summary);
+      const p=document.createElement('p');p.className='note';
+      p.textContent=`${g.englishName}。${object.groups.includes(g.id)?'当前恒星是图形成员。':'当前天体通过名称关联（如增星），不是原始连线成员。'}${g.missingMembers.length?` 本地星表缺 ${g.missingMembers.length} 个成员，显示已匹配部分，不跨越缺项补线。`:''}`;details.append(p);
+      for(const id of g.members){const s=A.objects[id],b=document.createElement('button');b.className='member-button';b.textContent=`${s.names[0]||id}${s.matched?'':'（未匹配）'}`;b.title=[id,...s.modernNames].join(' / ');b.disabled=!s.matched;b.addEventListener('click',()=>focusStar({hip:Number(id.slice(4))}));details.append(b);}
+      container.append(details);
+    }
+  }
+  $('#sky-search').addEventListener('input',()=>{
+    const results=$('#search-results');results.replaceChildren();
+    const query=$('#sky-search').value,found=A.search(query);
+    if(query.trim()&&!found.length){results.textContent='没有找到对应名称或编号。';return;}
+    for(const item of found){const b=document.createElement('button');b.textContent=`${item.label} · ${item.kind==='group'?'星官':item.id}`;
+      b.addEventListener('click',()=>{if(!ready){$('#search-status').textContent='星表准备中，请稍后再试。';return;}
+        const g=item.kind==='group'?A.groups.get(item.id):null;
+        const id=g?g.members.find(k=>A.objects[k].matched):item.id;
+        if(!id||!A.objects[id]?.matched){
+          stel.core.selection=null;highlight(null);$('#star-facts').hidden=true;$('#visibility-note').textContent='';
+          const entry=A.objects[id];$('#object-name').textContent=item.label;
+          $('#object-kind').textContent=g?'星官 · 原资料未提供图形':'已收录 · 本地尚未匹配';
+          $('#object-description').textContent=g?`${g.englishName}。本版本仅有星官名称，未提供可绘制的成员和连线，待补充核对。`:`中国星名：${entry.names.join('、')||entry.englishNames.join('、')}。`;
+          $('#modern-names').textContent=entry?`现代标识：${entry.modernNames.join(' / ')}`:'';renderGroups(entry);
+          $('#search-status').textContent='资料已显示；暂不能在天空定位。';return;
+        }
+        focusStar({hip:Number(id.slice(4))});$('#search-status').textContent=g?`已定位 ${g.name} 的一个成员；展开下方星官可查看全部成员。`:'';
+      });results.append(b);
+    }
+  });
   function dateValid(){return $('#date').checkValidity()&&Number.isFinite(M.toUTC($('#date').value,$('#time').value));}
   function reflect(){
     const city=M.cities[$('#city').value],minutes=Number($('#time').value),clock=`${String(Math.floor(minutes/60)).padStart(2,'0')}:${String(minutes%60).padStart(2,'0')}`;
@@ -26,12 +65,15 @@
     }catch{ $('#visibility-note').textContent='目标坐标正在加载。'; }
   }
   function showObject(obj){
-    selected=obj;if(!obj)return;
+    selected=obj;
+    if(!obj){highlight(null);$('#object-name').textContent='选择一颗星';$('#object-kind').textContent='星官与恒星';$('#object-description').textContent='点击天空中的恒星，或搜索中国星名、星官名及 HIP 编号。';$('#star-facts').hidden=true;$('#asterism-info').replaceChildren();$('#modern-names').textContent='';$('#visibility-note').textContent='';starButtons.forEach(b=>b.classList.remove('selected'));return;}
     let names=[];try{names=obj.designations();}catch{}
     const known=M.stars.find(s=>names.some(n=>n===`HIP ${s.hip}`));
-    $('#object-name').textContent=known?.name||(names[0]||'已选天体').replace(/^NAME /,'');
-    $('#object-kind').textContent=known?`北斗七星 · ${known.part}`:'现代星表中的天体';
-    $('#object-description').textContent=known?.text||'这是引擎星表中的天体。当前版本重点提供北斗七星的中文学习内容。';
+    const entry=A.objectFor(names),groups=A.groupsFor(entry);highlight(entry);renderGroups(entry);
+    $('#object-name').textContent=known?.name||entry?.names[0]||(names[0]||'已选天体').replace(/^NAME /,'');
+    $('#object-kind').textContent=groups.length?groups.map(g=>g.name).join(' · '):'尚无本版本星官关联';
+    $('#object-description').textContent=entry?`中国星名：${entry.names.join('、')||entry.englishNames.join('、')||'原资料未提供'}。${groups.some(g=>g.kind==='single')?'单星星官以圆环表示。':'展开所属星官可查看成员。'}`:'当前数据版本未收录此天体的中国星官对应关系。';
+    $('#modern-names').textContent=`现代标识：${(entry?.modernNames||names).join(' / ')||'暂无'}`;
     $('#star-id').textContent=known?`HIP ${known.hip}`:(names.find(n=>n.startsWith('HIP '))||'—');
     $('#star-facts').hidden=false;starButtons.forEach((b,i)=>b.classList.toggle('selected',M.stars[i]===known));updateFacts();
   }
@@ -71,9 +113,9 @@
       c.stars.addDataSource({url:base+'stars'});c.skycultures.addDataSource({url:base+'skycultures/guantian',key:'guantian'});c.skycultures.current_id='guantian';
       c.landscapes.addDataSource({url:base+'landscapes/guereins',key:'guereins'});c.milkyway.addDataSource({url:base+'surveys/milkyway'});
       c.planets.addDataSource({url:base+'surveys/sso/moon',key:'moon'});c.planets.addDataSource({url:base+'surveys/sso/sun',key:'sun'});
-      c.constellations.labels_visible=false;c.constellations.images_visible=false;Object.values(toggles).forEach(fn=>fn());
-      applyTime();resetNorth();stel.change((obj,attr)=>{if(obj.path==='core'&&attr==='selection'&&c.selection)showObject(c.selection);});
-      const check=setInterval(()=>{if(!stel.getObj('HIP 59774'))return;clearInterval(check);clearTimeout(watchdog);ready=true;$('#loading').hidden=true;$('#engine-status').textContent='本地引擎 · 本地基础星表 · 无需 API Key';document.querySelectorAll('button:disabled').forEach(b=>b.disabled=false);},300);
+      c.constellations.labels_visible=false;c.constellations.images_visible=false;c.constellations.show_only_pointed=false;Object.values(toggles).forEach(fn=>fn());
+      applyTime();resetNorth();stel.change((obj,attr)=>{if(obj.path==='core'&&attr==='selection')showObject(c.selection);});
+      const check=setInterval(()=>{const probe=stel.getObj('HIP 59774'),culture=stel.getObj('CON chinese 039');if(!probe||!culture){probe?.destroy();culture?.destroy();return;}probe.destroy();culture.destroy();clearInterval(check);clearTimeout(watchdog);ready=true;$('#loading').hidden=true;$('#engine-status').textContent='本地引擎 · 中国星官资料 · 无需 API Key';document.querySelectorAll('.view-tools button,#star-buttons button,#play,#save-note').forEach(b=>b.disabled=false);},300);
       setTimeout(()=>{if(!ready){clearInterval(check);fail('引擎已启动，但基础星表尚未就绪，请检查本地 skydata 资源。');}},28000);
       setInterval(updateFacts,1000);
     }});
