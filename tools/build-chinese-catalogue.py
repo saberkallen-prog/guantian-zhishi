@@ -127,6 +127,9 @@ def main():
                         s['nameGroups'].append(gid)
     # Familiar spellings are search aliases, not replacements for the source names.
     star('HIP 67301')['aliases'] = ['摇光', '瑶光']
+    for s in stars.values():
+        derived = {n['name'] for n in s.get('derivedNames', [])}
+        s['displayName'] = next((n for n in s['names'] if n not in derived), next(iter(s['names']), s['id']))
     source = {'name': 'Stellarium Chinese sky culture', 'revision': revision,
               'url': f'https://github.com/Stellarium/stellarium-skycultures/tree/{revision}/chinese',
               'license': 'Text and line: CC BY-SA (upstream does not specify a version)',
@@ -157,17 +160,18 @@ def main():
             writer.writerow([g['id'], g['name'], g['englishName'], g['pronunciation'], g['kind'], len(g['members']) if g['members'] else '原资料未提供', ' / '.join(g['members']), ' / '.join(g['missingMembers']), revision])
     # The original data is retained in full above. Runtime culture has no forced highlight,
     # images or untranslated engine labels. Missing endpoints never create new edges.
-    culture = {'id': 'guantian', 'region': 'China', 'fallback_to_international_names': True,
-               'constellations': [{'id': g['id'], 'lines': g['runtimeLines'], 'common_name': {'english': g['englishName']}}
+    culture = {'id': 'guantian', 'region': 'China', 'fallback_to_international_names': False,
+               'common_names': {s['id']: [{'native': s['displayName'], 'english': s['displayName']}] for s in stars.values()},
+               'constellations': [{'id': g['id'], 'lines': g['runtimeLines'], 'common_name': {'native': g['name'], 'english': g['englishName']}}
                                   for g in groups if g['runtimeLines']]}
     write(ROOT / 'dist/vendor/stellarium/skydata/skycultures/guantian/index.json', culture)
     (ROOT / 'dist/vendor/stellarium/skydata/skycultures/guantian/description.md').write_text(
-        (SRC / 'description.md').read_text(encoding='utf-8') +
-        '\n\n## Local adaptation / 观天知时\n\n'
+        (SRC / 'description.md').read_text(encoding='utf-8').replace('\n## Extras\n', '\n### Extras\n') +
+        '\n\n### Local adaptation / 观天知时\n\n'
         '本运行图层由观天知时从固定来源版本转换：移除默认高亮与未使用的图片，'
         '保留已匹配恒星的原始边；缺失成员不跨接，单星使用圆环。'
         '完整原始数据与中文译表位于 dist/data/chinese-source，配对报告位于 dist/data。'
-        '文字与连线继续依上述原许可提供；本段记录转换修改，不替换上游署名。\n', encoding='utf-8')
+        '文字与连线继续依上述原许可提供；本段记录转换修改，不替换上游署名。\n', encoding='utf-8', newline='\n')
     attribution = OUT / 'chinese-source'
     attribution.mkdir(exist_ok=True)
     for name in ['index.json', 'description.md', 'zh_CN.po', 'revision.txt']:

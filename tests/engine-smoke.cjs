@@ -31,6 +31,10 @@ require(path.join(base,'stellarium-web-engine.js'))({wasmBinary:fs.readFileSync(
         console.log(`HIP ${stars[i].hip}: altitude ${alt.toFixed(2)} deg`);
       }
       c.selection=objects[3];assert.ok(c.selection);assert.equal(c.skycultures.current_id,'guantian');
+      c.skycultures.name_format_style=1;
+      const arcturus=stel.getObj('HIP 69673');
+      assert.ok(arcturus.culturalDesignations().some(n=>n.name_native==='大角'));
+      assert.ok(objects[6].culturalDesignations().some(n=>n.name_native==='摇光'));
       // Independent highlight does not replace the selected star with a constellation.
       c.selection=objects[6];c.constellations.lines_visible=false;
       for(const group of catalogue.asterisms.filter(g=>g.runtimeLines.length)){

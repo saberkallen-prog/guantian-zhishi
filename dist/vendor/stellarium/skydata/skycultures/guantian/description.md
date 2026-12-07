@@ -102,7 +102,7 @@ the mansions in a way so that the Moon changes of mansion every day but due to
 variability of the orbit and speed of the Moon, this concept does not apply any
 more. The smallest slice extends on only 1° of right ascension.
 
-## Extras
+### Extras
 
 ### Notes on star names
 
@@ -262,6 +262,6 @@ Su Song and Suzhou maps images: Public Domain
 Text and line: CC BY-SA
 
 
-## Local adaptation / 观天知时
+### Local adaptation / 观天知时
 
 本运行图层由观天知时从固定来源版本转换：移除默认高亮与未使用的图片，保留已匹配恒星的原始边；缺失成员不跨接，单星使用圆环。完整原始数据与中文译表位于 dist/data/chinese-source，配对报告位于 dist/data。文字与连线继续依上述原许可提供；本段记录转换修改，不替换上游署名。

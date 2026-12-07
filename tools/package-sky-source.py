@@ -20,12 +20,12 @@ def package():
     source = ROOT / 'dist/source'
     source.mkdir(exist_ok=True)
     with zipfile.ZipFile(source / 'guantian-source.zip', 'w', zipfile.ZIP_DEFLATED) as z:
-        for base in [ROOT / 'dist', ROOT / 'tests', ROOT / 'tools', ROOT / 'data-sources']:
+        for base in [ROOT / 'dist', ROOT / 'tests', ROOT / 'tools', ROOT / 'data-sources', ROOT / 'server', ROOT / 'docs']:
             for p in sorted(base.rglob('*')):
                 if not p.is_file() or source in p.parents or '__pycache__' in p.parts:
                     continue
                 z.write(p, str(p.relative_to(ROOT)))
-        for name in ['README.md', 'preview.cjs', '.gitignore']:
+        for name in ['README.md', 'preview.cjs', '.gitignore', 'astrometry.example.json']:
             z.write(ROOT / name, name)
     print('Updated engine and project corresponding-source archives.')
 

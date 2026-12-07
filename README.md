@@ -1,5 +1,13 @@
 # 观天知时 · 节气农田
 
+## 拍照识星：Astrometry.net 在线接入
+
+新增 `http://127.0.0.1:4173/photo.html`，也可从星空页导航进入。使用 Node.js 20+，无需 Docker 或安装本地解析器。
+
+将 `astrometry.example.json` 复制为 `.local/astrometry.json` 并填写自己的 API Key，再运行 `node preview.cjs`（已运行的旧服务需要重启）。选择 JPEG/PNG、确认发送后，照片会上传到 Astrometry.net，页面查询解析进度并提供天空坐标、WCS 和对应点文件。详细步骤与星官关联交接见 [接入说明](docs/ASTROMETRY.md)。
+
+接口已用模拟响应测试；真实照片解算、浏览器视觉验收和中国星官关联尚未完成。密钥仅保存在本地服务端配置中，`.local` 不进入 Git 或源码下载包。
+
 ## 星空探索试验接入
 
 运行 `node preview.cjs`，打开 `http://127.0.0.1:4173/sky.html`。原有三个页面的导航已加入星空入口，并传递当前节气。星空页必须通过 HTTP 打开，不能直接双击 HTML。
