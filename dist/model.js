@@ -38,6 +38,58 @@
     { label:'成熟收获', field:'稻谷归仓', action:'体验收割', feedback:'一季稻香，收进今日手记。', detail:'稻谷成熟后适时收获。单季稻常在秋季成熟，具体日期因地区、品种、播期及当年天气而变化。' },
     { label:'冬闲养田', field:'稻田休养', action:'整理稻茬', feedback:'田地已收整，等待下一个春天。', detail:'收获后的田地进入另一种节奏。画面采用冬闲稻田作为示例，实际生产中也可能轮作其他作物。' }
   ];
+  const phenology = [
+    ['东风解冻','蛰虫始振','鱼陟负冰'],
+    ['獭祭鱼','候雁北','草木萌动'],
+    ['桃始华','仓庚鸣','鹰化为鸠'],
+    ['玄鸟至','雷乃发声','始电'],
+    ['桐始华','田鼠化为鴽','虹始见'],
+    ['萍始生','鸣鸠拂其羽','戴胜降于桑'],
+    ['蝼蝈鸣','蚯蚓出','王瓜生'],
+    ['苦菜秀','靡草死','麦秋至'],
+    ['螳螂生','鵙始鸣','反舌无声'],
+    ['鹿角解','蜩始鸣','半夏生'],
+    ['温风至','蟋蟀居宇','鹰始挚'],
+    ['腐草为萤','土润溽暑','大雨时行'],
+    ['凉风至','白露降','寒蝉鸣'],
+    ['鹰乃祭鸟','天地始肃','禾乃登'],
+    ['鸿雁来','玄鸟归','群鸟养羞'],
+    ['雷始收声','蛰虫坯户','水始涸'],
+    ['鸿雁来宾','雀入大水为蛤','菊有黄华'],
+    ['豺乃祭兽','草木黄落','蛰虫咸俯'],
+    ['水始冰','地始冻','雉入大水为蜃'],
+    ['虹藏不见','天气上升地气下降','闭塞而成冬'],
+    ['鹖鴠不鸣','虎始交','荔挺出'],
+    ['蚯蚓结','麋角解','水泉动'],
+    ['雁北乡','鹊始巢','雉始鸲'],
+    ['鸡始乳','征鸟厉疾','水泽腹坚']
+  ];
+  const classicQuotes = [
+    { quote:'立春之日，东风解冻，又五日蛰虫始振。', source:'《逸周书·时训解》' },
+    { quote:'正月之中，气始而水泽流。', source:'《月令七十二候集解》' },
+    { quote:'万物出乎震，震为雷，故曰惊蛰。', source:'《月令七十二候集解》' },
+    { quote:'日中星鸟，以殷仲春。', source:'《尚书·尧典》' },
+    { quote:'万物生长此时，皆清洁而明净，故谓之清明。', source:'《岁时百问》' },
+    { quote:'雨生百谷，时雨乃降。', source:'《月令七十二候集解》' },
+    { quote:'斗指东南，维为立夏，万物至此皆长大。', source:'《月令七十二候集解》' },
+    { quote:'小满者，物至于此小得盈满。', source:'《月令七十二候集解》' },
+    { quote:'五月节，谓有芒之种谷可稼种矣。', source:'《月令七十二候集解》' },
+    { quote:'日永星火，以正仲夏。', source:'《尚书·尧典》' },
+    { quote:'暑，热也，就热之中分为大小，月初为小。', source:'《月令七十二候集解》' },
+    { quote:'六月中，暑气至此而极矣。', source:'《月令七十二候集解》' },
+    { quote:'秋，揫也，物于此而揫敛也。', source:'《月令七十二候集解》' },
+    { quote:'处，止也，暑气至此而止矣。', source:'《月令七十二候集解》' },
+    { quote:'秋属金，金色白，阴气渐重，露凝而白也。', source:'《月令七十二候集解》' },
+    { quote:'宵中星虚，以殷仲秋。', source:'《尚书·尧典》' },
+    { quote:'九月节，露气寒冷，将凝结也。', source:'《月令七十二候集解》' },
+    { quote:'九月中，气肃而凝，露结为霜矣。', source:'《月令七十二候集解》' },
+    { quote:'冬，终也，万物收藏也。', source:'《月令七十二候集解》' },
+    { quote:'十月中，雨下而为寒气所薄，故凝而为雪。', source:'《月令七十二候集解》' },
+    { quote:'至此而雪盛也。', source:'《月令七十二候集解》' },
+    { quote:'日短星昴，以正仲冬。', source:'《尚书·尧典》' },
+    { quote:'十二月节，月初寒尚小也。', source:'《月令七十二候集解》' },
+    { quote:'寒气之逆极，故谓大寒。', source:'《授时通考》' }
+  ];
   function phaseFor(index) {
     if (index <= 4) return 0;
     if (index <= 6) return 1;
@@ -52,12 +104,28 @@
     const phase = phaseFor(i);
     return { index:i, name:names[i], english:english[i], date:dates[i], longitude:(315 + i * 15) % 360,
       season:['春','夏','秋','冬'][Math.floor(i / 6)], description:descriptions[i], phase,
+      phenology:phenology[i], classicQuote:classicQuotes[i].quote, classicSource:classicQuotes[i].source,
       scene:i < 8 ? 'spring' : i < 16 ? 'summer' : i < 18 ? 'autumn' : 'winter', ...phases[phase] };
   }
-  function recordObservation(records, index) {
+  function recordObservation(records, index, note = '', region = 'south', position = index) {
     const term = getTerm(index);
+    const cleanNote = typeof note === 'string' ? note.trim() : '';
     if (records.some(record => record.index === term.index)) return records;
-    return [...records, { index:term.index, name:term.name, phase:term.label, action:term.action }];
+    const viewing = region === 'north' ? getFarmView(position, region) : term;
+    return [...records, {
+      index:term.index, name:term.name, phase:viewing.label, action:viewing.action,
+      ...(region === 'north' ? { region, position } : {}),
+      ...(cleanNote ? { note:cleanNote } : {})
+    }];
+  }
+  function updateObservationNote(records, index, note) {
+    const term = getTerm(index);
+    const cleanNote = typeof note === 'string' ? note.trim() : '';
+    return records.map(record => record.index === term.index ? { ...record, note:cleanNote } : record);
+  }
+  function removeObservation(records, index) {
+    const term = getTerm(index);
+    return records.filter(record => record.index !== term.index);
   }
   // Artistic keyframes, not measured agronomic data. Interpolate them while scrubbing.
   const fieldFrames = [
@@ -82,6 +150,133 @@
     const end = Math.min(23,start + 1);
     const fraction = value - start;
     return Object.fromEntries(fieldKeys.map((key,i) => [key,fieldFrames[start][i] + (fieldFrames[end][i] - fieldFrames[start][i]) * fraction]));
+  }
+  const cropNames = { rice: '水稻', wheat: '冬小麦', corn: '夏玉米' };
+  const harvestWindows = {
+    rice: [16, 18],
+    wheat: [7.75, 8.7],
+    corn: [15.1, 16]
+  };
+  // Illustrative growth curves for the two crops sharing one northern plot.
+  const northernCrops = {
+    wheat: [
+      [0, .14, .76, 0, 0], [2, .18, .8, 0, 0], [3, .34, .89, 0, 0],
+      [4, .62, .96, .07, 0], [5, .85, 1, .46, .08], [6, .97, 1, .89, .25],
+      [7, 1, 1, 1, .69], [7.75, 1, 1, 1, .98],
+      [16, 0, 0, 0, 0], [16.5, 0, 0, 0, 0], [17, .06, .29, 0, 0],
+      [18, .12, .68, 0, 0], [19, .16, .83, 0, 0], [22, .14, .76, 0, 0], [24, .14, .76, 0, 0]
+    ],
+    corn: [
+      [8.82, 0, 0, 0, 0], [9, .07, .35, 0, 0], [10, .25, .76, 0, 0],
+      [11, .52, .96, .03, 0], [12, .82, 1, .31, .05], [13, 1, 1, .66, .17],
+      [14, 1, 1, .93, .56], [15.1, 1, 1, 1, .93]
+    ]
+  };
+  const northStages = [
+    [0, '麦苗越冬', '越冬麦苗保持低矮，待气温回升再返青。', 6],
+    [2.3, '冬麦返青', '越冬后的麦苗重新生长，麦杆逐渐拔高。', 3],
+    [4.6, '冬麦抽穗', '直立麦穗露出长芒，籽粒慢慢充实。', 4],
+    [7.75, '麦熟开镰', '华北部分麦区在芒种前后收麦，给下茬夏玉米腾地。', 5],
+    [8.7, '接茬播种', '收完麦，沿原来的田垄播下夏玉米。', 1],
+    [9.6, '玉米生长', '玉米拔节，宽大的叶片从茎秆两侧展开。', 3],
+    [12, '玉米结穗', '玉米慢慢结棒，饱满的籽粒藏在苞叶里。', 4],
+    [15.1, '秋收玉米', '玉米成熟后分行收获，地上留下收后的茬口。', 5],
+    [16, '秋播冬麦', '玉米收后整地播冬麦，新苗在入冬前扎根。', 1],
+    [19.4, '麦苗越冬', '一场雪掠过田垄，低矮的麦苗从雪间露出。', 6]
+  ];
+  const southNotes = [
+    '修整田埂，准备来年的播种和用水。',
+    '秧苗先在苗床里长起来，再移进大田。',
+    '将秧苗移入水田，不同播期对应不同的农时。',
+    '稻株逐渐分蘖，水面之上铺开新绿。',
+    '穗粒渐渐饱满，稻田由青转金。',
+    '成熟的稻株沿田垄收下，收过的地方留下稻茬。',
+    '收后的稻田进入休养期，稻茬留在田面。'
+  ];
+  const clampUnit = value => Math.min(1, Math.max(0, value));
+  function getHarvest(position, crop) {
+    const [start, end] = harvestWindows[crop];
+    if (position < start || position > end) return null;
+    return { start, end, progress: clampUnit((position - start) / (end - start)) };
+  }
+  function northernField(position, crop, harvest) {
+    const frames = northernCrops[crop];
+    const time = harvest?.start ?? position;
+    const right = frames.findIndex(frame => frame[0] > time);
+    const a = frames[right < 0 ? frames.length - 1 : Math.max(0, right - 1)];
+    const b = frames[right < 0 ? frames.length - 1 : right];
+    const progress = a[0] === b[0] ? 0 : clampUnit((time - a[0]) / (b[0] - a[0]));
+    const [height, density, grain, ripeness] = a.slice(1).map((value, i) => value + (b[i + 1] - value) * progress);
+    const residue = position >= 8.7 && position <= 10 ? .92 * clampUnit((10 - position) / 1.3)
+      : position >= 16 && position <= 18 ? .9 * clampUnit((18 - position) / 2) : 0;
+    return {
+      height: harvest?.progress === 1 ? 0 : height, density, grain, ripeness,
+      stubble: residue, water: 0, nursery: 0,
+      frost: position < 2.3 ? .7 * clampUnit((2.3 - position) / 2.3)
+        : clampUnit((position - 18.8) / 2.5) * (.85 - .15 * clampUnit((position - 21) / 3))
+    };
+  }
+  function getFarmView(position, region = 'south') {
+    const t = position === 24 ? 0 : Math.max(0, Math.min(23, position));
+    if (region === 'north') {
+      const crop = t > 8.7 && t <= 16 ? 'corn' : 'wheat';
+      const harvest = getHarvest(t, crop);
+      const [, label, detail, phase] = northStages.findLast(stage => (harvest?.start ?? t) >= stage[0]);
+      return {
+        crop, cropName: cropNames[crop], label, detail, phase, harvest,
+        action: '记录田间观察', feedback: `已记下「${label}」。`,
+        state: northernField(t, crop, harvest)
+      };
+    }
+    const harvest = getHarvest(t, 'rice');
+    const term = getTerm(harvest && harvest.progress < 1 ? Math.min(17, Math.round(t)) : Math.round(t));
+    const state = getFieldState(t);
+    if (harvest && harvest.progress < 1) {
+      Object.assign(state, { height: 1, density: 1, grain: 1, ripeness: .83 + .17 * harvest.progress, stubble: 0 });
+    }
+    return {
+      ...term, crop: 'rice', cropName: cropNames.rice, harvest, state,
+      detail: southNotes[term.phase]
+    };
+  }
+  function getPlantInspection(position, crop) {
+    const t = Math.max(0, Math.min(23, position));
+    const view = getFarmView(t, crop === 'rice' ? 'south' : 'north');
+    let { state, label, detail } = view;
+    let variant = 'standing';
+    if (view.crop !== crop) {
+      const [start, end] = harvestWindows[crop];
+      const stubble = t > end ? clampUnit(1 - (t - end) / 1.8) : 0;
+      const afterHarvest = t > start;
+      state = { ...state, height: 0, density: 0, grain: 0, ripeness: 0, stubble };
+      variant = stubble > .05 ? 'stubble' : 'empty';
+      label = afterHarvest ? '本季已收获' : '尚未播种';
+      detail = afterHarvest ? '这一茬已经收完，往回拖动可以看到收割前的植株。' : '往后拖到播种时段，就能看到新苗出土。';
+    } else if (view.harvest && view.harvest.progress >= .55) {
+      state = { ...state, height: 0, density: 0, stubble: 1 };
+      variant = 'stubble';
+      label = '已收割';
+      detail = '穗粒和茎叶被收走，地面上还留着一小段茬口。';
+    } else if (state.height <= .005) {
+      variant = state.nursery > .02 ? 'seedbed' : state.stubble > .05 ? 'stubble' : 'empty';
+      if (variant === 'seedbed') {
+        label = '苗床育秧';
+        detail = '细小的秧苗先在苗床里长高，随后移栽到水田。';
+      }
+    }
+    return { state, label, detail, variant, cropName: cropNames[crop] };
+  }
+  const landscapeStops = [
+    [-3, 'winter'], [3, 'spring'], [10, 'summer'],
+    [16, 'autumn'], [21, 'winter'], [27, 'spring']
+  ];
+  function getLandscapeBlend(position) {
+    const t = ((position % 24) + 24) % 24;
+    const next = landscapeStops.findIndex(([time]) => time > t);
+    const [start, from] = landscapeStops[next - 1];
+    const [end, to] = landscapeStops[next];
+    const fraction = (t - start) / (end - start);
+    return { from, to, mix: fraction * fraction * (3 - 2 * fraction) };
   }
   const termInfo = [
     ['“立”有开始之意，立春标记传统节气体系中春季的开始。它是季节的时间节点，不代表各地同时回暖。','日照渐长，许多地方开始出现草木萌动的迹象；北方此时仍可能十分寒冷。','人们迎春、备耕，寄望新一年的生长。实际春耕还要等待当地适宜的温度与土壤条件。'],
@@ -121,16 +316,48 @@
     const hourAngle=Math.acos(Math.max(-1,Math.min(1,-Math.tan(latitude*rad)*Math.tan(declination*rad))));
     return {longitude,earthLongitude:(longitude+180)%360,declination,noonAltitude,shadowRatio:1/Math.tan(noonAltitude*rad),daylight:24*hourAngle/Math.PI};
   }
+  function getSkyState(position) {
+    const t = Math.max(0, Math.min(23, position));
+    const index = Math.round(t);
+    const dipperAngle = (((t * 15 - 45) % 360) + 360) % 360;
+    const seasonIndex = Math.floor(index / 6);
+    const directionLabels = ['斗柄东指 · 天下皆春','斗柄南指 · 天下皆夏','斗柄西指 · 天下皆秋','斗柄北指 · 天下皆冬'];
+    const xiuGroups = [
+      '东方苍龙七宿（角亢氐房心尾箕）初现',
+      '东方苍龙七宿中天 · 心宿大火星耀',
+      '北方玄武七宿（斗牛女虚危室壁）当空',
+      '西方白虎（奎娄胃昴毕觜参）与冬夜星野'
+    ];
+    const skyNotes = [
+      '《鹖冠子》载“斗柄东指，天下皆春”。春夜初昏，东方苍龙七宿的角宿自东方地平升起，古人以此印证春耕将兴。',
+      '夏夜初昏斗柄南指，东方苍龙横亘天穹，心宿二（大火星）高悬南中天，对应江南水稻分蘖与盛夏生长。',
+      '秋夜初昏斗柄西指，苍龙西沉、北方玄武当空。《尚书·尧典》“宵中星虚”，正是秋分稻穗转金之时。',
+      '冬夜初昏斗柄北指，西方白虎与昴宿明亮可见。农田冬闲养地，夜空星象依然周行不息。'
+    ];
+    return {
+      dipperAngle,
+      seasonIndex,
+      directionLabel: directionLabels[seasonIndex],
+      xiuGroup: xiuGroups[seasonIndex],
+      skyNote: skyNotes[seasonIndex],
+      fireflies: t >= 8.5 && t <= 13.5 ? Math.max(0, 1 - Math.abs(t - 11) / 2.8) : 0
+    };
+  }
   const rainFrames=[0,.55,.22,.08,.40,.65,.10,.16,.48,.24,.10,.30,.05,0,0,0,0,0,.05,0,0,0,0,0];
   const snowFrames=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,.30,.65,.44,.55,.60];
-  function getWeatherProfile(position,mode='auto') {
+  const northRain = [0,0,.04,.12,.23,.13,.12,.05,0,.12,.48,.71,.38,.12,.08,0,0,.14,.05,0,0,0,0,0];
+  const northSnow = [.24,.15,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,.04,.32,.83,.57,.66,.51];
+  function getWeatherProfile(position,mode='auto',region='south') {
     if(mode==='rain')return {rain:.72,snow:0};
     if(mode==='snow')return {rain:0,snow:.72};
     if(mode==='clear')return {rain:0,snow:0};
     const t=Math.max(0,Math.min(23,position)),a=Math.floor(t),b=Math.min(23,a+1),f=t-a;
-    return {rain:rainFrames[a]+(rainFrames[b]-rainFrames[a])*f,snow:snowFrames[a]+(snowFrames[b]-snowFrames[a])*f};
+    const rain = region === 'north' ? northRain : rainFrames;
+    const snow = region === 'north' ? northSnow : snowFrames;
+    const snowIntensity = region === 'north' ? 1 : .38;
+    return {rain:rain[a]+(rain[b]-rain[a])*f,snow:(snow[a]+(snow[b]-snow[a])*f)*snowIntensity};
   }
-  const api = { getTerm, recordObservation, getFieldState, getTermInfo, getSolarState, getWeatherProfile, phases };
+  const api = { getTerm, recordObservation, updateObservationNote, removeObservation, getFieldState, getFarmView, getPlantInspection, getLandscapeBlend, getTermInfo, getSolarState, getSkyState, getWeatherProfile, phases };
   if (typeof module !== 'undefined') module.exports = api;
   root.FarmModel = api;
 })(globalThis);

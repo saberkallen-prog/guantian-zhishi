@@ -63,3 +63,29 @@ test('rice visibly grows, develops grain, ripens and leaves stubble after harves
   assert.ok(model.getFieldState(18).stubble > 0);
   assert.ok(model.getFieldState(21).frost < model.getFieldState(23).frost);
 });
+
+test('all 24 terms include traditional phenology, classic quotes and continuous sky orientation', () => {
+  for (let i = 0; i < 24; i++) {
+    const term = model.getTerm(i);
+    assert.equal(term.phenology.length, 3);
+    assert.ok(term.classicQuote && term.classicSource);
+  }
+  assert.equal(model.getSkyState(3).dipperAngle, 0);
+  assert.equal(model.getSkyState(9).dipperAngle, 90);
+  assert.equal(model.getSkyState(15).dipperAngle, 180);
+  assert.equal(model.getSkyState(21).dipperAngle, 270);
+  assert.ok(model.getSkyState(11).fireflies > 0.5);
+  assert.equal(model.getSkyState(21).fireflies, 0);
+});
+
+test('journal records support updating notes and removing individual entries', () => {
+  let list = model.recordObservation([], 8, '初夏插秧');
+  assert.equal(list[0].note, '初夏插秧');
+  list = model.updateObservationNote(list, 8, '田水微暖');
+  assert.equal(list[0].note, '田水微暖');
+  list = model.recordObservation(list, 16);
+  assert.equal(list.length, 2);
+  list = model.removeObservation(list, 8);
+  assert.equal(list.length, 1);
+  assert.equal(list[0].index, 16);
+});
