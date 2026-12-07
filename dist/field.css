@@ -192,6 +192,8 @@ dialog.wide-dialog{width:min(780px,calc(100% - 30px))}
 .farm-note-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .83rem; }
 #farm-stage { display: block; margin-top: 5px; font: 700 clamp(1.25rem, 2vw, 1.8rem)/1.3 var(--serif); }
 .scene .scene-note p { font: .91rem/1.6 var(--sans); letter-spacing: 0; margin: 6px 0 0; }
+.scene .scene-sky-link { display: none; }
+.scene[data-time-of-day="night"] .scene-sky-link { display: inline-flex; min-height: 36px; margin-top: 4px; color: #f5dea4; font-size: .85rem; }
 .weather-label { flex: none; border-radius: 30px; padding: 3px 8px; background: #eaeedc; color: #3e5a37; }
 .weather-label[data-kind="rain"] { background: #dfeae9; color: #345761; }
 .weather-label[data-kind="snow"] { background: #e5edf6; color: #36577a; }

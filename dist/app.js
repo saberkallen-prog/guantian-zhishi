@@ -169,7 +169,9 @@
     $('#story-classic').innerHTML = `“${term.classicQuote}”<cite>—— ${term.classicSource}</cite>`;
     $('#term-read-link').href = `terms.html?term=${index}`;
     $('#term-sun-link').href = `sun.html?term=${index}`;
-    $('#nav-sky-link').href = `sky.html?term=${index}`;
+    const skyHref = `sky.html?term=${index}`;
+    $('#nav-sky-link').href = skyHref;
+    $('#scene-sky-link').href = skyHref;
 
     const complete = records.some(record => record.index === index);
     $('#action-label').textContent = complete ? '已记入手记' : view.action;
