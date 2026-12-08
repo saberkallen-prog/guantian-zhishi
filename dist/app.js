@@ -26,7 +26,7 @@
   const timeline = $('#timeline');
   const scrubber = $('#season-progress');
   const narrationButton = $('#narration');
-  const narrationPreview = $('#narration-preview');
+  const narrationAudio = $('#narration-audio');
   const field = window.FarmField.create($('#field-canvas'));
   const soundscape = window.FarmSoundscape;
 
@@ -89,9 +89,8 @@
   }
 
   function stopSpeech() {
-    narrationPreview.pause();
-    narrationPreview.currentTime = 0;
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    narrationAudio.pause();
+    narrationAudio.currentTime = 0;
     narrationButton.setAttribute('aria-pressed', 'false');
   }
 
@@ -582,7 +581,7 @@
     if (panel === 'sources') {
       openDialog(
         '内容依据与素材说明',
-        `<h3>二十四节气与古代天文</h3><ul><li><a href="https://www.hko.gov.hk/sc/gts/time/24solarterms.htm" target="_blank" rel="noopener">香港天文台：二十四节气与黄经</a></li><li><a href="https://www.ihchina.cn/details/6967.html" target="_blank" rel="noopener">中国非物质文化遗产网：节气总说</a></li><li><a href="https://igsnrr.cas.cn/cbkx/kpyd/zybk/qhzy/202009/t20200910_5692918.html" target="_blank" rel="noopener">中国科学院地理资源所：什么是二十四节气？</a></li><li><a href="https://hsta.ustc.edu.cn/2016/0707/c2779a21167/page.htm" target="_blank" rel="noopener">冯时：中国古代的天文与人文</a>（研究线索）</li><li>古籍引文参考《逸周书·时训解》《月令七十二候集解》《尚书·尧典》《鹖冠子·环流》常见释义。</li></ul><h3>农田示意与适用范围</h3><p>江南水田以单季稻作为例，华北旱田以冬小麦和夏玉米接茬轮作为例。农时取代表性窗口，实际种收随品种、地块和天气变化。<a href="https://cnafun.moa.gov.cn/ldcrl/" target="_blank" rel="noopener">农业农村部农时日历</a>。玉米画面展示现在常见的种植安排。</p><h3>视觉与声音</h3><p>田园底景和作物近景由 OpenAI 图像生成工具制作；水稻、冬小麦、夏玉米、星象与雨雪通过 Canvas 分层实时绘制；自然声景基于浏览器 Web Audio API 实时合成，芒种昼田试听由本地小黑语音合成，其余讲解由浏览器朗读。</p><p class="dialog-note">当前原型不提供实时天气、作物预测或农业种植指导。</p>`,
+        `<h3>二十四节气与古代天文</h3><ul><li><a href="https://www.hko.gov.hk/sc/gts/time/24solarterms.htm" target="_blank" rel="noopener">香港天文台：二十四节气与黄经</a></li><li><a href="https://www.ihchina.cn/details/6967.html" target="_blank" rel="noopener">中国非物质文化遗产网：节气总说</a></li><li><a href="https://igsnrr.cas.cn/cbkx/kpyd/zybk/qhzy/202009/t20200910_5692918.html" target="_blank" rel="noopener">中国科学院地理资源所：什么是二十四节气？</a></li><li><a href="https://hsta.ustc.edu.cn/2016/0707/c2779a21167/page.htm" target="_blank" rel="noopener">冯时：中国古代的天文与人文</a>（研究线索）</li><li>古籍引文参考《逸周书·时训解》《月令七十二候集解》《尚书·尧典》《鹖冠子·环流》常见释义。</li></ul><h3>农田示意与适用范围</h3><p>江南水田以单季稻作为例，华北旱田以冬小麦和夏玉米接茬轮作为例。农时取代表性窗口，实际种收随品种、地块和天气变化。<a href="https://cnafun.moa.gov.cn/ldcrl/" target="_blank" rel="noopener">农业农村部农时日历</a>。玉米画面展示现在常见的种植安排。</p><h3>视觉与声音</h3><p>田园底景和作物近景由 OpenAI 图像生成工具制作；水稻、冬小麦、夏玉米、星象与雨雪通过 Canvas 分层实时绘制；自然声景基于浏览器 Web Audio API 实时合成。节气讲解由 Windows 普通话语音生成，音频可离线播放。</p><p class="dialog-note">当前原型不提供实时天气、作物预测或农业种植指导。</p>`,
         'SOURCES & CREDITS · 资料来源'
       );
     }
@@ -591,39 +590,21 @@
   $('#open-compare').addEventListener('click', () => renderCompareDialog(index, index === 16 ? 8 : 16));
   $$('[data-open]').forEach(button => button.addEventListener('click', () => openPanel(button.dataset.open)));
 
-  narrationPreview.addEventListener('ended', stopSpeech);
+  narrationAudio.addEventListener('ended', stopSpeech);
   narrationButton.addEventListener('click', () => {
     if (narrationButton.getAttribute('aria-pressed') === 'true') {
       stopSpeech();
       return;
     }
-    if (index === 8 && timeOfDay === 'day') {
-      narrationButton.setAttribute('aria-pressed', 'true');
-      narrationPreview.play().catch(error => {
-        if (error.name === 'AbortError') return;
-        stopSpeech();
-        toast('小黑语音试听暂不可用。');
-      });
-      return;
-    }
-    if (!('speechSynthesis' in window)) {
-      toast('当前浏览器不支持语音，节气讲解可在左侧阅读。');
-      return;
-    }
-    const term = getTerm(index);
-    const sky = getSkyState(position);
-    const view = getFarmView(position, region);
-    const utterance = new SpeechSynthesisUtterance(
-      `${term.name}。${getTermInfo(index).meaning}${timeOfDay === 'night' ? `${sky.directionLabel}，${sky.xiuGroup}。` : `${farms[region].name}，${view.label}。${view.detail}`}`
-    );
-    utterance.lang = 'zh-CN';
-    utterance.rate = 0.88;
-    const voice = speechSynthesis.getVoices().find(v => /zh-CN|zh_CN/.test(v.lang));
-    if (voice) utterance.voice = voice;
-    utterance.onend = stopSpeech;
-    utterance.onerror = () => { stopSpeech(); toast('语音暂不可用，请阅读页面中的节气讲解。'); };
+    const mode = timeOfDay === 'night' ? 'night' : region;
+    const track = `assets/narration/${mode}-${index}.mp3`;
+    if (narrationAudio.getAttribute('src') !== track) narrationAudio.src = track;
     narrationButton.setAttribute('aria-pressed', 'true');
-    speechSynthesis.speak(utterance);
+    narrationAudio.play().catch(error => {
+      if (error.name === 'AbortError' || narrationAudio.getAttribute('src') !== track) return;
+      stopSpeech();
+      toast('语音暂不可用，请阅读页面中的节气讲解。');
+    });
   });
 
   document.addEventListener('visibilitychange', () => {

@@ -51,7 +51,7 @@
       }
       $('#article-season').textContent = `${term.season}季`;
       $('#article-longitude').textContent = `${term.longitude}°`;
-      $('#nav-sky-link').href = `sky.html?term=${selected}`;
+      $('#nav-sky-link').href = $('#rail-sky-link').href = `sky.html?term=${selected}`;
       $('#article-sun').href = `sun.html?term=${selected}`;
       $('#article-farm').href = `index.html?term=${selected}`;
       article.dataset.season = term.season;
@@ -274,7 +274,7 @@
       $('#solar-progress').value=position;$('#solar-progress').style.setProperty('--progress',`${position/23*100}%`);
       const label=position%1===0?term.name:`${getTerm(Math.floor(position)).name} → ${getTerm(Math.min(23,Math.ceil(position))).name}`;
       $('#solar-output').textContent=label;$('#solar-progress').setAttribute('aria-valuetext',label);
-      document.getElementById('nav-sky-link').href=`sky.html?term=${index}`;$('#solar-term-link').href=`terms.html?term=${index}`;$('#solar-farm-link').href=`index.html?term=${index}`;
+      $('#nav-sky-link').href=$('#rail-sky-link').href=`sky.html?term=${index}`;$('#solar-term-link').href=`terms.html?term=${index}`;$('#solar-farm-link').href=`index.html?term=${index}`;
       $('#noon-altitude').textContent=`${s.noonAltitude.toFixed(1)}°`;$('#shadow-length').textContent=`${s.shadowRatio.toFixed(2)} m`;
       const minutes=Math.round(s.daylight*60);$('#daylight').textContent=`${Math.floor(minutes/60)}时${String(minutes%60).padStart(2,'0')}分`;
       const shadow=s.shadowRatio*90,sunX=180-80/Math.tan(s.noonAltitude*rad);
