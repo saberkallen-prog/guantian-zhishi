@@ -1,0 +1,2 @@
+# Stellarium parses the sky culture description with LF line endings.
+dist/vendor/stellarium/skydata/skycultures/guantian/description.md text eol=lf

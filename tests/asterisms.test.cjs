@@ -3,6 +3,32 @@ const data=require('../dist/data/chinese-asterisms.json');
 const raw=require('../data-sources/chinese/index.json');
 const culture=require('../dist/vendor/stellarium/skydata/skycultures/guantian/index.json');
 const A=require('../dist/asterism-model.js')(data);
+test('information hierarchy separates Fang mansion, Fang asterism and Fang III',()=>{
+  const star=data.objects['HIP 78401'];
+  const group=A.groupsFor(star).find(g=>g.name==='房宿');
+  assert.deepEqual(A.hierarchy(group),{symbol:'东方青龙',mansion:'房宿',enclosure:null,asterism:'房'});
+  assert.equal(star.displayName,'房宿三');
+  assert.equal(group.name,'房宿','original catalogue name remains unchanged');
+  assert.equal(A.hierarchy(A.groupsFor(data.objects['HIP 67301'])[0]).enclosure,'紫微垣');
+  assert.equal(A.hierarchy(A.groupsFor(data.objects['HIP 69673'])[0]).mansion,null,'unverified membership must not be guessed');
+});
+test('Chinese engine labels agree with the information card, including Arcturus and Alkaid',()=>{
+  for(const id of ['HIP 69673','HIP 67301','HIP 32349']){
+    assert.equal(culture.common_names[id][0].native,data.objects[id].displayName);
+  }
+  assert.equal(culture.common_names['HIP 69673'][0].native,'大角');
+  assert.equal(culture.common_names['HIP 67301'][0].native,'摇光');
+  assert.equal(culture.fallback_to_international_names,false);
+});
+test('28 mansion principal asterisms are distinguished from the 318 total asterisms',()=>{
+  const principal=data.asterisms.filter(g=>A.classification(g).includes('主体星官'));
+  assert.equal(principal.length,28);
+  for(const [symbol] of A.mansions)assert.equal(principal.filter(g=>A.classification(g).startsWith(symbol)).length,7);
+  assert.equal(A.groupsFor(data.objects['HIP 69673'])[0].name,'大角');
+  assert.equal(A.groupsFor(data.objects['HIP 69673'])[0].members.length,1);
+  assert.ok(A.classification(A.groupsFor(data.objects['HIP 69673'])[0]).startsWith('其他星官'));
+  assert.ok(A.classification(A.groupsFor(data.objects['HIP 67301'])[0]).startsWith('其他星官'));
+});
 test('source scope is retained and empty shapes are not counted as complete',()=>{
   assert.equal(data.asterisms.length,raw.constellations.length);
   assert.equal(data.stats.asterisms,318);

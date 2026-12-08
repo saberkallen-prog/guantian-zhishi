@@ -34,7 +34,8 @@
           "from": "Wings XII",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "翼宿十二"
     },
     {
       "id": "HIP 4714",
@@ -59,7 +60,8 @@
           "from": "Guest House III",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "传舍三"
     },
     {
       "id": "HIP 79634",
@@ -84,7 +86,8 @@
           "from": "Dipper for Liquids III",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "斗三"
     },
     {
       "id": "HIP 81354",
@@ -109,7 +112,8 @@
           "from": "Dipper for Liquids V",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "斗五"
     },
     {
       "id": "HIP 9802",
@@ -134,7 +138,8 @@
           "from": "Canopy Support IV",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "杠四"
     },
     {
       "id": "HIP 52558",
@@ -148,7 +153,8 @@
       "modernNames": [
         "HIP 52558"
       ],
-      "magnitude": null
+      "magnitude": null,
+      "displayName": "HIP 52558"
     },
     {
       "id": "HIP 55203",
@@ -180,7 +186,8 @@
           "from": "Lower Steps II",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "三台六"
     },
     {
       "id": "HIP 72181",
@@ -205,7 +212,8 @@
           "from": "Celestial Bed VI",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "天床六"
     },
     {
       "id": "HIP 99731",
@@ -230,7 +238,8 @@
           "from": "Celestial Hook II",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "天钩二"
     },
     {
       "id": "HIP 78727",
@@ -255,7 +264,8 @@
           "from": "Western Door I",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "西咸一"
     },
     {
       "id": "HIP 51734",
@@ -280,7 +290,8 @@
           "from": "Hidden Virtue II",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "阴德二"
     },
     {
       "id": "HIP 110641",
@@ -305,7 +316,8 @@
           "from": "Palace Guard VII",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "羽林军七"
     },
     {
       "id": "HIP 112161",
@@ -330,7 +342,8 @@
           "from": "Palace Guard XXI",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "羽林军二十一"
     },
     {
       "id": "HIP 115125",
@@ -355,7 +368,8 @@
           "from": "Palace Guard XXXVI",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "羽林军三十六"
     },
     {
       "id": "HIP 114164",
@@ -380,7 +394,8 @@
           "from": "Palace Guard XL",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "羽林军四十"
     },
     {
       "id": "HIP 71652",
@@ -405,7 +420,8 @@
           "from": "Executions III",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "折威三"
     },
     {
       "id": "HIP 73808",
@@ -430,7 +446,8 @@
           "from": "Bastard Added III",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "庶子增三"
     },
     {
       "id": "HIP 52650",
@@ -455,7 +472,8 @@
           "from": "The Celestial Rotating Jade Added VI",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "天璇增六"
     },
     {
       "id": "HIP 50857",
@@ -480,7 +498,8 @@
           "from": "Eunuch Added VI",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "势增六"
     },
     {
       "id": "HIP 46239",
@@ -505,7 +524,8 @@
           "from": "Administrative Center Added III",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "文昌增三"
     },
     {
       "id": "HIP 30278",
@@ -530,7 +550,8 @@
           "from": "Eight Kinds of Crops Added XXII",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "八谷增二十二"
     },
     {
       "id": "HIP 62857",
@@ -555,7 +576,8 @@
           "from": "Captain of the Bodyguards Added II",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "郎将增二"
     },
     {
       "id": "HIP 64355",
@@ -580,7 +602,8 @@
           "from": "Royal Guards Added II",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "常陈增二"
     },
     {
       "id": "HIP 64244",
@@ -605,7 +628,8 @@
           "from": "Royal Guards Added IV",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "常陈增四"
     },
     {
       "id": "HIP 52240",
@@ -630,7 +654,8 @@
           "from": "Junior Officers Added I",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "少微增一"
     },
     {
       "id": "HIP 54196",
@@ -655,7 +680,8 @@
           "from": "Junior Officers Added V",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "少微增五"
     },
     {
       "id": "HIP 53439",
@@ -680,7 +706,8 @@
           "from": "Junior Officers Added VIII",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "少微增八"
     },
     {
       "id": "HIP 51592",
@@ -705,7 +732,8 @@
           "from": "Long Wall Added III",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "长垣增三"
     },
     {
       "id": "HIP 52763",
@@ -730,7 +758,8 @@
           "from": "Long Wall Added IX",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "长垣增九"
     },
     {
       "id": "HIP 86041",
@@ -755,7 +784,8 @@
           "from": "Astrologer Added IV",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "候增四"
     },
     {
       "id": "HIP 79704",
@@ -780,7 +810,8 @@
           "from": "Dipper for Liquids Added II",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "斗增二"
     },
     {
       "id": "HIP 83830",
@@ -805,7 +836,8 @@
           "from": "Wei Added IV",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "魏增四"
     },
     {
       "id": "HIP 95744",
@@ -830,7 +862,8 @@
           "from": "Qi Added VI",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "齐增六"
     },
     {
       "id": "HIP 82000",
@@ -855,7 +888,8 @@
           "from": "Celestial Discipline Added VIII",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "天纪增八"
     },
     {
       "id": "HIP 66465",
@@ -880,7 +914,8 @@
           "from": "Horn Added V",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "角宿增五"
     },
     {
       "id": "HIP 69754",
@@ -905,7 +940,8 @@
           "from": "Southern Gate Added I",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "南门增一"
     },
     {
       "id": "HIP 69403",
@@ -930,7 +966,8 @@
           "from": "Neck Added IV",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "亢宿增四"
     },
     {
       "id": "HIP 82245",
@@ -955,7 +992,8 @@
           "from": "Heart Added VII",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "心宿增七"
     },
     {
       "id": "HIP 85703",
@@ -980,7 +1018,8 @@
           "from": "Celestial Keyhole Added I",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "天籥增一"
     },
     {
       "id": "HIP 95486",
@@ -1005,7 +1044,8 @@
           "from": "Dog Added V",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "狗增五"
     },
     {
       "id": "HIP 94484",
@@ -1030,7 +1070,8 @@
           "from": "Clepsydra Terrace Added VII",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "渐台增七"
     },
     {
       "id": "HIP 108571",
@@ -1055,7 +1096,8 @@
           "from": "Celestial Money Added II",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "天钱增二"
     },
     {
       "id": "HIP 115481",
@@ -1080,7 +1122,8 @@
           "from": "Thunder and Lightning Added VI",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "雷电增六"
     },
     {
       "id": "HIP 106768",
@@ -1105,7 +1148,8 @@
           "from": "Line of Ramparts Added VIII",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "垒壁阵增八"
     },
     {
       "id": "HIP 1340",
@@ -1130,7 +1174,8 @@
           "from": "Wall Added XI",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "壁宿增十一"
     },
     {
       "id": "HIP 1427",
@@ -1155,7 +1200,8 @@
           "from": "Wall Added XVII",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "壁宿增十七"
     },
     {
       "id": "HIP 2343",
@@ -1180,7 +1226,8 @@
           "from": "Official for Earthworks and Buildings Added IX",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "土公增九"
     },
     {
       "id": "HIP 7948",
@@ -1205,7 +1252,8 @@
           "from": "Legs Added XII",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "奎宿增十二"
     },
     {
       "id": "HIP 4832",
@@ -1230,7 +1278,8 @@
           "from": "Outer Fence Added VII",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "外屏增七"
     },
     {
       "id": "HIP 7364",
@@ -1255,7 +1304,8 @@
           "from": "Official in Charge of Pasturing Added IV",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "右更增四"
     },
     {
       "id": "HIP 13579",
@@ -1280,7 +1330,8 @@
           "from": "Official in Charge of the Forest Added III",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "左更增三"
     },
     {
       "id": "HIP 14066",
@@ -1305,7 +1356,8 @@
           "from": "Mausoleum Added XVII",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "大陵增十七"
     },
     {
       "id": "HIP 10033",
@@ -1330,7 +1382,8 @@
           "from": "Circular Celestial Granary Added I",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "天囷增一"
     },
     {
       "id": "HIP 11287",
@@ -1355,7 +1408,8 @@
           "from": "Celestial Meadows Added VII",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "天苑增七"
     },
     {
       "id": "HIP 24748",
@@ -1380,7 +1434,8 @@
           "from": "Five Chariots Added XVIII",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "五车增十八"
     },
     {
       "id": "HIP 28455",
@@ -1405,7 +1460,8 @@
           "from": "Deity in Charge of Monsters Added I",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "司怪增一"
     },
     {
       "id": "HIP 35731",
@@ -1430,7 +1486,8 @@
           "from": "Seat Flags Added XI",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "座旗增十一"
     },
     {
       "id": "HIP 23802",
@@ -1455,7 +1512,8 @@
           "from": "Jade Well Added III",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "玉井增三"
     },
     {
       "id": "HIP 31404",
@@ -1480,7 +1538,8 @@
           "from": "Well Added IX",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "井宿增九"
     },
     {
       "id": "HIP 34858",
@@ -1505,7 +1564,8 @@
           "from": "Well Added XVI",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "井宿增十六"
     },
     {
       "id": "HIP 38495",
@@ -1530,7 +1590,8 @@
           "from": "Pile of Firewood Added III",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "积薪增三"
     },
     {
       "id": "HIP 31149",
@@ -1555,7 +1616,8 @@
           "from": "Four Channels Added VII",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "四渎增七"
     },
     {
       "id": "HIP 43463",
@@ -1580,7 +1642,8 @@
           "from": "Ghosts Added IX",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "鬼宿增九"
     },
     {
       "id": "HIP 44336",
@@ -1605,7 +1668,8 @@
           "from": "Ghosts Added XII",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "鬼宿增十二"
     },
     {
       "id": "HIP 44637",
@@ -1630,7 +1694,8 @@
           "from": "Ghosts Added XIII",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "鬼宿增十三"
     },
     {
       "id": "HIP 44918",
@@ -1655,7 +1720,8 @@
           "from": "Ghosts Added XIV",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "鬼宿增十四"
     },
     {
       "id": "HIP 40205",
@@ -1680,7 +1746,8 @@
           "from": "Outer Kitchen Added XV",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "外厨增十五"
     },
     {
       "id": "HIP 48087",
@@ -1705,7 +1772,8 @@
           "from": "Star Added X",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "星宿增十"
     },
     {
       "id": "HIP 48286",
@@ -1730,7 +1798,8 @@
           "from": "Star Added XI",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "星宿增十一"
     },
     {
       "id": "HIP 50100",
@@ -1755,7 +1824,8 @@
           "from": "Celestial Premier Added III",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "天相增三"
     },
     {
       "id": "HIP 49850",
@@ -1780,7 +1850,8 @@
           "from": "Xuanyuan Added XXXIV",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "轩辕增三十四"
     },
     {
       "id": "HIP 51614",
@@ -1805,7 +1876,8 @@
           "from": "Extended Net Added II",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "张宿增二"
     },
     {
       "id": "HIP 52884",
@@ -1830,7 +1902,8 @@
           "from": "Wings Added II",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "翼宿增二"
     },
     {
       "id": "HIP 56623",
@@ -1855,7 +1928,8 @@
           "from": "Green Hill Added III",
           "rule": "资料中文译名 + 原资料序号；Added 译为增"
         }
-      ]
+      ],
+      "displayName": "青丘增三"
     },
     {
       "id": "C 76",
@@ -1871,7 +1945,8 @@
       "modernNames": [
         "C 76"
       ],
-      "magnitude": null
+      "magnitude": null,
+      "displayName": "神宫"
     },
     {
       "id": "M 7",
@@ -1889,7 +1964,8 @@
       "modernNames": [
         "M 7"
       ],
-      "magnitude": null
+      "magnitude": null,
+      "displayName": "鱼"
     },
     {
       "id": "NAME Beehive Cluster",
@@ -1907,7 +1983,8 @@
       "modernNames": [
         "NAME Beehive Cluster"
       ],
-      "magnitude": null
+      "magnitude": null,
+      "displayName": "积尸"
     },
     {
       "id": "NAME ω Cen Cluster",
@@ -1925,7 +2002,8 @@
       "modernNames": [
         "NAME ω Cen Cluster"
       ],
-      "magnitude": null
+      "magnitude": null,
+      "displayName": "库楼增一"
     },
     {
       "id": "NAME Andromeda Galaxy",
@@ -1941,7 +2019,8 @@
       "modernNames": [
         "NAME Andromeda Galaxy"
       ],
-      "magnitude": null
+      "magnitude": null,
+      "displayName": "奎宿增廿一"
     },
     {
       "id": "NAME Carina Nebula",
@@ -1959,7 +2038,8 @@
       "modernNames": [
         "NAME Carina Nebula"
       ],
-      "magnitude": null
+      "magnitude": null,
+      "displayName": "海山二"
     }
   ],
   "incompleteAsterisms": [

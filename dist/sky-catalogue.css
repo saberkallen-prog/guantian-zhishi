@@ -10,4 +10,11 @@
 #modern-names{overflow-wrap:anywhere}
 .knowledge{max-height:760px;overflow:auto}
 .note a{text-decoration:underline}
+.star-buttons{display:block}
+.star-buttons:empty{display:none}
+.hierarchy-row{display:block;margin:5px 0;line-height:1.7;font-size:14px;overflow-wrap:anywhere}
+.hierarchy-key{color:#aebbbd}
+.star-buttons details{padding:10px 0;border-top:1px solid #ffffff25;width:100%}
+.star-buttons summary{cursor:pointer;color:#d9bd82;font-size:14px}
+.star-buttons .member-button{font-size:13px;padding:6px 9px;margin:3px 5px 3px 0}
 @media(max-width:760px){.knowledge{max-height:none}}

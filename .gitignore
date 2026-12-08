@@ -3,3 +3,5 @@ node_modules/
 *.log
 .build-tools/
 .env
+.local/
+__pycache__/
