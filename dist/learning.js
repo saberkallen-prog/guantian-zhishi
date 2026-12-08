@@ -5,20 +5,249 @@
   const query=new URLSearchParams(location.search).get('term');
   const requested=query===null?NaN:Number(query);
   const valid=Number.isFinite(requested)&&requested>=0&&requested<=23;
-  if(document.body.dataset.page==='terms'){
-    let selected=valid?Math.round(requested):8,filter='all';
-    function render(){
-      $('#term-catalog').innerHTML=Array.from({length:24},(_,i)=>getTerm(i)).filter(t=>filter==='all'||Math.floor(t.index/6)===Number(filter)).map(t=>`<button data-term-index="${t.index}" class="catalog-term ${t.index===selected?'selected':''}" aria-pressed="${t.index===selected}"><small>${String(t.index+1).padStart(2,'0')}</small><strong>${t.name}</strong><span>${t.date}</span></button>`).join('');
-      const t=getTermInfo(selected);
-      $('#article-season').textContent=`${t.season} · 四时有序`;$('#article-number').textContent=`${String(selected+1).padStart(2,'0')} / 24`;
-      for(const [id,key] of [['name','name'],['english','english'],['date','date'],['meaning','meaning'],['nature','nature'],['life','life']])$(`#article-${id}`).textContent=t[key];
-      $('#article-longitude').textContent=`${t.longitude}°`;
-      document.getElementById('nav-sky-link').href=`sky.html?term=${selected}`;$('#article-sun').href=`sun.html?term=${selected}`;$('#article-farm').href=`index.html?term=${selected}`;
-      $('.term-article').dataset.season=t.season;
+  if (document.body.dataset.page === 'terms') {
+    let selected = valid ? Math.round(requested) : 8;
+    let filter = 'all';
+    const catalog = $('#term-catalog');
+    const article = $('.term-article');
+    const status = $('#atlas-term-status');
+    const filters = $$('[data-filter]');
+    const shadowChoices = $$('[data-shadow-term]');
+    const shadowCanvas = $('#atlas-shadow');
+    const shadowContext = shadowCanvas.getContext('2d');
+    const setGuideTerm = initTermGuide();
+    const houButtons = $$('[data-hou]');
+
+    // Each row of the illustration sheet contains one season's six terms.
+    function motifPosition(index) {
+      return `${(index % 6) * 20}% ${Math.floor(index / 6) * 100 / 3}%`;
     }
-    $('#term-catalog').addEventListener('click',event=>{const button=event.target.closest('[data-term-index]');if(button){selected=Number(button.dataset.termIndex);render();if(matchMedia('(max-width:850px)').matches)$('.term-article').scrollIntoView({behavior:'smooth',block:'start'});}});
-    $$('[data-filter]').forEach(button=>button.addEventListener('click',()=>{filter=button.dataset.filter;if(filter!=='all')selected=Number(filter)*6;$$('[data-filter]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));render();}));
-    render();
+
+    catalog.innerHTML = Array.from({ length: 24 }, (_, index) => {
+      const term = getTerm(index);
+      return `<button type="button" class="catalog-term" data-term-index="${index}" data-season="${term.season}" aria-controls="atlas-term-article atlas-phenology atlas-guide">
+        <i class="atlas-motif" aria-hidden="true" style="background-position:${motifPosition(index)}"></i>
+        <strong>${term.name}</strong><span>${term.date}</span>
+      </button>`;
+    }).join('');
+    const termButtons = [...catalog.children];
+
+    function renderShadow(term) {
+      const solar = getSolarState(term.index);
+      $('#atlas-shadow-term').textContent = term.name;
+      $('#atlas-sun-altitude').textContent = `${solar.noonAltitude.toFixed(1)}°`;
+      $('#atlas-shadow-length').textContent = `${solar.shadowRatio.toFixed(2)} 米`;
+      shadowChoices.forEach(button => {
+        button.setAttribute('aria-pressed', String(Number(button.dataset.shadowTerm) === term.index));
+      });
+      if (shadowContext) drawShadow(shadowContext, solar.shadowRatio);
+    }
+
+    function renderTerms() {
+      const term = getTermInfo(selected);
+      setGuideTerm(term);
+      for (const key of ['name', 'date', 'meaning', 'nature', 'life']) {
+        $(`#article-${key}`).textContent = term[key];
+      }
+      $('#article-season').textContent = `${term.season}季`;
+      $('#article-longitude').textContent = `${term.longitude}°`;
+      $('#nav-sky-link').href = `sky.html?term=${selected}`;
+      $('#article-sun').href = `sun.html?term=${selected}`;
+      $('#article-farm').href = `index.html?term=${selected}`;
+      article.dataset.season = term.season;
+      $('.term-library').dataset.filtered = String(filter !== 'all');
+      $('#phenology-title').textContent = term.name + '三候';
+      $('#phenology-icon').style.backgroundPosition = motifPosition(selected);
+      houButtons.forEach((button, i) => {
+        button.querySelector('strong').textContent = term.phenology[i];
+      });
+
+      termButtons.forEach((button, index) => {
+        button.hidden = filter !== 'all' && Math.floor(index / 6) !== Number(filter);
+        button.setAttribute('aria-pressed', String(index === selected));
+      });
+      filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === filter)));
+      renderShadow(term);
+    }
+
+    function selectTerm(index) {
+      selected = index;
+      if (filter !== 'all') filter = String(Math.floor(selected / 6));
+      renderTerms();
+    }
+
+    catalog.addEventListener('click', event => {
+      const button = event.target.closest('[data-term-index]');
+      if (!button) return;
+      selectTerm(Number(button.dataset.termIndex));
+      status.textContent = `已查看${getTerm(selected).name}，详情在节气列表之后。`;
+      if (matchMedia('(max-width:850px)').matches) {
+        const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        article.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'start' });
+      }
+    });
+    filters.forEach(button => button.addEventListener('click', () => {
+      filter = button.dataset.filter;
+      if (filter !== 'all' && Math.floor(selected / 6) !== Number(filter)) {
+        selected = Number(filter) * 6;
+      }
+      renderTerms();
+    }));
+    shadowChoices.forEach(button => button.addEventListener('click', () => {
+      selectTerm(Number(button.dataset.shadowTerm));
+    }));
+    houButtons.forEach((button, i) => button.addEventListener('click', () => {
+      const term = getTermInfo(selected);
+      const input = $('#guide-question');
+      const label = button.querySelector('small').textContent;
+      input.value = `${term.name}的${label}「${term.phenology[i]}」是什么意思？`;
+      input.focus();
+    }));
+    renderTerms();
+  }
+
+  function initTermGuide() {
+    const form = $('#guide-form');
+    const input = $('#guide-question');
+    const intro = $('#guide-intro');
+    const submit = form.querySelector('button');
+    const log = $('#guide-thread');
+    const status = $('#guide-status');
+    let term;
+    let history = [];
+    let pending;
+
+    function showTurn(question, answer, label) {
+      const turn = document.createElement('div');
+      const heading = document.createElement('strong');
+      const source = document.createElement('small');
+      const text = document.createElement('p');
+      heading.textContent = question;
+      source.textContent = label;
+      text.textContent = answer;
+      turn.append(heading, source, text);
+      log.append(turn);
+      log.scrollTop = log.scrollHeight;
+      history.push({ question, answer: answer.slice(0, 4000) });
+      history = history.slice(-2);
+    }
+
+    async function ask(isIntro) {
+      const question = isIntro ? `请介绍一下${term.name}。` : input.value.trim();
+      if (!question || pending) return;
+      const request = new AbortController();
+      pending = request;
+      intro.disabled = submit.disabled = true;
+      status.textContent = 'DeepSeek 正在回答…';
+      try {
+        if (location.protocol === 'file:') {
+          throw new Error('在线问答需要本地服务。在项目目录运行 node preview.cjs，然后打开 http://127.0.0.1:4173/terms.html。');
+        }
+        const response = await fetch('/api/term-guide', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ termIndex: term.index, question, history: isIntro ? [] : history }),
+          signal: request.signal
+        });
+        if (!response.headers.get('content-type')?.includes('application/json')) {
+          throw new Error('请使用项目的 node preview.cjs 服务打开图鉴，以启用在线问答。');
+        }
+        const data = await response.json();
+        if (!response.ok || typeof data.answer !== 'string' || !data.answer.trim()) {
+          throw new Error(data.error || '暂时未收到回答，请再试一次。');
+        }
+        if (pending !== request) return;
+        showTurn(question, data.answer, 'DeepSeek 回答');
+        if (!isIntro && input.value.trim() === question) input.value = '';
+        status.textContent = '';
+      } catch (error) {
+        if (pending !== request) return;
+        status.textContent = error instanceof TypeError ? '未能连接本地服务，请检查预览服务后重试。' : error.message;
+        if (isIntro) {
+          const explanation = [term.meaning, term.nature, term.life, '传统三候：' + term.phenology.join('、') + '。'];
+          showTurn(question, explanation.join('\n\n'), '本地图鉴讲解');
+        }
+      } finally {
+        if (pending === request) {
+          pending = null;
+          intro.disabled = submit.disabled = false;
+        }
+      }
+    }
+    intro.addEventListener('click', () => ask(true));
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!input.value.trim()) { input.focus(); return; }
+      ask(false);
+    });
+    return nextTerm => {
+      if (term?.index === nextTerm.index) return;
+      pending?.abort();
+      pending = null;
+      term = nextTerm;
+      history = [];
+      log.replaceChildren();
+      input.value = status.textContent = '';
+      input.placeholder = `例如：${term.name}的三候是什么意思？`;
+      intro.textContent = `介绍${term.name}`;
+      $('#guide-title').textContent = term.name + '问答';
+      intro.disabled = submit.disabled = false;
+    };
+  }
+
+  function drawShadow(context, shadowRatio) {
+    // Draw the post and the shadow on the same scale.
+    const poleX = 165;
+    const groundY = 172;
+    const poleHeight = 94;
+    const poleTop = groundY - poleHeight;
+    const shadowEnd = poleX + poleHeight * shadowRatio;
+    const sunY = 31;
+    const sunX = poleX - (poleTop - sunY) * shadowRatio;
+
+    context.setTransform(2, 0, 0, 2, 0, 0);
+    context.clearRect(0, 0, 520, 220);
+    context.strokeStyle = '#a3aa93';
+    context.lineWidth = 1;
+    context.beginPath();
+    context.moveTo(32, groundY);
+    context.lineTo(488, groundY);
+    context.stroke();
+
+    context.strokeStyle = '#af8a47';
+    context.setLineDash([5, 5]);
+    context.beginPath();
+    context.moveTo(sunX, sunY);
+    context.lineTo(shadowEnd, groundY);
+    context.stroke();
+    context.setLineDash([]);
+    context.fillStyle = '#d8a64b';
+    context.beginPath();
+    context.arc(sunX, sunY, 13, 0, 2 * Math.PI);
+    context.fill();
+
+    context.fillStyle = '#7b715d';
+    context.fillRect(poleX, groundY, poleHeight * 2, 11);
+    context.fillStyle = '#405343';
+    context.fillRect(poleX - 3, poleTop, 6, poleHeight);
+    context.fillStyle = '#3d513f';
+    context.fillRect(poleX, groundY - 6, shadowEnd - poleX, 6);
+
+    context.font = '16px "Microsoft YaHei", sans-serif';
+    context.fillStyle = '#405343';
+    context.textAlign = 'right';
+    context.fillText('表', poleX - 13, poleTop + 30);
+    context.textAlign = 'left';
+    context.fillText('圭', poleX + poleHeight * 2 + 12, groundY + 10);
+
+    context.textAlign = 'center';
+    context.font = '13px "Microsoft YaHei", sans-serif';
+    for (let halfMeter = 0; halfMeter <= 4; halfMeter++) {
+      const x = poleX + halfMeter * poleHeight / 2;
+      context.fillStyle = '#eee9d9';
+      context.fillRect(x - 0.5, groundY + 4, 1, 7);
+      context.fillStyle = '#4b594a';
+      context.fillText(`${halfMeter / 2} 米`, x, groundY + 34);
+    }
   }
   if(document.body.dataset.page==='sun'){
     let position=valid?requested:3,playing=null;
