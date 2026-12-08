@@ -3,15 +3,19 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const { parseEnv } = require('node:util');
 
-async function readKey() {
+const configPath = path.join(__dirname, '..', '.env');
+
+async function readConfig() {
   try {
-    const config = await fs.readFile(path.join(__dirname, '..', '.env'), 'utf8');
-    const projectKey = parseEnv(config).DEEPSEEK_API_KEY?.trim();
-    if (projectKey) return projectKey;
+    return await fs.readFile(configPath, 'utf8');
   } catch (error) {
-    if (error.code !== 'ENOENT') throw error;
+    if (error.code === 'ENOENT') return '';
+    throw error;
   }
-  return process.env.DEEPSEEK_API_KEY?.trim() || '';
+}
+
+async function readKey() {
+  return parseEnv(await readConfig()).DEEPSEEK_API_KEY?.trim() || process.env.DEEPSEEK_API_KEY?.trim() || '';
 }
 function reply(res, status, data) {
   if (res.destroyed || res.writableEnded) return;
@@ -88,4 +92,4 @@ async function respondWithGuide(req, res, messages, key, { webSearch = false } =
     return reply(res, controller.signal.aborted ? 504 : 502, { error: controller.signal.aborted ? '回答超时，请重新提问。' : '未能连接 DeepSeek，请检查网络后重试。' });
   } finally { clearTimeout(timeout); res.removeListener('close', onClose); }
 }
-module.exports = { readKey, reply, readInput, validTurn, respondWithGuide };
+module.exports = { configPath, readConfig, readKey, reply, readInput, validTurn, respondWithGuide };

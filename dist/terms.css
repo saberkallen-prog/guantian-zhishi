@@ -10,7 +10,13 @@
   line-height: 1.7;
 }
 
-.atlas-intro > a {
+.atlas-jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+
+.atlas-jump-links a {
   color: #365b43;
   font-size: 13px;
   padding: 8px 0;
@@ -306,6 +312,7 @@
 .phenology-list button:hover { background: #e6e9da; }
 .term-guide {
   background: #f6f6ed;
+  scroll-margin-block-start: 16px;
 }
 .term-guide h3 { margin: 0 0 10px; font: 500 20px var(--serif); }
 .term-guide button {
@@ -317,8 +324,37 @@
   font-size: 13px;
 }
 .term-guide button:disabled { opacity: .6; }
+.guide-actions, #guide-quiz-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.guide-quiz {
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid #cdd4bf;
+  border-radius: 8px;
+  background: #edeee2;
+}
+.guide-quiz h4 { margin: 0 0 10px; font-size: 14px; line-height: 1.5; }
+.guide-quiz p { margin: 8px 0; color: #485944; font-size: 13px; line-height: 1.65; }
+.guide-quiz p:empty { display: none; }
+#guide-quiz-options button[data-result="correct"] { opacity: 1; background: #d6e7ce; border-color: #65855b; }
+#guide-quiz-options button[data-result="incorrect"] { opacity: 1; color: #843e2e; background: #f5e1d7; border-color: #ad6f5d; }
 #guide-form { display: grid; gap: 7px; margin-top: 14px; }
 #guide-form label, #guide-status { color: #485944; font-size: 13px; }
+.guide-compare { color: #485944; font-size: 13px; }
+.guide-compare summary { padding: 6px 0; cursor: pointer; }
+.guide-compare label { display: block; margin: 4px 0; }
+.guide-compare select {
+  max-width: 100%;
+  border: 1px solid #b9c8b1;
+  border-radius: 5px;
+  background: #fffef7;
+  color: #294830;
+  padding: 7px;
+  font: inherit;
+}
 #guide-question {
   width: 100%;
   box-sizing: border-box;

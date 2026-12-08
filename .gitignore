@@ -3,5 +3,6 @@ node_modules/
 *.log
 .build-tools/
 .env
+.env.*.tmp
 .local/
 __pycache__/
