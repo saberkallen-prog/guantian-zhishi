@@ -47,11 +47,12 @@
         const g=item.kind==='group'?A.groups.get(item.id):null;
         const id=g?g.members.find(k=>A.objects[k].matched):item.id;
         if(!id||!A.objects[id]?.matched){
-          stel.core.selection=null;highlight(null);$('#star-facts').hidden=true;$('#visibility-note').textContent='';
+          stel.core.selection=null;selected=null;highlight(null);$('#star-facts').hidden=true;$('#visibility-note').textContent='';
           const entry=A.objects[id];$('#object-name').textContent=item.label;
           renderHierarchy(entry,g);
           $('#object-description').textContent=g?`${g.englishName}。本版本仅有星官名称，未提供可绘制的成员和连线，待补充核对。`:`中国星名：${entry.names.join('、')||entry.englishNames.join('、')}。`;
           $('#modern-names').textContent=entry?`现代标识：${entry.modernNames.join(' / ')}`:'';renderGroups(entry);
+          window.SkyGuide?.setTarget(g?{kind:'group',id:g.id}:entry?{kind:'star',id:entry.id}:null);
           $('#search-status').textContent='资料已显示；暂不能在天空定位。';return;
         }
         focusStar({hip:Number(id.slice(4))});$('#search-status').textContent=g?`已定位 ${g.name} 的一个成员；展开下方星官可查看全部成员。`:'';
@@ -79,10 +80,11 @@
   }
   function showObject(obj){
     selected=obj;
-    if(!obj){highlight(null);$('#object-name').textContent='选择一颗星';$('#object-kind').textContent='星官与恒星';$('#object-description').textContent='点击天空中的恒星，或搜索中国星名、星官名及 HIP 编号。';$('#star-facts').hidden=true;renderGroups(null);$('#modern-names').textContent='';$('#visibility-note').textContent='';return;}
+    if(!obj){window.SkyGuide?.setTarget(null);highlight(null);$('#object-name').textContent='选择一颗星';$('#object-kind').textContent='星官与恒星';$('#object-description').textContent='点击天空中的恒星，或搜索中国星名、星官名及 HIP 编号。';$('#star-facts').hidden=true;renderGroups(null);$('#modern-names').textContent='';$('#visibility-note').textContent='';return;}
     let names=[];try{names=obj.designations();}catch{}
     const known=M.stars.find(s=>names.some(n=>n===`HIP ${s.hip}`));
     const entry=A.objectFor(names),groups=A.groupsFor(entry);highlight(entry);renderGroups(entry);
+    window.SkyGuide?.setTarget(entry?{kind:'star',id:entry.id}:null);
     $('#object-name').textContent=known?.name||entry?.displayName||entry?.names[0]||(names[0]||'已选天体').replace(/^NAME /,'');
     renderHierarchy(entry);
     $('#object-description').textContent=entry?`中国星名：${entry.names.join('、')||entry.englishNames.join('、')||'原资料未提供'}。${groups.some(g=>g.kind==='single')?'单星星官以圆环表示。':'展开所属星官可查看成员。'}`:'当前数据版本未收录此天体的中国星官对应关系。';

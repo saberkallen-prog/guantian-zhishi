@@ -2,6 +2,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const { handleTermGuide } = require('./server/term-guide.cjs');
+const { handleSkyGuide } = require('./server/sky-guide.cjs');
 const { createAstrometry } = require('./server/astrometry.cjs');
 const { createLocalSolver } = require('./server/local-solver.cjs');
 const { createSkySolver } = require('./server/skysolver.cjs');
@@ -24,6 +25,10 @@ function createServer(options = {}) {
     }
     if (pathname === '/api/term-guide') {
       await handleTermGuide(req, res);
+      return;
+    }
+    if (pathname === '/api/sky-guide') {
+      await handleSkyGuide(req, res);
       return;
     }
     if (await handleAstrometry(req, res, url)) return;
