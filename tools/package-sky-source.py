@@ -25,7 +25,7 @@ def package():
                 if not p.is_file() or source in p.parents or '__pycache__' in p.parts:
                     continue
                 z.write(p, str(p.relative_to(ROOT)))
-        for name in ['README.md', 'preview.cjs', '.gitignore']:
+        for name in ['README.md', 'preview.cjs', 'server/term-guide.cjs', '.gitignore', '.env.example']:
             z.write(ROOT / name, name)
     print('Updated engine and project corresponding-source archives.')
 

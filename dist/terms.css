@@ -1,0 +1,389 @@
+.atlas-intro {
+  align-items: end;
+  gap: 24px;
+}
+
+.atlas-intro p {
+  margin: 12px 0 0;
+  color: #56634e;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.atlas-intro > a {
+  color: #365b43;
+  font-size: 13px;
+  padding: 8px 0;
+}
+
+[data-page="terms"] .term-library {
+  grid-template-areas: "catalog article" "notes guide";
+  gap: 18px clamp(24px, 4vw, 58px);
+  align-items: start;
+}
+
+.term-library > .catalog { grid-area: catalog; }
+.term-library > .term-article { grid-area: article; }
+.term-library > .atlas-phenology { grid-area: notes; }
+.term-library > .term-guide { grid-area: guide; }
+
+@media (min-width: 851px) {
+  .term-library[data-filtered="true"] {
+    grid-template-areas: "catalog article" "notes article" "guide guide";
+    grid-template-rows: auto 1fr auto;
+  }
+  .term-library[data-filtered="true"] .term-guide {
+    display: grid;
+    grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr);
+    gap: clamp(24px, 4vw, 58px);
+  }
+  .term-library[data-filtered="true"] #guide-form { margin-top: 0; }
+}
+
+[data-page="terms"] .catalog-top {
+  margin: 0;
+  font: 500 22px var(--serif);
+}
+
+[data-page="terms"] .season-filters {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+[data-page="terms"] .season-filters button {
+  color: #4c5c45;
+  font-size: 13px;
+  min-height: 40px;
+  padding: 8px 13px;
+}
+
+[data-page="terms"] .season-filters button[aria-pressed="true"] {
+  background: #e1ead9;
+  color: #294830;
+}
+
+[data-page="terms"] .term-catalog {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+[data-page="terms"] .catalog-term {
+  --season-tint: #6e845f;
+  min-width: 0;
+  min-height: 90px;
+  justify-content: center;
+  border-top: 2px solid var(--season-tint);
+  padding: 9px 3px;
+  gap: 3px;
+}
+
+.atlas-motif {
+  display: inline-block;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  background: url("assets/term-icons.svg") no-repeat;
+  background-size: 600% 400%;
+}
+
+[data-page="terms"] .catalog-term[hidden] { display: none; }
+.catalog-term[data-season="春"] { --season-tint: #789466; }
+.catalog-term[data-season="夏"] { --season-tint: #447a63; }
+.catalog-term[data-season="秋"] { --season-tint: #ad8352; }
+.catalog-term[data-season="冬"] { --season-tint: #708b98; }
+
+[data-page="terms"] .catalog-term > strong {
+  font-size: clamp(16px, 2vw, 23px);
+  letter-spacing: 0.06em;
+}
+
+[data-page="terms"] .catalog-term > span {
+  color: #576450;
+  font-size: 11px;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+[data-page="terms"] .catalog-term[aria-pressed="true"] {
+  border-color: #426c4f;
+  background: #e4eddf;
+  color: #294830;
+}
+
+[data-page="terms"] .term-article {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  scroll-margin-block-start: 16px;
+}
+
+.term-article[data-season="春"] { --term-landscape: url("assets/field-south-spring.webp"); }
+.term-article[data-season="夏"] { --term-landscape: url("assets/field-base.webp"); }
+.term-article[data-season="秋"] { --term-landscape: url("assets/field-south-autumn.webp"); }
+.term-article[data-season="冬"] { --term-landscape: url("assets/field-south-winter.webp"); }
+
+.atlas-term-header {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 23px clamp(18px, 3vw, 32px);
+  background-color: #344d3a;
+  background-image: linear-gradient(90deg, #142b24ee, #1c352b8f 58%, #1c352b30), var(--term-landscape, none);
+  background-position: center, center 45%;
+  background-size: cover;
+  color: #fffaf1;
+}
+
+.atlas-term-header .article-kicker {
+  font-size: 12px;
+  color: #e3eadc;
+}
+
+.atlas-term-header h2 {
+  margin: 5px 0 4px;
+  font: 500 clamp(43px, 5.4vw, 67px) var(--serif);
+  letter-spacing: 0.12em;
+}
+
+.atlas-term-date {
+  font-size: 13px;
+  margin: 0;
+  color: #fffaf1;
+}
+
+.atlas-term-body {
+  padding: 0 clamp(18px, 3vw, 32px) 22px;
+}
+
+[data-page="terms"] .article-degree {
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 12px;
+  color: #53624c;
+  border-top: 0;
+}
+
+[data-page="terms"] .article-degree > strong { color: #6b5736; }
+[data-page="terms"] .article-degree > a,
+[data-page="terms"] .article-farm {
+  font-size: 13px;
+  color: #31583e;
+}
+
+[data-page="terms"] .article-section { margin-top: 16px; }
+[data-page="terms"] .article-section h3 { margin-bottom: 4px; font-size: 14px; font-weight: 600; }
+[data-page="terms"] .article-section p,
+[data-page="terms"] .knowledge-note p { color: #485944; font-size: 13px; line-height: 1.85; }
+
+.atlas-observation {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: clamp(24px, 5vw, 64px);
+  padding: 36px 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-block-start: 12px;
+}
+
+.atlas-observation h2,
+.atlas-shadow-panel h3 {
+  font: 500 27px var(--serif);
+  margin: 0 0 12px;
+}
+
+.atlas-observation-copy p,
+.atlas-instruments dd {
+  color: #485944;
+  font-size: 14px;
+  line-height: 1.85;
+  margin: 0;
+}
+
+.atlas-instruments {
+  margin: 20px 0 0;
+}
+
+.atlas-instruments > div {
+  border-left: 2px solid #9baa8e;
+  padding-left: 12px;
+  margin-bottom: 14px;
+}
+
+.atlas-instruments dt {
+  color: #31583e;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.atlas-shadow-panel {
+  border: 1px solid #d9dfcf;
+  border-radius: 13px;
+  background: #edf1e5;
+  padding: clamp(14px, 2.7vw, 26px);
+}
+
+.atlas-shadow-panel h3 { margin-bottom: 5px; font-size: 22px; }
+.atlas-shadow-context, .atlas-shadow-tip {
+  color: #4c5d49;
+  font-size: 12px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+#atlas-shadow {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 10px 0 0;
+}
+
+.atlas-shadow-reading {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding-top: 9px;
+  margin: 0;
+  border-top: 1px solid #cbd6c1;
+}
+
+.atlas-shadow-reading dt { font-size: 11px; color: #53654e; }
+.atlas-shadow-reading dd {
+  margin: 3px 0 0;
+  font: 500 clamp(17px, 2.2vw, 26px) var(--serif);
+}
+
+.atlas-shadow-choices {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin: 13px 0 9px;
+}
+
+.atlas-shadow-choices button {
+  color: #31583e;
+  border: 1px solid #c4d1bb;
+  border-radius: 5px;
+  min-height: 40px;
+  padding: 6px 11px;
+  font-size: 13px;
+}
+
+.atlas-shadow-choices button:hover { background: #dfeadb; }
+.atlas-shadow-choices button[aria-pressed="true"] { background: #31583e; color: #fffaf1; border-color: #31583e; }
+
+[data-page="terms"] :is(button, a):focus-visible {
+  outline: 2px solid #426c4f;
+  outline-offset: 2px;
+}
+
+.atlas-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.atlas-phenology, .term-guide {
+  min-width: 0;
+  border: 1px solid #dce1cd;
+  border-radius: 12px;
+  padding: clamp(15px, 2vw, 24px);
+}
+.atlas-phenology {
+  background: #f1efe4;
+}
+.atlas-phenology header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.atlas-phenology .atlas-motif { width: 48px; height: 48px; }
+.atlas-phenology h2 { margin: 0; font: 500 22px var(--serif); }
+.atlas-phenology header p { margin: 4px 0 0; color: #596451; font-size: 12px; }
+.phenology-list button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 4px;
+  min-height: 42px;
+  text-align: left;
+  border-top: 1px solid #d6d6c3;
+}
+.phenology-list small { color: #655e4c; font-size: 12px; }
+.phenology-list strong { color: #394d3d; font: 500 17px var(--serif); }
+.phenology-list button::after { content: "↗"; color: #687662; font-size: 13px; }
+.phenology-list button:hover { background: #e6e9da; }
+.term-guide {
+  background: #f6f6ed;
+}
+.term-guide h3 { margin: 0 0 10px; font: 500 20px var(--serif); }
+.term-guide button {
+  border: 1px solid #a6b69c;
+  border-radius: 6px;
+  padding: 8px 13px;
+  min-height: 38px;
+  color: #31583e;
+  font-size: 13px;
+}
+.term-guide button:disabled { opacity: .6; }
+#guide-form { display: grid; gap: 7px; margin-top: 14px; }
+#guide-form label, #guide-status { color: #485944; font-size: 13px; }
+#guide-question {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  min-height: 64px;
+  padding: 9px 11px;
+  background: #fffef7;
+  border: 1px solid #b4c1a8;
+  border-radius: 6px;
+  color: #28452e;
+  font: inherit;
+  font-size: 14px;
+}
+#guide-form button { justify-self: end; background: #31583e; color: #fffaf1; }
+#guide-status { margin: 8px 0 0; line-height: 1.7; overflow-wrap: anywhere; }
+#guide-status:empty { display: none; }
+#guide-thread { max-height: 320px; overflow-y: auto; overflow-wrap: anywhere; }
+#guide-thread > div { border-left: 2px solid #9eaf92; margin-top: 12px; padding: 2px 12px; }
+#guide-thread strong, #guide-thread small { display: block; }
+#guide-thread strong { font-size: 14px; }
+#guide-thread small { color: #576450; margin: 6px 0; font-size: 12px; }
+#guide-thread p { white-space: pre-wrap; line-height: 1.8; margin: 0; font-size: 14px; }
+
+@media (min-width: 1024px), (min-width: 601px) and (max-width: 850px) {
+  [data-page="terms"] .term-catalog { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+@media (max-width: 850px) {
+  [data-page="terms"] .term-library { grid-template-areas: "catalog" "article" "notes" "guide"; }
+}
+
+@media (max-width: 750px) {
+  .atlas-observation { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  [data-page="terms"] .header {
+    height: auto;
+    min-height: 80px;
+    align-items: start;
+    flex-direction: column;
+    gap: 0;
+    padding-top: 16px;
+  }
+  [data-page="terms"] .header nav { flex-wrap: wrap; gap: 2px 14px; margin: 0; }
+  [data-page="terms"] .header nav a { padding: 10px 0 12px; }
+  [data-page="terms"] .nav-active:after { bottom: 4px; }
+  [data-page="terms"] .atlas-intro { align-items: start; flex-direction: column; gap: 6px; padding-bottom: 20px; }
+  [data-page="terms"] .catalog-term { min-height: 73px; padding: 6px 2px; }
+  .catalog-term .atlas-motif { width: 27px; height: 27px; }
+}

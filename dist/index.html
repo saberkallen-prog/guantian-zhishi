@@ -31,8 +31,6 @@
     <symbol id="i-compare" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/><path d="M12 2v20"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
-    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
-    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
     <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 5m0 2v1"/></symbol>
   </defs></svg>
   <a class="skip-link" href="#experience">跳至农田体验</a>
@@ -42,7 +40,7 @@
     <a class="rail-link active" href="#experience" aria-label="节气农田"><svg><use href="#i-leaf"/></svg><span>农田</span></a>
     <a class="rail-link" href="terms.html" aria-label="节气图鉴"><svg><use href="#i-book"/></svg><span>图鉴</span></a>
     <a class="rail-link" href="sun.html" aria-label="节气看太阳"><svg><use href="#i-sun"/></svg><span>观日</span></a>
-    <button class="rail-link" data-open="journal" aria-label="打开田间手记"><svg><use href="#i-check"/></svg><span>手记</span></button>
+    <a class="rail-link" id="rail-sky-link" href="sky.html" aria-label="星空探索"><svg><use href="#i-moon"/></svg><span>星空</span></a>
     <span class="rail-caption">循天时 · 见生长</span>
     <button class="rail-help icon-button" data-open="help" aria-label="体验说明"><svg><use href="#i-help"/></svg></button>
   </aside>
@@ -50,7 +48,6 @@
     <header class="header">
       <a class="brand" href="#"><strong>观天知时</strong><span>THE RHYTHM OF NATURE</span></a>
       <nav aria-label="页面导航"><a class="nav-active" href="#experience">节气农田</a><a href="terms.html">节气图鉴</a><a href="sun.html">节气看太阳</a><a id="nav-sky-link" href="sky.html">星空探索</a></nav>
-      <button class="journal-button" data-open="journal" aria-label="我的田间手记"><svg><use href="#i-book"/></svg><span>我的田间手记</span><span id="record-count" class="count">0</span></button>
     </header>
     <main>
       <section class="intro" aria-labelledby="page-title">
@@ -112,7 +109,6 @@
               <p class="term-description" id="term-description"></p>
               <p class="term-phenology" id="term-phenology"></p>
             </div>
-            <div id="action-effect" class="action-effect" aria-hidden="true"></div>
             <div class="scene-note">
               <div class="farm-note-heading"><span id="note-eyebrow">水稻</span><span id="weather-label" class="weather-label">田间雨景</span></div>
               <strong id="farm-stage">移栽返青</strong>

@@ -18,7 +18,7 @@
     '暑气渐盛，万物繁茂。稻株分蘖生长，田里的绿色愈发浓密。',
     '秋意尚浅，稻田仍绿。季节向前，作物也在静静积蓄新的力量。',
     '暑气渐退，稻株拔节。沿着田埂走一走，看看叶间藏着怎样的变化。',
-    '清晨凝露，稻穗渐显。留意穗与花，把微小的生长记进手记。',
+    '清晨凝露，稻穗渐显。留意稻穗抽出时的形态。',
     '昼夜再度接近平分，稻穗逐渐充实。日光和时日，把青色慢慢酿成金黄。',
     '露气渐凉，稻浪染金。低垂的稻穗，回应着这一季耐心的照料。',
     '秋色将尽，收获入仓。留下一束稻穗，也留下来年播种的期待。',
@@ -34,8 +34,8 @@
     { label:'苗床育秧', field:'稻种萌发', action:'播下稻种', feedback:'一粒稻种的旅程开始了。', detail:'稻种先在苗床中萌发、生长成秧苗。不同地区、品种和种植方式，育秧时间与方法都有差异。' },
     { label:'移栽返青', field:'秧苗入田', action:'体验插秧', feedback:'新秧入田，记下一份生长。', detail:'把育好的秧苗移入大田，留出适当空间。画面中的行列是交互示意，不作为种植密度或水深的指导。' },
     { label:'分蘖生长', field:'稻叶舒展', action:'疏通水渠', feedback:'水渠已疏通，静候稻叶舒展。', detail:'返青后的稻株会形成新的分蘖，稻田逐渐变得茂密。实际水分管理需要结合生育期、天气和田块条件。' },
-    { label:'抽穗灌浆', field:'稻穗渐丰', action:'记录稻穗', feedback:'从青到金的变化，已记入手记。', detail:'抽穗后，籽粒逐步充实。此处用阶段切换表达生长过程，不意味着每年每块田都在同一天抽穗。' },
-    { label:'成熟收获', field:'稻谷归仓', action:'体验收割', feedback:'一季稻香，收进今日手记。', detail:'稻谷成熟后适时收获。单季稻常在秋季成熟，具体日期因地区、品种、播期及当年天气而变化。' },
+    { label:'抽穗灌浆', field:'稻穗渐丰', action:'记录稻穗', feedback:'稻穗逐渐从青绿转为金黄。', detail:'抽穗后，籽粒逐步充实。此处用阶段切换表达生长过程，不意味着每年每块田都在同一天抽穗。' },
+    { label:'成熟收获', field:'稻谷归仓', action:'体验收割', feedback:'稻谷已经收获。', detail:'稻谷成熟后适时收获。单季稻常在秋季成熟，具体日期因地区、品种、播期及当年天气而变化。' },
     { label:'冬闲养田', field:'稻田休养', action:'整理稻茬', feedback:'田地已收整，等待下一个春天。', detail:'收获后的田地进入另一种节奏。画面采用冬闲稻田作为示例，实际生产中也可能轮作其他作物。' }
   ];
   const phenology = [
@@ -106,26 +106,6 @@
       season:['春','夏','秋','冬'][Math.floor(i / 6)], description:descriptions[i], phase,
       phenology:phenology[i], classicQuote:classicQuotes[i].quote, classicSource:classicQuotes[i].source,
       scene:i < 8 ? 'spring' : i < 16 ? 'summer' : i < 18 ? 'autumn' : 'winter', ...phases[phase] };
-  }
-  function recordObservation(records, index, note = '', region = 'south', position = index) {
-    const term = getTerm(index);
-    const cleanNote = typeof note === 'string' ? note.trim() : '';
-    if (records.some(record => record.index === term.index)) return records;
-    const viewing = region === 'north' ? getFarmView(position, region) : term;
-    return [...records, {
-      index:term.index, name:term.name, phase:viewing.label, action:viewing.action,
-      ...(region === 'north' ? { region, position } : {}),
-      ...(cleanNote ? { note:cleanNote } : {})
-    }];
-  }
-  function updateObservationNote(records, index, note) {
-    const term = getTerm(index);
-    const cleanNote = typeof note === 'string' ? note.trim() : '';
-    return records.map(record => record.index === term.index ? { ...record, note:cleanNote } : record);
-  }
-  function removeObservation(records, index) {
-    const term = getTerm(index);
-    return records.filter(record => record.index !== term.index);
   }
   // Artistic keyframes, not measured agronomic data. Interpolate them while scrubbing.
   const fieldFrames = [
@@ -312,7 +292,7 @@
     ['大雪延续对冬季降水与寒冷的认识，节气名称并不保证当天有大雪，更不表示各地同时降雪。','降雪需要适宜的温度和水汽条件。不同地区的积雪、植被与地表状态可能相差很大。','可以通过雪花飘落、附着枝叶的特写感受冬日；具体农事仍需遵循当地实际条件。'],
     ['冬至时太阳视黄经为270°，太阳直射点到达南回归线附近，是北半球重要的天文转折点。','北半球大多数地区白昼在一年中较短。冬至过后白昼渐长，但寒冷往往仍将持续。','古人重视冬至观测与授时。中原同一地点的正午日影在冬至附近较长，可与夏至比较。'],
     ['小寒表示冬季寒冷加深，名称的“小”不代表它一定比大寒温暖，各地情况并不相同。','在我国许多地方，这一时期接近一年中较冷的时段，具体冷暖还会受当年天气影响。','岁末生活中，人们防寒、储藏、回顾一年的劳作；田地中的休养也是年度循环的一部分。'],
-    ['大寒是二十四节气中的最后一个节点，之后又到立春，展现节气体系周而复始的特点。','寒冬尚在，日照却已随冬至后的进程逐渐变化。寒冷与春日的准备可以同时存在。','收好观察手记，准备下一轮播种。认识节气，是认识周期，也是在变化中学习等待。']
+    ['大寒是二十四节气中的最后一个节点，之后又到立春，展现节气体系周而复始的特点。','寒冬尚在，日照却已随冬至后的进程逐渐变化。寒冷与春日的准备可以同时存在。','田地仍在冬闲，农人开始为下一轮播种做准备。']
   ];
   function getTermInfo(index) {
     const term=getTerm(index),[meaning,nature,life]=termInfo[term.index];
@@ -367,7 +347,7 @@
     const snowIntensity = region === 'north' ? 1 : .38;
     return {rain:rain[a]+(rain[b]-rain[a])*f,snow:(snow[a]+(snow[b]-snow[a])*f)*snowIntensity};
   }
-  const api = { getTerm, recordObservation, updateObservationNote, removeObservation, getFieldState, getFarmView, getPlantInspection, getLandscapeBlend, getTermInfo, getSolarState, getSkyState, getWeatherProfile, phases };
+  const api = { getTerm, getFieldState, getFarmView, getPlantInspection, getLandscapeBlend, getTermInfo, getSolarState, getSkyState, getWeatherProfile, phases };
   if (typeof module !== 'undefined') module.exports = api;
   root.FarmModel = api;
 })(globalThis);

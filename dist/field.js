@@ -595,53 +595,13 @@
       }
     }
 
-    function drawPulseEffect(ctx, pulse, state) {
-      if (!pulse || pulse.alpha <= 0.01) return;
-      const p = pulse.progress;
-      ctx.save();
-      if (pulse.phase === 0 || pulse.phase === 3) {
-        // Water & soil ripple across middle paddy
-        for (let i = 0; i < 4; i++) {
-          const rp = (p + i * 0.16) % 1;
-          ctx.strokeStyle = `rgba(235, 250, 232, ${(1 - rp) * pulse.alpha * 0.65})`;
-          ctx.lineWidth = 1.6;
-          ctx.beginPath();
-          ctx.ellipse(860 + i * 110, 440 + (i % 2) * 80, 18 + rp * 95, 7 + rp * 32, 0, 0, Math.PI * 2);
-          ctx.stroke();
-        }
-      } else if (pulse.phase === 1) {
-        // Golden seed glow in nursery bed
-        const nursery = { corners: [[1080, 610], [1370, 580], [1505, 670], [1180, 715]] };
-        for (let i = 0; i < 18; i++) {
-          const [sx, sy] = point(nursery, noise(i + 11), noise(i + 37));
-          const dropY = sy - (1 - p) * 24;
-          ctx.fillStyle = `rgba(246, 224, 144, ${pulse.alpha * 0.85})`;
-          ctx.beginPath();
-          ctx.arc(sx, dropY, 2.6, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      } else {
-        // Sweeping sunlight / harvest shimmer across foreground paddy
-        const sweepX = 280 + p * 1240;
-        const grad = ctx.createLinearGradient(sweepX - 110, 0, sweepX + 110, 0);
-        const tint = pulse.phase >= 4 ? '248, 214, 120' : '212, 242, 184';
-        grad.addColorStop(0, `rgba(${tint}, 0)`);
-        grad.addColorStop(0.5, `rgba(${tint}, ${pulse.alpha * 0.36})`);
-        grad.addColorStop(1, `rgba(${tint}, 0)`);
-        ctx.fillStyle = grad;
-        ctx.fillRect(220, 290, 1380, 560);
-      }
-      ctx.restore();
-    }
-
     function render(ctx, width, height, pixelRatio, position, options = {}) {
       const {
         weatherMode = 'auto',
         timeOfDay = 'day',
         time = 0,
         still = true,
-        eco = false,
-        pulse = null
+        eco = false
       } = options;
       const { state, crop, harvest } = window.FarmModel.getFarmView(position, region);
       const solar = window.FarmModel.getSolarState(position, northern ? 36.5 : 31.3);
@@ -724,8 +684,6 @@
         ctx.fillStyle = '#fff7d30e';
         ctx.fillRect(0, 0, 1600, 800);
       }
-
-      drawPulseEffect(ctx, northern && pulse?.phase === 0 ? { ...pulse, phase: 5 } : pulse, state);
 
       ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
       window.FarmWeather.drawAtmosphere(ctx, width, height, time, weather, still, {
@@ -906,7 +864,6 @@
       let slowFrames = 0;
       let width = 1, height = 1, pixelRatio = 1, lastFrame = 0, raf;
       let visible = true, dirty = true;
-      let pulse = null;
       const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
       function isEco() {
@@ -915,26 +872,12 @@
 
       function draw(nowSec) {
         const start = performance.now();
-        let activePulse = null;
-        if (pulse) {
-          const elapsed = (start - pulse.start) / 1600;
-          if (elapsed >= 1) {
-            pulse = null;
-          } else {
-            activePulse = {
-              phase: pulse.phase,
-              progress: elapsed,
-              alpha: Math.sin(elapsed * Math.PI)
-            };
-          }
-        }
         const weather = renderers[region].render(ctx, width, height, pixelRatio, position, {
           weatherMode,
           timeOfDay,
           time: nowSec,
           still: reduceMotion.matches,
-          eco: isEco(),
-          pulse: activePulse
+          eco: isEco()
         });
         canvas.dataset.weather = weather.snow > 0.05 ? 'snow' : weather.rain > 0.05 ? 'rain' : 'clear';
         canvas.dataset.timeOfDay = timeOfDay;
@@ -948,7 +891,7 @@
       }
 
       function frame(now) {
-        if (visible && (dirty || pulse || (!reduceMotion.matches && now - lastFrame > 50))) {
+        if (visible && (dirty || (!reduceMotion.matches && now - lastFrame > 50))) {
           draw(now / 1000);
           lastFrame = now;
           dirty = false;
@@ -995,7 +938,6 @@
         setRegion(value) {
           region = value === 'north' ? 'north' : 'south';
           canvas.dataset.region = region;
-          pulse = null;
           dirty = true;
         },
         setWeather(mode) {
@@ -1010,10 +952,6 @@
           qualityMode = mode === 'eco' || mode === 'high' ? mode : 'auto';
           if (qualityMode !== 'auto') autoEco = false;
           resize();
-        },
-        triggerFarmPulse(phase) {
-          pulse = { phase, start: performance.now() };
-          dirty = true;
         }
       };
     },

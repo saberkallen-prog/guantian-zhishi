@@ -148,20 +148,11 @@
     if (enabled) applyState();
   }
 
-  function playActionCue(phase) {
-    if (!enabled || !ctx) return;
-    const scale = [392.0, 440.0, 493.88, 523.25, 587.33, 659.25, 329.63];
-    const base = scale[phase % scale.length];
-    playTone(base, 0.35, 0.045, 'sine');
-    setTimeout(() => playTone(base * 1.5, 0.55, 0.032, 'sine'), 110);
-  }
-
   window.FarmSoundscape = {
     isSupported: () => Boolean(AudioCtx),
     isEnabled: () => enabled,
     toggle: () => setEnabled(!enabled),
     setEnabled,
-    update,
-    playActionCue
+    update
   };
 })();

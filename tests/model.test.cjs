@@ -14,17 +14,6 @@ test('year navigation wraps and each of the 24 terms has a complete field scene'
   }
 });
 
-test('field experience records once per term, and preserves previously visited terms', () => {
-  const first = model.recordObservation([], 8);
-  assert.equal(first.length, 1);
-  assert.equal(first[0].name, '芒种');
-  assert.deepEqual(model.recordObservation(first, 8), first);
-  const second = model.recordObservation(first, 16);
-  assert.equal(second.length, 2);
-  assert.equal(second[1].name, '寒露');
-  assert.equal(first.length, 1);
-});
-
 test('spring, summer, harvest and winter show distinct field states', () => {
   assert.equal(model.getTerm(4).scene, 'spring');
   assert.equal(model.getTerm(8).scene, 'summer');
@@ -76,16 +65,4 @@ test('all 24 terms include traditional phenology, classic quotes and continuous 
   assert.equal(model.getSkyState(21).dipperAngle, 270);
   assert.ok(model.getSkyState(11).fireflies > 0.5);
   assert.equal(model.getSkyState(21).fireflies, 0);
-});
-
-test('journal records support updating notes and removing individual entries', () => {
-  let list = model.recordObservation([], 8, '初夏插秧');
-  assert.equal(list[0].note, '初夏插秧');
-  list = model.updateObservationNote(list, 8, '田水微暖');
-  assert.equal(list[0].note, '田水微暖');
-  list = model.recordObservation(list, 16);
-  assert.equal(list.length, 2);
-  list = model.removeObservation(list, 8);
-  assert.equal(list.length, 1);
-  assert.equal(list[0].index, 16);
 });

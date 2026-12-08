@@ -3,38 +3,11 @@
   'use strict';
   const {
     getTerm, getTermInfo, getFarmView, getPlantInspection, getLandscapeBlend, getSolarState, getSkyState,
-    getWeatherProfile, recordObservation, updateObservationNote, removeObservation
+    getWeatherProfile
   } = window.FarmModel;
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => [...document.querySelectorAll(selector)];
   const icon = (name, extra = '') => `<svg ${extra} aria-hidden="true"><use href="#i-${name}"/></svg>`;
-  const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[ch]));
-  const storageKey = 'guantian-field-journal-v1';
-
-  let records = [];
-  try {
-    const stored = JSON.parse(localStorage.getItem(storageKey) || '[]');
-    if (Array.isArray(stored)) {
-      const seen = new Set();
-      records = stored.reduce((list, item) => {
-        if (!item || !Number.isInteger(item.index) || item.index < 0 || item.index >= 24 || seen.has(item.index)) return list;
-        seen.add(item.index);
-        const savedPosition = Number.isFinite(item.position) && Math.round(item.position) === item.index
-          ? item.position : item.index;
-        return recordObservation(list, item.index, item.note, item.region, savedPosition);
-      }, []);
-    }
-  } catch { /* Storage can be unavailable in private / file browsing. */ }
-
-  function saveRecords() {
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(records));
-      return true;
-    } catch {
-      return false;
-    }
-  }
-
   const queryTerm = new URLSearchParams(location.search).get('term');
   const requestedTerm = queryTerm === null ? NaN : Number(queryTerm);
   let index = Number.isFinite(requestedTerm) && requestedTerm >= 0 && requestedTerm <= 23 ? Math.round(requestedTerm) : 8;
@@ -168,17 +141,15 @@
     $('#term-read-link').href = `terms.html?term=${index}`;
     const skyHref = `sky.html?term=${index}`;
     $('#nav-sky-link').href = skyHref;
+    $('#rail-sky-link').href = skyHref;
     $('#scene-sky-link').href = skyHref;
 
-    $('#record-count').textContent = records.length;
 
     $$('.term-button').forEach((button, i) => {
       button.classList.toggle('selected', i === index);
-      button.classList.toggle('visited', records.some(record => record.index === i));
       button.setAttribute('aria-pressed', String(i === index));
     });
     $$('.seasons button').forEach(button => button.classList.toggle('selected', Math.floor(Number(button.dataset.season) / 6) === Math.floor(index / 6)));
-    $('#action-effect').replaceChildren();
     updateField();
 
     if (scroll) {
@@ -235,15 +206,6 @@
     index = getTerm(nextIndex).index;
     position = index;
     render();
-  }
-
-  function playActionBurst(term) {
-    field.triggerFarmPulse(term.phase);
-    soundscape?.playActionCue(term.phase);
-    const showSprouts = term.phase >= 1 && term.phase <= 3;
-    $('#action-effect').innerHTML = Array.from({ length: 14 }, (_, i) =>
-      `<span class="${showSprouts ? 'sprout' : 'spark'}" style="--x:${49 + (i % 5) * 7}%;--y:${13 + Math.floor(i / 5) * 9}%;--delay:${i * 45}ms">${showSprouts ? '' : '✧'}</span>`
-    ).join('');
   }
 
   function switchRegion(nextRegion) {
@@ -490,99 +452,6 @@
     update(position);
   });
 
-  function renderJournalDialog() {
-    const pct = Math.round((records.length / 24) * 100);
-    const hasCurrentTerm = records.some(record => record.index === index);
-    const entries = records.length ? records.map(record => `
-      <div class="journal-entry" data-entry-index="${record.index}">
-        <strong>${record.name}</strong>
-        <div class="journal-meta">
-          <p>${farms[record.region || 'south'].name} · ${record.phase}</p>
-          <input class="journal-note-input" type="text" maxlength="60" data-note-index="${record.index}" value="${escapeHtml(record.note || '')}" placeholder="写一句此时田间或星象观察（自动保存）" aria-label="${record.name}观察笔记">
-        </div>
-        <div class="journal-ops">
-          <button type="button" class="journal-op" data-jump-term="${record.index}">重温</button>
-          <button type="button" class="journal-op danger" data-remove-term="${record.index}" aria-label="移除${record.name}记录">${icon('trash')}</button>
-        </div>
-      </div>`).join('')
-      : `<div class="empty-journal">${icon('book')}<p>记录当前节气，留下你的第一条观察。</p></div>`;
-
-    openDialog(
-      '我的田间手记',
-      `<p class="journal-summary">已记录 ${records.length} / 24 个节气（${pct}%） · 保存在当前浏览器</p>
-       <div class="journal-progress" aria-hidden="true"><i style="width:${pct}%"></i></div>
-       ${hasCurrentTerm ? '' : `<button id="record-current-term" type="button" class="dialog-button">${icon('check')}记录${getTerm(index).name}</button>`}
-       ${entries}
-       ${records.length ? `<div class="journal-footer">
-         <button id="export-journal" class="dialog-button">${icon('download')}保存手记文本</button>
-         <button id="clear-journal" type="button" class="clear-button">清空全部记录</button>
-       </div>` : ''}`,
-      'FIELD NOTES · 四时有记'
-    );
-
-    $('#record-current-term')?.addEventListener('click', () => {
-      stopPlayback();
-      records = recordObservation(records, index, '', region, position);
-      const saved = saveRecords();
-      render(false);
-      renderJournalDialog();
-      $(`[data-note-index="${index}"]`)?.focus();
-      if (!saved) toast('本次记录仅保留在当前页面。');
-    });
-
-    $$('[data-note-index]').forEach(input => input.addEventListener('input', () => {
-      records = updateObservationNote(records, Number(input.dataset.noteIndex), input.value);
-      saveRecords();
-    }));
-
-    $$('[data-jump-term]').forEach(btn => btn.addEventListener('click', () => {
-      const targetIdx = Number(btn.dataset.jumpTerm);
-      const record = records.find(item => item.index === targetIdx);
-      closeDialog();
-      switchRegion(record.region || 'south');
-      setPosition(record.position ?? targetIdx);
-      playActionBurst(getFarmView(position, region));
-      $('#experience').scrollIntoView({ behavior: 'smooth' });
-    }));
-
-    $$('[data-remove-term]').forEach(btn => btn.addEventListener('click', () => {
-      records = removeObservation(records, Number(btn.dataset.removeTerm));
-      saveRecords();
-      render(false);
-      renderJournalDialog();
-    }));
-
-    let confirmClear = false;
-    $('#clear-journal')?.addEventListener('click', () => {
-      if (!confirmClear) {
-        confirmClear = true;
-        $('#clear-journal').textContent = '再次点击确认清空';
-        return;
-      }
-      records = [];
-      saveRecords();
-      render(false);
-      renderJournalDialog();
-      toast('已清空田间手记。');
-    });
-
-    $('#export-journal')?.addEventListener('click', () => {
-      const lines = records.map(record => {
-        const t = getTerm(record.index);
-        return `${t.name}（${t.date} · 黄经${t.longitude}°）｜${farms[record.region || 'south'].name}｜${record.phase}｜${record.action}｜物候：${t.phenology.join('、')}${record.note ? `｜我的笔记：${record.note}` : ''}`;
-      });
-      const text = `观天知时 · 我的田间手记\n\n${lines.join('\n')}\n\n农事阶段为教学示意，具体农时因地区、品种和天气而异。`;
-      const url = URL.createObjectURL(new Blob(['\uFEFF', text], { type: 'text/plain;charset=utf-8' }));
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = '观天知时-田间手记.txt';
-      document.body.append(link);
-      link.click();
-      link.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    });
-  }
-
   function renderAstronomyDialog(activeTab = 'ecliptic') {
     const term = getTerm(index);
     const sky = getSkyState(position);
@@ -699,14 +568,13 @@
   }
 
   function openPanel(panel) {
-    if (panel === 'journal') renderJournalDialog();
     if (panel === 'astronomy') renderAstronomyDialog('ecliptic');
     if (panel === 'help') {
       openDialog(
         '让一年，在手中生长',
         `<div class="guide-step"><b>1</b><p>选江南水田或华北旱田，再拖动节气滑杆。你可以看水稻的一年生长，也可以看冬小麦和夏玉米怎样接茬。</p></div>
          <div class="guide-step"><b>2</b><p>点击场景右上角的「昼田 / 夜观」切换昼夜：白日看太阳光影与农田生态，夜晚看北斗七星斗柄随节气旋转与四象星官提示。</p></div>
-         <div class="guide-step"><b>3</b><p>可开启「四时自然声景」，点击「节气对比」并排查看两个节气，或在「我的田间手记」记录当前节气。</p></div>
+         <div class="guide-step"><b>3</b><p>可开启「四时自然声景」，点击「节气对比」并排查看两个节气，或从「星空探索」进入当前节气的星图。</p></div>
          <p class="dialog-note">收获时段可以点击「看一遍收割」。田间看点会把时间轴带到适合观察的位置。</p>`,
         'EXPERIENCE GUIDE · 体验说明'
       );
