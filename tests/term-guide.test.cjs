@@ -28,12 +28,12 @@ test('the guide sends the selected term and its follow-up conversation to DeepSe
   });
   const previousKey = process.env.DEEPSEEK_API_KEY;
   try {
+    t.mock.method(require('node:fs/promises'), 'readFile', async () => 'DEEPSEEK_API_KEY=\n');
     process.env.DEEPSEEK_API_KEY = 'test-fixture';
     const res = await ask({ termIndex: 8, question: '第一候是什么意思？', history: [{ question: '介绍芒种', answer: '它在小满之后。' }] });
     assert.equal(res.status, 200);
     assert.equal(res.data.answer, '测试回答');
     delete process.env.DEEPSEEK_API_KEY;
-    t.mock.method(require('node:fs/promises'), 'readFile', async () => 'DEEPSEEK_API_KEY=\n');
     const missing = await ask({ termIndex: 8, question: '介绍芒种' });
     assert.equal(missing.status, 503);
     assert.match(missing.data.error, /密钥尚未配置/);
