@@ -8,13 +8,13 @@
 
 服务端通过 `deepseek-flash` 生成回答，每次提问会发送所选节气的图鉴资料、当前问题及最多两轮上下文。在线调用使用自己的 DeepSeek API 账户额度。[DeepSeek 接入文档](https://api-docs.deepseek.com/zh-cn/)
 
-## 拍照识星：Astrometry.net 在线接入
+## 拍照识星
 
-打开 `http://127.0.0.1:4173/photo.html`，也可从星空页导航进入。使用同一个本地预览服务，无需 Docker 或安装本地解析器。
+打开 `http://127.0.0.1:4173/photo.html`，也可从星空页进入。拍照页默认使用 SkySolver，另有 Astrometry.net 与 tetra3。在线方式在确认后上传所选照片。tetra3 需要在当前机器安装本地解析器，安装后可离线运行。[tetra3 安装说明](docs/TETRA3.md)
 
-将 `astrometry.example.json` 复制为 `.local/astrometry.json` 并填写自己的 API Key，再运行 `node preview.cjs`（已运行的旧服务需要重启）。选择 JPEG/PNG、确认发送后，照片会上传到 Astrometry.net，页面查询解析进度并提供天空坐标、WCS 和对应点文件。详细步骤与星官关联交接见 [接入说明](docs/ASTROMETRY.md)。
+SkySolver 或 tetra3 解算成功后可匹配中文星名与星官，并在照片上缩放、平移和查看标注。也可导入已有的解算 JSON 并关联原照片。索引覆盖 8,818 颗部分 HIP 亮星，其中 2,256 颗有中文目录条目。TAN 和 TAN-SIP 投影支持补充推算位置，默认关闭。[中文关联方式和适用范围](docs/PHOTO-CHINESE.md)
 
-接口已用模拟响应测试。真实照片解算需要配置有效密钥，中文星官关联尚未接入。密钥仅保存在本地服务端配置中，`.local` 不进入 Git 或源码下载包。
+使用 Astrometry.net 时，将 `astrometry.example.json` 复制为 `.local/astrometry.json`，填入自己的 API Key，再运行 `node preview.cjs`。页面可查询解析进度并下载天空坐标、WCS 和对应点文件。Node.js 24.5+ 可使用本机现有代理。密钥保存在本地服务端配置中，`.local` 由 Git 和源码包排除。[Astrometry.net 接入说明](docs/ASTROMETRY.md)
 
 ## 星空探索试验接入
 

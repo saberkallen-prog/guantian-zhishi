@@ -3,11 +3,16 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { handleTermGuide } = require('./server/term-guide.cjs');
 const { createAstrometry } = require('./server/astrometry.cjs');
+const { createLocalSolver } = require('./server/local-solver.cjs');
+const { createSkySolver } = require('./server/skysolver.cjs');
+const { restartWithProxy } = require('./server/preview-network.cjs');
 const root = path.join(__dirname, 'dist');
 const types = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.webp':'image/webp', '.svg':'image/svg+xml', '.ttf':'font/ttf', '.wasm':'application/wasm', '.json':'application/json; charset=utf-8', '.md':'text/plain; charset=utf-8', '.txt':'text/plain; charset=utf-8', '.zip':'application/zip' };
 
 function createServer(options = {}) {
   const handleAstrometry = createAstrometry({ root: __dirname, ...options });
+  const handleLocalSolver = createLocalSolver({ root: __dirname, ...options });
+  const handleSkySolver = createSkySolver(options);
   return http.createServer(async (req, res) => {
     let url, pathname;
     try {
@@ -22,6 +27,8 @@ function createServer(options = {}) {
       return;
     }
     if (await handleAstrometry(req, res, url)) return;
+    if (await handleLocalSolver(req, res, url)) return;
+    if (await handleSkySolver(req, res, url)) return;
     if (!['GET', 'HEAD'].includes(req.method)) {
       res.writeHead(405).end();
       return;
@@ -45,7 +52,7 @@ function createServer(options = {}) {
 }
 
 module.exports = { createServer };
-if (require.main === module) {
+if (require.main === module && !restartWithProxy(__filename)) {
   const portOption = process.argv.slice(2).find(arg => arg.startsWith('--port='));
   const port = portOption ? Number(portOption.slice('--port='.length)) : Number(process.env.PORT || 4173);
   const server = createServer();

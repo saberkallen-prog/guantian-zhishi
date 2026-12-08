@@ -15,6 +15,7 @@
 <p><a href="data/chinese-asterism-list.csv" download>下载318个星官基本信息表 CSV</a></p>
 <p>“全部星官”默认关闭，开启后显示当前视野中可绘制的星官。多星结构沿资料中的原始线段绘制，单星用圆环标记。关闭后仅突出所选恒星的关联星官；切换选择时移除上一目标的高亮。信息卡仍显示实际选择的恒星，所属星官可展开查看成员和缺项。</p>
 <h2>本地运行，无需 API Key</h2>
+<p>拍照识星页另使用从 <a href="https://github.com/esa/tetra3">tetra3</a> 默认 Hipparcos 数据库导出的部分坐标索引（8818颗星，其中2256颗有本项目中文条目）。固定提交为 <code>f9fa2eb9a32a5efc529e2d86f0b59f35b1e9028d</code>；坐标历元、原始文件校验值保存在 <a href="data/photo-hip-index.json">索引文件</a>。该索引经过抽稀，不是完整星表。<a href="data/tetra3-LICENSE.txt">上游许可与署名</a>。照片坐标对应是待核对候选，不是官方Gaia–HIP交叉编号。</p>
 <p>JavaScript、WASM、基础恒星目录、星官资料、银河和示例地景均随项目分发。浏览器在本机计算和绘制天空，不调用云端天文计算服务。需要通过本地 HTTP 服务启动；基础星表不包含完整 Gaia 数据库或高分辨率巡天影像。</p>
 <h2>开源引擎</h2>
 <p><a href="https://github.com/Stellarium/stellarium-web-engine">Stellarium Web Engine</a>，Copyright © Stellarium Labs SRL 及各贡献者。上游提交 <code>2103935134e09ba1715171241769fce03cebebe4</code>，使用 Emscripten 1.39.17 从源码编译。本集成代码按 AGPL-3.0 提供，数据及各第三方组件保留原许可。新增了独立星官高亮属性、单星圆环及清除选择的接口修复。</p>
