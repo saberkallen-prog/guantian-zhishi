@@ -262,9 +262,19 @@
       if (variant === 'seedbed') {
         label = '苗床育秧';
         detail = '细小的秧苗先在苗床里长高，随后移栽到水田。';
+      } else if (crop === 'rice' && variant === 'empty') {
+        label = '尚未育秧';
+        detail = '这时在整田备水，田里还看不到稻苗。点击「育秧」，跳到谷雨看秧苗。';
       }
     }
-    return { state, label, detail, variant, cropName: cropNames[crop] };
+    let photoStage = null;
+    if (variant === 'stubble') photoStage = 3;
+    else if (variant !== 'empty') {
+      const leafGrowth = clampUnit((state.height - .22) / .38);
+      const grainRipening = clampUnit((state.ripeness - .48) / .28);
+      photoStage = leafGrowth + grainRipening;
+    }
+    return { state, label, detail, variant, photoStage, cropName: cropNames[crop] };
   }
   const landscapeStops = [
     [-3, 'winter'], [3, 'spring'], [10, 'summer'],

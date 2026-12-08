@@ -19,7 +19,7 @@
         ctx.strokeStyle=night?`rgba(185,218,214,${.24+depth*.35})`:`rgba(221,241,231,${.25+depth*.4})`;ctx.lineWidth=.4+depth*1.1;
         ctx.beginPath();ctx.moveTo((x+w)%w,y);ctx.lineTo((x+w)%w-5*depth,y+12+depth*22);ctx.stroke();
       }
-      const rippleCount=options.dryField?0:Math.floor(15*rain*densityScale);
+      const rippleCount=options.surfaceWater?Math.floor(15*rain*densityScale):0;
       for(let i=0;i<rippleCount;i++){
         const phase=still?.5:(time*.8+random(i+9))%1;
         ctx.strokeStyle=night?`rgba(188,224,218,${(1-phase)*.28})`:`rgba(235,249,236,${(1-phase)*.32})`;ctx.lineWidth=.8;

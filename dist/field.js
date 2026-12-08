@@ -70,7 +70,7 @@
       }
     }
 
-    function drawWater(ctx, plot, state, time, still, night) {
+    function drawWater(ctx, plot, state, rain, time, still, night, eco) {
       const water = state.water;
       ctx.save();
       polygon(ctx, plot.corners);
@@ -87,6 +87,7 @@
       ctx.fillStyle = tone;
       ctx.fillRect(0, 280, 1600, 650);
       if (water > 0.1) {
+        ctx.globalAlpha = 0.46;
         ctx.lineWidth = 0.8;
         ctx.strokeStyle = night ? `rgba(194,225,210,${water * 0.36})` : `rgba(244,252,237,${water * 0.48})`;
         for (let i = 0; i < 42; i++) {
@@ -98,8 +99,40 @@
           ctx.lineTo(x + drift + 12 + noise(i) * 42, y);
           ctx.stroke();
         }
+
+        ctx.globalAlpha = 1;
+        const ripples = Math.floor((16 + plot.scale * 36) * rain * water * (eco ? .55 : 1));
+        const tint = night ? '164,225,213' : '244,252,231';
+        for (let i = 0; i < ripples; i++) {
+          const seed = plot.rows * 150 + i;
+          const depth = noise(seed + 30);
+          const [x, y] = point(plot, noise(seed + 11), depth);
+          const scale = plot.scale * (.7 + depth * .55);
+          const phase = ((still ? 0 : time * (.84 + noise(seed + 21) * .29)) + noise(seed)) % 1;
+          const radius = (4 + phase * 29) * scale;
+          const opacity = (1 - phase) * rain * (.74 + depth * .30);
+          ctx.lineWidth = Math.max(.8, scale * 1.45);
+          ctx.strokeStyle = `rgba(36,75,74,${opacity * .45})`;
+          ctx.beginPath();
+          ctx.ellipse(x, y + scale, radius, Math.max(.8, radius * .22), 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.strokeStyle = `rgba(${tint},${opacity})`;
+          ctx.beginPath();
+          ctx.ellipse(x, y, radius, Math.max(.8, radius * .22), 0, 0, Math.PI * 2);
+          ctx.stroke();
+          if (!eco && scale > .7 && phase < .26) {
+            const splash = (1 - phase / .26) * scale;
+            ctx.beginPath();
+            ctx.moveTo(x - 1, y);
+            ctx.lineTo(x - 4 * splash, y - 5 * splash);
+            ctx.moveTo(x + 1, y);
+            ctx.lineTo(x + 3 * splash, y - 8 * splash);
+            ctx.stroke();
+          }
+        }
       }
       if (state.frost > 0) {
+        ctx.globalAlpha = .36;
         ctx.fillStyle = night ? `rgba(182,206,214,${state.frost * 0.28})` : `rgba(229,235,223,${state.frost * 0.46})`;
         ctx.fillRect(0, 300, 1600, 650);
       }
@@ -114,19 +147,19 @@
       if (growth > 0.005 && show) {
         const h = (12 + growth * 115) * scale * variation;
         const mature = nursery ? 0 : state.ripeness;
-        const hue = lerp(99, 43, mature);
+        const hue = lerp(99, 38, mature) + (noise(seed + 9) - .5) * 14;
         const wind = still ? 0 : Math.sin(time * 1.25 + seed * 0.45) * (0.8 + growth * 2.7) * scale;
         const stems = nursery ? 3 : eco ? 3 + Math.floor(density * 2) : 4 + Math.floor(density * 3);
         const leafCount = eco ? 2 : 3;
         const lightShift = night ? -16 : 0;
 
-        ctx.fillStyle = `rgba(38,54,32,${0.07 + growth * 0.06})`;
+        ctx.fillStyle = `rgba(38,44,27,${0.09 + growth * 0.16})`;
         ctx.beginPath();
-        ctx.ellipse(x, y, 7 * scale + growth * 9 * scale, 2 * scale, 0, 0, Math.PI * 2);
+        ctx.ellipse(x + h * .11, y, (8 + growth * 13) * scale, 2.4 * scale, -.12, 0, Math.PI * 2);
         ctx.fill();
 
         for (let j = 0; j < stems; j++) {
-          const angle = (j - (stems - 1) / 2) * 0.18;
+          const angle = (j - (stems - 1) / 2) * .18 + (noise(seed + j + 105) - .5) * .16;
           const stalkH = h * (0.74 + noise(seed + j + 20) * 0.28);
           const tipX = x + Math.sin(angle) * stalkH * 0.67 + wind;
           const tipY = y - stalkH;
@@ -142,18 +175,18 @@
             const direction = (j + leaf) % 2 ? 1 : -1;
             const startY = y - stalkH * (0.23 + leaf * 0.19);
             const length = stalkH * (0.45 - leaf * 0.065);
-            if (close) {
+            if (close || (!eco && scale > 1 && leaf === 0 && j % 2 === 0)) {
               const baseX = x + (tipX - x) * (.29 + leaf * .14);
               const tip = baseX + direction * length;
               const wide = Math.min(8 * scale, length * .14);
-              const leafShade = lerp(35, 52, mature) + j * 1.6 + leaf * 2;
+              const leafShade = lerp(35, 49, mature) + j * 1.6 + leaf * 2 + lightShift;
               ctx.fillStyle = `hsl(${hue + 7}, 45%, ${leafShade}%)`;
               ctx.beginPath();
               ctx.moveTo(baseX, startY);
               ctx.quadraticCurveTo(baseX + direction * length * .55, startY - length * .83, tip, startY - length * .32);
               ctx.quadraticCurveTo(baseX + direction * length * .49, startY - length * .7 + wide, baseX, startY);
               ctx.fill();
-              ctx.strokeStyle = `hsla(${hue + 4}, 52%, 78%, .55)`;
+              ctx.strokeStyle = `hsla(${hue + 4}, 52%, ${72 + lightShift}%, .55)`;
               ctx.lineWidth = Math.max(.35, scale * .38);
               ctx.beginPath();
               ctx.moveTo(baseX, startY);
@@ -161,7 +194,7 @@
               ctx.stroke();
               continue;
             }
-            ctx.strokeStyle = `hsl(${hue + 3},${lerp(33, 49, mature)}%,${Math.max(20, lerp(39, 57, mature) + leaf * 3 + lightShift)}%)`;
+            ctx.strokeStyle = `hsl(${hue + 3},${lerp(35, 55, mature)}%,${Math.max(20, lerp(37, 49, mature) + leaf * 3 + lightShift)}%)`;
             ctx.lineWidth = Math.max(0.7, scale * (1.4 + growth * 1.9 - leaf * 0.3) * (eco ? 1.15 : 1));
             ctx.beginPath();
             ctx.moveTo(x + wind * 0.3, startY);
@@ -177,33 +210,34 @@
           const grain = nursery ? 0 : state.grain;
           if (grain > 0.015 && j % 2 === 0) {
             const bend = (8 + grain * (13 + mature * 5)) * scale;
-            ctx.strokeStyle = `hsl(${lerp(83, 41, mature)},44%,${Math.max(26, lerp(48, 57, mature) + lightShift)}%)`;
+            const direction = angle < 0 ? -1 : 1;
+            ctx.strokeStyle = `hsl(${lerp(83, 36, mature)},48%,${Math.max(26, lerp(43, 49, mature) + lightShift)}%)`;
             ctx.lineWidth = scale;
             ctx.beginPath();
             ctx.moveTo(tipX, tipY);
-            ctx.quadraticCurveTo(tipX + bend * 0.8, tipY - 8 * scale, tipX + bend, tipY + bend * 0.72);
+            ctx.quadraticCurveTo(tipX + bend * direction * .8, tipY - 8 * scale, tipX + bend * direction, tipY + bend * .72);
             ctx.stroke();
             const count = Math.ceil(grain * (eco ? 6 : 10));
             for (let k = 0; k < count; k++) {
               const p = (k + 1) / (eco ? 7 : 11);
-              const gx = tipX + bend * (1 - (1 - p) ** 2);
+              const gx = tipX + bend * direction * (1 - (1 - p) ** 2);
               const gy = tipY - 12 * scale * p * (1 - p) + bend * 0.72 * p * p;
-              ctx.fillStyle = `hsl(${lerp(85, 40, mature)},${lerp(34, 63, mature)}%,${Math.max(30, lerp(53, 66, mature) + noise(k + seed) * 8 + lightShift)}%)`;
+              ctx.fillStyle = `hsl(${lerp(85, 39, mature)},${lerp(37, 66, mature)}%,${Math.max(30, lerp(48, 56, mature) + noise(k + seed) * 14 + lightShift)}%)`;
               ctx.beginPath();
-              ctx.ellipse(gx + (k % 2 ? 2 : -2) * scale, gy, 1.6 * scale, 3 * scale, 0.5, 0, Math.PI * 2);
+              ctx.ellipse(gx + (k % 2 ? 2 : -2) * scale, gy, 1.5 * scale, 3.2 * scale, -.48 * direction, 0, Math.PI * 2);
               ctx.fill();
             }
           }
         }
       }
       if (!nursery && state.stubble > 0.01 && noise(seed + 13) < state.stubble) {
-        ctx.strokeStyle = `rgba(${night ? '125,115,82' : '153,133,79'},${0.4 + state.stubble * 0.5})`;
+        ctx.strokeStyle = `rgba(${night ? '141,129,90' : '132,97,50'},${0.4 + state.stubble * 0.5})`;
         ctx.lineWidth = 1.6 * scale;
         for (let j = 0; j < 4; j++) {
           const dx = (j - 1.5) * 2.2 * scale;
           ctx.beginPath();
           ctx.moveTo(x + dx, y);
-          ctx.lineTo(x + dx + (j - 1.5) * scale, y - (6 + noise(seed + j) * 7) * scale);
+          ctx.lineTo(x + dx + (j - 1.5) * scale, y - (6 + noise(seed + j) * 9) * scale);
           ctx.stroke();
         }
         if (state.frost > 0 && noise(seed + 90) < state.frost) {
@@ -240,9 +274,9 @@
       const sway = still ? 0 : Math.sin(time * 1.43 + seed * .17) * scale * height * (corn ? 5 : 7);
       const hue = lerp(corn ? 104 : 100, 44, ripeness);
       const shade = 32 + noise(seed + 4) * 11 + ripeness * 9 - (night ? 17 : 0) - frost * 6;
-      ctx.fillStyle = 'rgba(62,44,23,.13)';
+      ctx.fillStyle = night ? 'rgba(26,31,22,.18)' : 'rgba(65,45,24,.22)';
       ctx.beginPath();
-      ctx.ellipse(x + 5 * scale, y, Math.max(scale, h * .12), 1.8 * scale, 0, 0, Math.PI * 2);
+      ctx.ellipse(x + h * .12, y, Math.max(scale, h * .21), 2.1 * scale, -.12, 0, Math.PI * 2);
       ctx.fill();
       const stems = corn ? 1 : 3;
       for (let stem = 0; stem < stems; stem++) {
@@ -268,6 +302,14 @@
           ctx.quadraticCurveTo(x + side * reach * .55, startY - reach * .71, leafX, leafY);
           ctx.quadraticCurveTo(x + side * reach * .55, startY - reach * (corn ? .27 : .53), x + bend * .27, startY);
           ctx.fill();
+          if (corn && (close || (scale >= .95 && leaf === 2))) {
+            ctx.strokeStyle = `hsla(${hue + 12}, 51%, ${shade + 25}%, .65)`;
+            ctx.lineWidth = Math.max(.55, scale * .55);
+            ctx.beginPath();
+            ctx.moveTo(x + bend * .27, startY);
+            ctx.quadraticCurveTo(x + side * reach * .55, startY - reach * .49, leafX, leafY);
+            ctx.stroke();
+          }
         }
         if (grain < .07) continue;
         if (corn) {
@@ -310,11 +352,22 @@
           }
         } else {
           const spike = (8 + 12 * grain) * scale;
-          ctx.fillStyle = `hsl(${lerp(76, 43, ripeness)},56%,${shade + 19}%)`;
+          const spikeHue = lerp(76, 40, ripeness);
+          ctx.fillStyle = `hsl(${spikeHue},57%,${shade + 17}%)`;
           ctx.beginPath();
           ctx.ellipse(tipX, tipY - spike * .35, (1.6 + grain * 1.7) * scale, spike * .57, .1, 0, Math.PI * 2);
           ctx.fill();
-          ctx.strokeStyle = `hsl(${lerp(78, 43, ripeness)},56%,${shade + 24}%)`;
+          if (grain > .35 && (close || (scale > 1.04 && stem === 2))) {
+            for (let kernel = 0; kernel < 6; kernel++) {
+              const side = kernel % 2 ? 1 : -1;
+              ctx.fillStyle = `hsl(${spikeHue + side * 3},64%,${shade + 13 + noise(seed + kernel) * 23}%)`;
+              ctx.beginPath();
+              ctx.ellipse(tipX + side * 1.65 * scale, tipY - spike * (.08 + kernel * .13),
+                spike * .091, spike * .177, side * .54, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          ctx.strokeStyle = `hsl(${spikeHue},56%,${shade + 24}%)`;
           ctx.lineWidth = Math.max(.5, scale * .8);
           for (let awn = 0; awn < 3; awn++) {
             const py = tipY - awn * spike * .24;
@@ -328,23 +381,35 @@
       }
     }
 
-    function drawSnowCover(ctx, strength, night) {
+    function drawSnowCover(ctx, plot, strength, night) {
       if (strength <= .04) return;
-      const white = night ? '168,193,197' : '239,244,240';
-      const mist = ctx.createLinearGradient(0, 370, 0, 800);
-      mist.addColorStop(0, `rgba(${white},0)`);
-      mist.addColorStop(.18, `rgba(${white},${strength * .66})`);
-      mist.addColorStop(1, `rgba(${white},${strength * .85})`);
-      ctx.fillStyle = mist;
-      ctx.fillRect(0, 370, 1600, 430);
-      for (let i = 0; i < 108; i++) {
-        const y = 391 + noise(i + 190) * 415;
-        const depth = (y - 365) / 435;
-        ctx.fillStyle = `rgba(${white},${strength * (.16 + noise(i + 530) * .48)})`;
-        ctx.beginPath();
-        ctx.ellipse(noise(i + 105) * 1600, y, 6 + depth * noise(i + 21) * 62, 1 + depth * 4, -.11, 0, Math.PI * 2);
-        ctx.fill();
+      const white = night ? '171,200,204' : '243,248,245';
+      const shade = night ? '88,120,129' : '156,181,190';
+      ctx.save();
+      ctx.lineCap = 'round';
+      for (let row = 0; row < plot.rows; row++) {
+        const v = (row + .77) / plot.rows;
+        const width = plot.scale * (3 + v * 8) * (.58 + strength * .68);
+        for (let patch = 0; patch < 7; patch++) {
+          const seed = row * 17 + patch + plot.columns * 50;
+          const cover = .31 + noise(seed + 5) * .69;
+          const u = (patch + noise(seed + 7) * .32) / 7;
+          const end = Math.min(1, u + cover * (.6 + strength * .48) / 7);
+          const [x, y] = point(plot, u, v);
+          const [mx, my] = point(plot, (u + end) / 2, v - noise(seed + 2) * .024);
+          const [ex, ey] = point(plot, end, v);
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.quadraticCurveTo(mx, my, ex, ey);
+          ctx.lineWidth = width * 1.28;
+          ctx.strokeStyle = `rgba(${shade},${strength * .34})`;
+          ctx.stroke();
+          ctx.lineWidth = width;
+          ctx.strokeStyle = `rgba(${white},${strength * cover * .96})`;
+          ctx.stroke();
+        }
       }
+      ctx.restore();
     }
 
     function drawNightSky(ctx, width, height, pixelRatio, position, state, time, still) {
@@ -612,16 +677,20 @@
         drawNightSky(ctx, width, height, pixelRatio, position, state, time, still);
       }
 
-      if (northern) drawSnowCover(ctx, Math.max(state.frost * .37, weather.snow), night);
       plants ??= buildPlants(fieldPlots);
       const cut = { ...state, height: 0, density: 0, stubble: .92 };
+      const snowCover = Math.max(state.frost * .37, weather.snow);
       fieldPlots.forEach((plot, i) => {
-        if (!northern) drawWater(ctx, plot, state, time, still, night);
-        else if (state.height > .08) {
-          const remaining = 1 - (harvest?.progress ?? 0);
-          polygon(ctx, [point(plot, 0, 0), point(plot, remaining, 0), point(plot, remaining, 1), point(plot, 0, 1)]);
-          ctx.fillStyle = `hsla(${lerp(94, 43, state.ripeness)}, 51%, ${night ? 32 : 49}%, ${state.height * (1 - state.frost * .65) * .24})`;
-          ctx.fill();
+        if (northern) {
+          if (state.height > .08) {
+            const remaining = 1 - (harvest?.progress ?? 0);
+            polygon(ctx, [point(plot, 0, 0), point(plot, remaining, 0), point(plot, remaining, 1), point(plot, 0, 1)]);
+            ctx.fillStyle = `hsla(${lerp(94, 43, state.ripeness)}, 51%, ${night ? 32 : 49}%, ${state.height * (1 - state.frost * .65) * .24})`;
+            ctx.fill();
+          }
+          drawSnowCover(ctx, plot, snowCover, night);
+        } else {
+          drawWater(ctx, plot, state, weather.rain, time, still, night, eco);
         }
         const list = plants[i];
         for (let k = 0; k < list.length; k++) {
@@ -661,8 +730,7 @@
       ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
       window.FarmWeather.drawAtmosphere(ctx, width, height, time, weather, still, {
         densityScale: eco ? 0.55 : 1,
-        night,
-        dryField: northern
+        night
       });
       return weather;
     }
@@ -709,7 +777,7 @@
           drawDryCrop(ctx, plant, crop, one, time, still, false, true);
         }
       }
-      window.FarmWeather.drawAtmosphere(ctx, width, height, time, weather, still, { densityScale: .52, dryField: northern });
+      window.FarmWeather.drawAtmosphere(ctx, width, height, time, weather, still, { densityScale: .52, surfaceWater: water });
     }
 
     return { render, renderPlant };
@@ -725,11 +793,26 @@
     }))
   ]));
 
+  const inspectionPhotos = {};
+
+  function drawInspectionPhoto(ctx, photo, frame, width, height) {
+    const tileWidth = photo.naturalWidth / 2;
+    const tileHeight = photo.naturalHeight / 2;
+    const scale = Math.max(width / tileWidth, height / tileHeight);
+    const w = width / scale;
+    const h = height / scale;
+    const x = (frame % 2) * tileWidth + (tileWidth - w) / 2;
+    const y = Math.floor(frame / 2) * tileHeight + (tileHeight - h) * .6;
+    ctx.drawImage(photo, x, y, w, h, 0, 0, width, height);
+  }
+
   window.FarmField = {
     createInspection(canvas, source, { crop, pointer, weatherMode }) {
       const region = crop === 'rice' ? 'south' : 'north';
       const renderer = createRenderer(scenery[region], region);
       const ctx = canvas.getContext('2d');
+      const photo = inspectionPhotos[crop] ??= new Image();
+      if (!photo.src) photo.src = `assets/inspection-${crop}.webp`;
       const reduced = matchMedia('(prefers-reduced-motion: reduce)');
       const started = performance.now();
       let width = 1, height = 1, ratio = 1, raf, last = -Infinity;
@@ -738,7 +821,23 @@
       function draw(now) {
         if (!view) return;
         ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-        renderer.renderPlant(ctx, width, height, position, crop, view, now / 1000, reduced.matches, weatherMode);
+        const photoStage = photo.naturalWidth ? view.photoStage : null;
+        if (photoStage !== null) {
+          const frame = Math.floor(photoStage);
+          const mix = photoStage - frame;
+          drawInspectionPhoto(ctx, photo, frame, width, height);
+          if (mix > 0) {
+            ctx.globalAlpha = mix;
+            drawInspectionPhoto(ctx, photo, frame + 1, width, height);
+            ctx.globalAlpha = 1;
+          }
+          const weather = window.FarmModel.getWeatherProfile(position, weatherMode, region);
+          window.FarmWeather.drawAtmosphere(ctx, width, height, now / 1000, weather, reduced.matches, { densityScale: .35 });
+          canvas.dataset.photoStage = photoStage.toFixed(2);
+        } else {
+          renderer.renderPlant(ctx, width, height, position, crop, view, now / 1000, reduced.matches, weatherMode);
+          delete canvas.dataset.photoStage;
+        }
         const progress = reduced.matches ? 1 : Math.min(1, (now - started) / 680);
         canvas.dataset.zooming = String(progress < 1);
         if (progress >= 1 || !source.width || !source.height) return;
@@ -766,6 +865,8 @@
       }
       const observer = new ResizeObserver(resize);
       observer.observe(canvas);
+      const redrawPhoto = () => draw(performance.now());
+      photo.addEventListener('load', redrawPhoto, { once: true });
       resize();
       function frame(now) {
         if (!reduced.matches && now - last >= 32) {
@@ -788,6 +889,7 @@
         destroy() {
           cancelAnimationFrame(raf);
           observer.disconnect();
+          photo.removeEventListener('load', redrawPhoto);
         }
       };
     },

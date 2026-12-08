@@ -91,6 +91,7 @@
               <div class="scene-tools">
                 <button id="soundscape-toggle" class="icon-button" aria-label="开启或关闭四时声景" aria-pressed="false" title="四时自然声景"><svg><use href="#i-sound"/></svg></button>
                 <button id="narration" class="icon-button" aria-label="播放节气讲解" aria-pressed="false" title="语音讲解"><svg><use href="#i-volume"/></svg></button>
+                <audio id="narration-preview" preload="none" src="assets/narration-mangzhong.mp3"></audio>
                 <button class="icon-button" data-open="help" aria-label="查看操作说明" title="操作说明"><svg><use href="#i-help"/></svg></button>
               </div>
             </div>
@@ -110,19 +111,6 @@
               <div class="term-divider"></div>
               <p class="term-description" id="term-description"></p>
               <p class="term-phenology" id="term-phenology"></p>
-              <a class="text-link astronomy-link" id="term-sun-link" href="sun.html?term=8">节气为什么看太阳？<svg><use href="#i-arrow"/></svg></a>
-              <div class="field-action">
-                <span class="stage-label"><svg><use href="#i-leaf"/></svg><span id="stage-label">移栽返青</span></span>
-                <div class="action-row">
-                  <button id="farm-action" class="primary-button"><span id="action-label">体验插秧</span><svg><use href="#i-arrow"/></svg></button>
-                  <button id="replay-action" class="replay-link" hidden>重温动效</button>
-                </div>
-                <p>动手体验一次，留下一页田间手记</p>
-              </div>
-            </div>
-            <div class="hotspots" id="hotspots">
-              <button class="hotspot house" data-detail="house" aria-label="了解田边农舍"><span class="hotspot-dot" aria-hidden="true">+</span><span class="hotspot-label">田边农舍</span></button>
-              <button class="hotspot water" data-detail="water" aria-label="了解田间水渠"><span class="hotspot-dot" aria-hidden="true">+</span><span class="hotspot-label">一渠活水</span></button>
             </div>
             <div id="action-effect" class="action-effect" aria-hidden="true"></div>
             <div class="scene-note">

@@ -50,7 +50,11 @@ test('crops and keyframes return to the same state at the annual loop seam', () 
   }
 });
 
-test('rice inspection changes continuously from nursery seedlings to mature rice and cut stubble', () => {
+test('rice inspection explains the empty field before showing nursery seedlings and later growth', () => {
+  const beforeSowing = getPlantInspection(1, 'rice');
+  assert.equal(beforeSowing.variant, 'empty');
+  assert.equal(beforeSowing.label, '尚未育秧');
+  assert.match(beforeSowing.detail, /点击「育秧」.*谷雨/);
   const seedlings = getPlantInspection(5, 'rice');
   const early = getPlantInspection(10, 'rice');
   const later = getPlantInspection(10.5, 'rice');
@@ -70,6 +74,16 @@ test('the inspected crop stays selected when another crop takes over the norther
   assert.equal(getPlantInspection(5, 'corn').variant, 'empty');
   assert.equal(getPlantInspection(13, 'corn').variant, 'standing');
   assert.equal(getPlantInspection(16, 'corn').variant, 'stubble');
+});
+
+test('inspection photos blend during growth and match the crop after harvest', () => {
+  const seasons = { rice: [5, 12, 16, 18], wheat: [20, 5, 7.75, 8.7], corn: [9, 12, 15, 16] };
+  for (const [crop, positions] of Object.entries(seasons)) {
+    assert.deepEqual(positions.map(position => getPlantInspection(position, crop).photoStage), [0, 1, 2, 3]);
+  }
+  const intermediate = getPlantInspection(9.5, 'rice').photoStage;
+  assert.ok(intermediate > 0 && intermediate < 1);
+  assert.equal(getPlantInspection(5, 'corn').photoStage, null);
 });
 
 test('landscape crossfades across nearby terms and from winter into spring', () => {
