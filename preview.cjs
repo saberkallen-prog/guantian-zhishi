@@ -4,7 +4,7 @@ const path = require('node:path');
 const { handleTermGuide } = require('./server/term-guide.cjs');
 const { createAstrometry } = require('./server/astrometry.cjs');
 const root = path.join(__dirname, 'dist');
-const types = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.webp':'image/webp', '.svg':'image/svg+xml', '.mp3':'audio/mpeg', '.ttf':'font/ttf', '.wasm':'application/wasm', '.json':'application/json; charset=utf-8', '.md':'text/plain; charset=utf-8', '.txt':'text/plain; charset=utf-8', '.zip':'application/zip' };
+const types = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.webp':'image/webp', '.svg':'image/svg+xml', '.ttf':'font/ttf', '.wasm':'application/wasm', '.json':'application/json; charset=utf-8', '.md':'text/plain; charset=utf-8', '.txt':'text/plain; charset=utf-8', '.zip':'application/zip' };
 
 function createServer(options = {}) {
   const handleAstrometry = createAstrometry({ root: __dirname, ...options });

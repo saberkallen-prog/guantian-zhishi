@@ -25,8 +25,6 @@
   const dialog = $('#detail-dialog');
   const timeline = $('#timeline');
   const scrubber = $('#season-progress');
-  const narrationButton = $('#narration');
-  const narrationAudio = $('#narration-audio');
   const field = window.FarmField.create($('#field-canvas'));
   const soundscape = window.FarmSoundscape;
 
@@ -88,12 +86,6 @@
     toastTimer = setTimeout(() => $('#toast').classList.remove('visible'), 3400);
   }
 
-  function stopSpeech() {
-    narrationAudio.pause();
-    narrationAudio.currentTime = 0;
-    narrationButton.setAttribute('aria-pressed', 'false');
-  }
-
   function updateSceneNote(view = getFarmView(position, region)) {
     const weather = getWeatherProfile(position, weatherMode, region);
     const kind = weather.snow > .05 ? 'snow' : weather.rain > .05 ? 'rain' : 'clear';
@@ -121,7 +113,6 @@
     const term = getTerm(index);
     const info = getTermInfo(term.index);
     index = term.index;
-    stopSpeech();
     const scene = $('.scene');
     scene.dataset.scene = term.scene;
     scene.dataset.timeOfDay = timeOfDay;
@@ -333,7 +324,6 @@
 
   function openDialog(title, body, kicker = '田间观察', wide = false) {
     stopPlayback();
-    stopSpeech();
     dialogReturnFocus = document.activeElement;
     $('#dialog-title').textContent = title;
     $('#dialog-kicker').textContent = kicker;
@@ -581,7 +571,7 @@
     if (panel === 'sources') {
       openDialog(
         '内容依据与素材说明',
-        `<h3>二十四节气与古代天文</h3><ul><li><a href="https://www.hko.gov.hk/sc/gts/time/24solarterms.htm" target="_blank" rel="noopener">香港天文台：二十四节气与黄经</a></li><li><a href="https://www.ihchina.cn/details/6967.html" target="_blank" rel="noopener">中国非物质文化遗产网：节气总说</a></li><li><a href="https://igsnrr.cas.cn/cbkx/kpyd/zybk/qhzy/202009/t20200910_5692918.html" target="_blank" rel="noopener">中国科学院地理资源所：什么是二十四节气？</a></li><li><a href="https://hsta.ustc.edu.cn/2016/0707/c2779a21167/page.htm" target="_blank" rel="noopener">冯时：中国古代的天文与人文</a>（研究线索）</li><li>古籍引文参考《逸周书·时训解》《月令七十二候集解》《尚书·尧典》《鹖冠子·环流》常见释义。</li></ul><h3>农田示意与适用范围</h3><p>江南水田以单季稻作为例，华北旱田以冬小麦和夏玉米接茬轮作为例。农时取代表性窗口，实际种收随品种、地块和天气变化。<a href="https://cnafun.moa.gov.cn/ldcrl/" target="_blank" rel="noopener">农业农村部农时日历</a>。玉米画面展示现在常见的种植安排。</p><h3>视觉与声音</h3><p>田园底景和作物近景由 OpenAI 图像生成工具制作；水稻、冬小麦、夏玉米、星象与雨雪通过 Canvas 分层实时绘制；自然声景基于浏览器 Web Audio API 实时合成。节气讲解由 Windows 普通话语音生成，音频可离线播放。</p><p class="dialog-note">当前原型不提供实时天气、作物预测或农业种植指导。</p>`,
+        `<h3>二十四节气与古代天文</h3><ul><li><a href="https://www.hko.gov.hk/sc/gts/time/24solarterms.htm" target="_blank" rel="noopener">香港天文台：二十四节气与黄经</a></li><li><a href="https://www.ihchina.cn/details/6967.html" target="_blank" rel="noopener">中国非物质文化遗产网：节气总说</a></li><li><a href="https://igsnrr.cas.cn/cbkx/kpyd/zybk/qhzy/202009/t20200910_5692918.html" target="_blank" rel="noopener">中国科学院地理资源所：什么是二十四节气？</a></li><li><a href="https://hsta.ustc.edu.cn/2016/0707/c2779a21167/page.htm" target="_blank" rel="noopener">冯时：中国古代的天文与人文</a>（研究线索）</li><li>古籍引文参考《逸周书·时训解》《月令七十二候集解》《尚书·尧典》《鹖冠子·环流》常见释义。</li></ul><h3>农田示意与适用范围</h3><p>江南水田以单季稻作为例，华北旱田以冬小麦和夏玉米接茬轮作为例。农时取代表性窗口，实际种收随品种、地块和天气变化。<a href="https://cnafun.moa.gov.cn/ldcrl/" target="_blank" rel="noopener">农业农村部农时日历</a>。玉米画面展示现在常见的种植安排。</p><h3>视觉与声音</h3><p>田园底景和作物近景由 OpenAI 图像生成工具制作；水稻、冬小麦、夏玉米、星象与雨雪通过 Canvas 分层实时绘制；自然声景基于浏览器 Web Audio API 实时合成。</p><p class="dialog-note">当前原型不提供实时天气、作物预测或农业种植指导。</p>`,
         'SOURCES & CREDITS · 资料来源'
       );
     }
@@ -590,27 +580,9 @@
   $('#open-compare').addEventListener('click', () => renderCompareDialog(index, index === 16 ? 8 : 16));
   $$('[data-open]').forEach(button => button.addEventListener('click', () => openPanel(button.dataset.open)));
 
-  narrationAudio.addEventListener('ended', stopSpeech);
-  narrationButton.addEventListener('click', () => {
-    if (narrationButton.getAttribute('aria-pressed') === 'true') {
-      stopSpeech();
-      return;
-    }
-    const mode = timeOfDay === 'night' ? 'night' : region;
-    const track = `assets/narration/${mode}-${index}.mp3`;
-    if (narrationAudio.getAttribute('src') !== track) narrationAudio.src = track;
-    narrationButton.setAttribute('aria-pressed', 'true');
-    narrationAudio.play().catch(error => {
-      if (error.name === 'AbortError' || narrationAudio.getAttribute('src') !== track) return;
-      stopSpeech();
-      toast('语音暂不可用，请阅读页面中的节气讲解。');
-    });
-  });
-
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       stopPlayback();
-      stopSpeech();
       if (soundscape?.isEnabled()) {
         soundscape.setEnabled(false);
         $('#soundscape-toggle').setAttribute('aria-pressed', 'false');
