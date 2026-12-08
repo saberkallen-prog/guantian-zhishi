@@ -10,11 +10,13 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="field.css">
   <link rel="stylesheet" href="learning.css">
+  <link rel="stylesheet" href="guide-settings.css">
   <script src="model.js" defer></script>
   <script src="weather.js" defer></script>
   <script src="field.js" defer></script>
   <script src="soundscape.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="guide-settings.js" defer></script>
 </head>
 <body>
   <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -55,7 +57,10 @@
     <main>
       <section class="intro" aria-labelledby="page-title">
         <div><p class="eyebrow"><span></span> 二十四节气 · 南北农田</p><h1 id="page-title">把一年，种进一方田<span>。</span></h1></div>
-        <div class="intro-aside"><p>同一个节气，南北两地在忙什么？<br>选一块田，拖动时间，看庄稼迎来雨雪与收获。</p></div>
+        <div class="home-intro-actions">
+          <div class="intro-aside"><p>同一个节气，南北两地在忙什么？<br>选一块田，拖动时间，看庄稼迎来雨雪与收获。</p></div>
+          <button id="guide-settings-open" type="button" hidden aria-haspopup="dialog">AI 共用设置</button>
+        </div>
       </section>
       <section id="experience" class="experience" aria-label="节气农田互动体验">
         <div class="farm-regions" role="group" aria-label="选择农区">
@@ -155,6 +160,23 @@
     <footer><span>观天知时 <i>／</i> 中国古代天文学与二十四节气数字互动展示</span><button data-open="sources">内容依据与示意说明 <svg><use href="#i-arrow"/></svg></button><span class="footer-edition">课程作品 · 农田体验原型 02</span></footer>
   </div>
   <dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-head"><span class="eyebrow" id="dialog-kicker">田间观察</span><button class="icon-button" id="close-dialog" aria-label="关闭弹窗"><svg><use href="#i-close"/></svg></button></div><h2 id="dialog-title"></h2><div id="dialog-body"></div></dialog>
+  <dialog id="guide-settings" aria-labelledby="guide-settings-title">
+    <div class="guide-heading">
+      <h2 id="guide-settings-title">共用 DeepSeek 密钥</h2>
+      <button id="guide-settings-close" type="button">关闭</button>
+    </div>
+    <form id="guide-settings-form">
+      <label for="guide-shared-key">DeepSeek API 密钥</label>
+      <input id="guide-shared-key" type="password" autocomplete="off" spellcheck="false" maxlength="128" required>
+      <button id="guide-settings-save" type="submit">保存共用密钥</button>
+    </form>
+    <p id="guide-config-status" role="status"></p>
+    <div id="guide-invite" hidden>
+      <label for="guide-invite-link">发给组员的图鉴链接</label>
+      <input id="guide-invite-link" type="text" readonly>
+      <button id="guide-invite-copy" type="button">复制共享链接</button>
+    </div>
+  </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

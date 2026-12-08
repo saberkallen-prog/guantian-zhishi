@@ -107,22 +107,37 @@
   }
 
   function initTermGuide() {
+    const invite = readGuideInvite();
     const form = $('#guide-form');
     const input = $('#guide-question');
     const intro = $('#guide-intro');
+    const quizStart = $('#guide-quiz-start');
+    const quizPanel = $('#guide-quiz');
+    const quizHeading = $('#guide-quiz-question');
+    const quizOptions = $('#guide-quiz-options');
+    const quizFeedback = $('#guide-quiz-feedback');
+    const quizExplain = $('#guide-quiz-explain');
     const submit = form.querySelector('button');
     const log = $('#guide-thread');
     const status = $('#guide-status');
     let term;
     let history = [];
     let pending;
+    let quiz;
+    let quizCount = 0;
 
-    function showTurn(question, answer, label) {
+    function setBusy(busy) {
+      for (const control of [intro, quizStart, quizExplain, submit]) {
+        control.disabled = busy;
+      }
+    }
+
+    function showTurn(question, answer, label, headingText) {
       const turn = document.createElement('div');
       const heading = document.createElement('strong');
       const source = document.createElement('small');
       const text = document.createElement('p');
-      heading.textContent = question;
+      heading.textContent = headingText;
       source.textContent = label;
       text.textContent = answer;
       turn.append(heading, source, text);
@@ -132,20 +147,19 @@
       history = history.slice(-2);
     }
 
-    async function ask(isIntro) {
-      const question = isIntro ? `请介绍一下${term.name}。` : input.value.trim();
+    async function ask(question, { mode = 'chat', fallback, heading = question } = {}) {
       if (!question || pending) return;
       const request = new AbortController();
       pending = request;
-      intro.disabled = submit.disabled = true;
+      setBusy(true);
       status.textContent = 'DeepSeek 正在回答…';
       try {
         if (location.protocol === 'file:') {
           throw new Error('在线问答需要本地服务。在项目目录运行 node preview.cjs，然后打开 http://127.0.0.1:4173/terms.html。');
         }
         const response = await fetch('/api/term-guide', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ termIndex: term.index, question, history: isIntro ? [] : history }),
+          method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Guide-Invite': invite },
+          body: JSON.stringify({ termIndex: term.index, question, history: mode === 'chat' ? history : [] }),
           signal: request.signal
         });
         if (!response.headers.get('content-type')?.includes('application/json')) {
@@ -156,28 +170,68 @@
           throw new Error(data.error || '暂时未收到回答，请再试一次。');
         }
         if (pending !== request) return;
-        showTurn(question, data.answer, 'DeepSeek 回答');
-        if (!isIntro && input.value.trim() === question) input.value = '';
+        if (mode !== 'chat') history = [];
+        showTurn(question, data.answer, 'DeepSeek 回答', heading);
+        if (mode === 'chat' && input.value.trim() === question) input.value = '';
         status.textContent = '';
       } catch (error) {
         if (pending !== request) return;
         status.textContent = error instanceof TypeError ? '未能连接本地服务，请检查预览服务后重试。' : error.message;
-        if (isIntro) {
-          const explanation = [term.meaning, term.nature, term.life, '传统三候：' + term.phenology.join('、') + '。'];
-          showTurn(question, explanation.join('\n\n'), '本地图鉴讲解');
+        if (fallback) {
+          history = [];
+          showTurn(question, fallback, '本地图鉴资料', heading);
         }
       } finally {
         if (pending === request) {
           pending = null;
-          intro.disabled = submit.disabled = false;
+          setBusy(false);
         }
       }
     }
-    intro.addEventListener('click', () => ask(true));
+    intro.addEventListener('click', () => {
+      const fallback = [term.meaning, term.nature, term.life, '传统三候：' + term.phenology.join('、') + '。'].join('\n\n');
+      ask(`请介绍一下${term.name}。`, { mode: 'intro', fallback });
+    });
     form.addEventListener('submit', event => {
       event.preventDefault();
       if (!input.value.trim()) { input.focus(); return; }
-      ask(false);
+      ask(input.value.trim());
+    });
+    quizStart.addEventListener('click', () => {
+      quiz = makeGuideQuiz(term, quizCount++);
+      quizHeading.textContent = quiz.question;
+      quizOptions.replaceChildren(...quiz.choices.map(choice => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = choice;
+        return button;
+      }));
+      quizFeedback.textContent = '';
+      quizFeedback.removeAttribute('data-correct');
+      quizExplain.hidden = true;
+      quizStart.textContent = '换一道题';
+      quizPanel.hidden = false;
+      quizHeading.focus();
+    });
+    quizOptions.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button || quiz.selected) return;
+      quiz.selected = button.textContent;
+      const correct = quiz.selected === quiz.answer;
+      const buttons = [...quizOptions.querySelectorAll('button')];
+      for (const option of buttons) {
+        option.disabled = true;
+        if (option.textContent === quiz.answer) option.dataset.result = 'correct';
+        else if (option === button) option.dataset.result = 'incorrect';
+      }
+      quizFeedback.dataset.correct = String(correct);
+      quizFeedback.textContent = `${correct ? '答对了。' : `正确答案是「${quiz.answer}」。`}${quiz.explanation}`;
+      quizExplain.hidden = false;
+      quizExplain.focus();
+    });
+    quizExplain.addEventListener('click', () => {
+      const question = `请讲解这道节气题：${quiz.question}。选项：${quiz.choices.join('、')}。我选了「${quiz.selected}」，正确答案是「${quiz.answer}」。图鉴依据：${quiz.explanation} 请讲讲如何理解这题，给我一个记忆提示。`;
+      ask(question, { mode: 'quiz', heading: quiz.question });
     });
     return nextTerm => {
       if (term?.index === nextTerm.index) return;
@@ -185,13 +239,63 @@
       pending = null;
       term = nextTerm;
       history = [];
+      quiz = null;
+      quizCount = 0;
+      quizPanel.hidden = true;
+      quizStart.textContent = '考考我';
       log.replaceChildren();
       input.value = status.textContent = '';
       input.placeholder = `例如：${term.name}的三候是什么意思？`;
       intro.textContent = `介绍${term.name}`;
-      $('#guide-title').textContent = term.name + '问答';
-      intro.disabled = submit.disabled = false;
+      $('#guide-title').textContent = term.name + ' · AI 助教';
+      setBusy(false);
     };
+  }
+
+  function readGuideInvite() {
+    const joined = /^#join=([0-9a-f]{36})$/.exec(location.hash);
+    let invite = joined?.[1] || '';
+    try {
+      if (joined) sessionStorage.setItem('guantian-guide-invite', invite);
+      else invite = sessionStorage.getItem('guantian-guide-invite') || '';
+    } catch {
+      // This page can still use the invite in memory when storage is unavailable.
+    }
+    if (joined) {
+      window.history.replaceState(null, '', '#atlas-guide');
+      requestAnimationFrame(() => $('#atlas-guide').scrollIntoView());
+    }
+
+    return invite;
+  }
+
+  function makeGuideQuiz(term, round) {
+    const earlier = getTerm(term.index - 1);
+    const later = getTerm(term.index + 1);
+    const questions = [
+      {
+        question: `哪条候语属于${term.name}的传统三候？`,
+        answer: term.phenology[(Math.floor(round / 3) + term.index) % 3],
+        distractors: [earlier, later].map(item => item.phenology.find(hou => !term.phenology.includes(hou))),
+        explanation: `${term.name}的传统三候是${term.phenology.join('、')}。`
+      },
+      {
+        question: `${term.name}的太阳视黄经是多少？`,
+        answer: `${term.longitude}°`,
+        distractors: [`${earlier.longitude}°`, `${later.longitude}°`],
+        explanation: `按图鉴采用的现代定气法，${term.name}对应 ${term.longitude}°，相邻节气相差 15°。`
+      },
+      {
+        question: `${term.name}之后的下一个节气是什么？`,
+        answer: later.name,
+        distractors: [earlier.name, getTerm(term.index + 2).name],
+        explanation: `节气依次是${earlier.name}、${term.name}、${later.name}。`
+      }
+    ];
+    const { question, answer, distractors, explanation } = questions[round % questions.length];
+    const choices = [...distractors];
+    choices.splice(Math.floor(Math.random() * 3), 0, answer);
+    return { question, answer, choices, explanation };
   }
 
   function drawShadow(context, shadowRatio) {

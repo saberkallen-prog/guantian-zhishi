@@ -38,7 +38,10 @@
           <h1>二十四节气图鉴</h1>
           <p>从立春到大寒，看看每个节气的天象、物候和农事。</p>
         </div>
-        <a href="#observing-the-seasons">古人怎样确定时节？ ↓</a>
+        <nav class="atlas-jump-links" aria-label="图鉴内导航">
+          <a href="#atlas-guide">AI 节气助教 ↓</a>
+          <a href="#observing-the-seasons">古人怎样确定时节？ ↓</a>
+        </nav>
       </section>
 
       <section class="term-library" aria-label="浏览二十四节气">
@@ -88,11 +91,20 @@
         </section>
         <section class="term-guide" id="atlas-guide" aria-labelledby="guide-title">
           <div>
-            <h3 id="guide-title">节气问答</h3>
-            <button id="guide-intro" type="button">介绍这个节气</button>
-            <div id="guide-thread" role="log" aria-label="当前节气的问答记录"></div>
+            <h3 id="guide-title">AI 节气助教</h3>
+            <div class="guide-actions">
+              <button id="guide-intro" type="button">介绍这个节气</button>
+              <button id="guide-quiz-start" type="button" aria-controls="guide-quiz">考考我</button>
+            </div>
+            <section id="guide-quiz" class="guide-quiz" hidden aria-labelledby="guide-quiz-question">
+              <h4 id="guide-quiz-question" tabindex="-1"></h4>
+              <div id="guide-quiz-options" role="group" aria-labelledby="guide-quiz-question"></div>
+              <p id="guide-quiz-feedback" role="status"></p>
+              <button id="guide-quiz-explain" type="button" hidden>让 AI 讲解本题</button>
+            </section>
           </div>
           <div>
+            <div id="guide-thread" role="log" aria-label="当前节气的问答记录"></div>
             <form id="guide-form">
               <label for="guide-question">你想了解什么？</label>
               <textarea id="guide-question" rows="2" maxlength="400" required></textarea>
