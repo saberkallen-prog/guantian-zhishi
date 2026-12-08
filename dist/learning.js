@@ -12,11 +12,11 @@
     const article = $('.term-article');
     const status = $('#atlas-term-status');
     const filters = $$('[data-filter]');
-    const shadowChoices = $$('[data-shadow-term]');
-    const shadowCanvas = $('#atlas-shadow');
-    const shadowContext = shadowCanvas.getContext('2d');
     const setGuideTerm = initTermGuide();
     const houButtons = $$('[data-hou]');
+    const showSolarTerm = initSolar(valid ? requested : selected, index => {
+      if (index !== selected) updateSelection(index);
+    });
 
     // Each row of the illustration sheet contains one season's six terms.
     function motifPosition(index) {
@@ -25,23 +25,12 @@
 
     catalog.innerHTML = Array.from({ length: 24 }, (_, index) => {
       const term = getTerm(index);
-      return `<button type="button" class="catalog-term" data-term-index="${index}" data-season="${term.season}" aria-controls="atlas-term-article atlas-phenology atlas-guide">
+      return `<button type="button" class="catalog-term" data-term-index="${index}" data-season="${term.season}" aria-controls="atlas-term-article atlas-phenology atlas-guide solar">
         <i class="atlas-motif" aria-hidden="true" style="background-position:${motifPosition(index)}"></i>
         <strong>${term.name}</strong><span>${term.date}</span>
       </button>`;
     }).join('');
     const termButtons = [...catalog.children];
-
-    function renderShadow(term) {
-      const solar = getSolarState(term.index);
-      $('#atlas-shadow-term').textContent = term.name;
-      $('#atlas-sun-altitude').textContent = `${solar.noonAltitude.toFixed(1)}°`;
-      $('#atlas-shadow-length').textContent = `${solar.shadowRatio.toFixed(2)} 米`;
-      shadowChoices.forEach(button => {
-        button.setAttribute('aria-pressed', String(Number(button.dataset.shadowTerm) === term.index));
-      });
-      if (shadowContext) drawShadow(shadowContext, solar.shadowRatio);
-    }
 
     function renderTerms() {
       const term = getTermInfo(selected);
@@ -52,7 +41,6 @@
       $('#article-season').textContent = `${term.season}季`;
       $('#article-longitude').textContent = `${term.longitude}°`;
       $('#nav-sky-link').href = $('#rail-sky-link').href = `sky.html?term=${selected}`;
-      $('#article-sun').href = `sun.html?term=${selected}`;
       $('#article-farm').href = `index.html?term=${selected}`;
       article.dataset.season = term.season;
       $('.term-library').dataset.filtered = String(filter !== 'all');
@@ -67,10 +55,9 @@
         button.setAttribute('aria-pressed', String(index === selected));
       });
       filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === filter)));
-      renderShadow(term);
     }
 
-    function selectTerm(index) {
+    function updateSelection(index) {
       selected = index;
       if (filter !== 'all') filter = String(Math.floor(selected / 6));
       renderTerms();
@@ -79,7 +66,9 @@
     catalog.addEventListener('click', event => {
       const button = event.target.closest('[data-term-index]');
       if (!button) return;
-      selectTerm(Number(button.dataset.termIndex));
+      const index = Number(button.dataset.termIndex);
+      showSolarTerm(index);
+      updateSelection(index);
       status.textContent = `已查看${getTerm(selected).name}，详情在节气列表之后。`;
       if (matchMedia('(max-width:850px)').matches) {
         const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -90,11 +79,9 @@
       filter = button.dataset.filter;
       if (filter !== 'all' && Math.floor(selected / 6) !== Number(filter)) {
         selected = Number(filter) * 6;
+        showSolarTerm(selected);
       }
       renderTerms();
-    }));
-    shadowChoices.forEach(button => button.addEventListener('click', () => {
-      selectTerm(Number(button.dataset.shadowTerm));
     }));
     houButtons.forEach((button, i) => button.addEventListener('click', () => {
       const term = getTermInfo(selected);
@@ -194,63 +181,10 @@
     };
   }
 
-  function drawShadow(context, shadowRatio) {
-    // Draw the post and the shadow on the same scale.
-    const poleX = 165;
-    const groundY = 172;
-    const poleHeight = 94;
-    const poleTop = groundY - poleHeight;
-    const shadowEnd = poleX + poleHeight * shadowRatio;
-    const sunY = 31;
-    const sunX = poleX - (poleTop - sunY) * shadowRatio;
-
-    context.setTransform(2, 0, 0, 2, 0, 0);
-    context.clearRect(0, 0, 520, 220);
-    context.strokeStyle = '#a3aa93';
-    context.lineWidth = 1;
-    context.beginPath();
-    context.moveTo(32, groundY);
-    context.lineTo(488, groundY);
-    context.stroke();
-
-    context.strokeStyle = '#af8a47';
-    context.setLineDash([5, 5]);
-    context.beginPath();
-    context.moveTo(sunX, sunY);
-    context.lineTo(shadowEnd, groundY);
-    context.stroke();
-    context.setLineDash([]);
-    context.fillStyle = '#d8a64b';
-    context.beginPath();
-    context.arc(sunX, sunY, 13, 0, 2 * Math.PI);
-    context.fill();
-
-    context.fillStyle = '#7b715d';
-    context.fillRect(poleX, groundY, poleHeight * 2, 11);
-    context.fillStyle = '#405343';
-    context.fillRect(poleX - 3, poleTop, 6, poleHeight);
-    context.fillStyle = '#3d513f';
-    context.fillRect(poleX, groundY - 6, shadowEnd - poleX, 6);
-
-    context.font = '16px "Microsoft YaHei", sans-serif';
-    context.fillStyle = '#405343';
-    context.textAlign = 'right';
-    context.fillText('表', poleX - 13, poleTop + 30);
-    context.textAlign = 'left';
-    context.fillText('圭', poleX + poleHeight * 2 + 12, groundY + 10);
-
-    context.textAlign = 'center';
-    context.font = '13px "Microsoft YaHei", sans-serif';
-    for (let halfMeter = 0; halfMeter <= 4; halfMeter++) {
-      const x = poleX + halfMeter * poleHeight / 2;
-      context.fillStyle = '#eee9d9';
-      context.fillRect(x - 0.5, groundY + 4, 1, 7);
-      context.fillStyle = '#4b594a';
-      context.fillText(`${halfMeter / 2} 米`, x, groundY + 34);
-    }
-  }
-  if(document.body.dataset.page==='sun'){
-    let position=valid?requested:3,playing=null;
+  function initSolar(initialTerm, onTermChange) {
+    let position = initialTerm;
+    let playing = null;
+    const milestones = $$('[data-pivot]');
     const ns='http://www.w3.org/2000/svg';
     for(let i=0;i<24;i++){
       const a=getSolarState(i).earthLongitude*Math.PI/180;
@@ -260,7 +194,15 @@
       stop.addEventListener('click',()=>select(i));stop.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();select(i);}});$('#orbit-terms').append(stop);
     }
     function stop(){cancelAnimationFrame(playing);playing=null;$('#solar-play').textContent='▷ 播放一年';$('#solar-play').setAttribute('aria-pressed','false');}
-    function select(value){stop();position=Math.max(0,Math.min(23,value));render();}
+    function showTerm(value) {
+      stop();
+      position = Math.max(0, Math.min(23, value));
+      render();
+    }
+    function select(value) {
+      showTerm(value);
+      onTermChange(Math.round(position));
+    }
     function render(){
       const index=Math.round(position),term=getTerm(index),s=getSolarState(position),rad=Math.PI/180;
       const a=s.earthLongitude*rad,x=340+185*Math.cos(a),y=270-185*Math.sin(a);
@@ -274,7 +216,9 @@
       $('#solar-progress').value=position;$('#solar-progress').style.setProperty('--progress',`${position/23*100}%`);
       const label=position%1===0?term.name:`${getTerm(Math.floor(position)).name} → ${getTerm(Math.min(23,Math.ceil(position))).name}`;
       $('#solar-output').textContent=label;$('#solar-progress').setAttribute('aria-valuetext',label);
-      $('#nav-sky-link').href=$('#rail-sky-link').href=`sky.html?term=${index}`;$('#solar-term-link').href=`terms.html?term=${index}`;$('#solar-farm-link').href=`index.html?term=${index}`;
+      milestones.forEach(button => {
+        button.setAttribute('aria-pressed', String(Number(button.dataset.pivot) === index));
+      });
       $('#noon-altitude').textContent=`${s.noonAltitude.toFixed(1)}°`;$('#shadow-length').textContent=`${s.shadowRatio.toFixed(2)} m`;
       const minutes=Math.round(s.daylight*60);$('#daylight').textContent=`${Math.floor(minutes/60)}时${String(minutes%60).padStart(2,'0')}分`;
       const shadow=s.shadowRatio*90,sunX=180-80/Math.tan(s.noonAltitude*rad);
@@ -285,8 +229,25 @@
     }
     $('#solar-progress').addEventListener('input',()=>select(Number($('#solar-progress').value)));
     $('#solar-progress').addEventListener('keydown',event=>{const delta={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1};if(event.key in delta||event.key==='Home'||event.key==='End'){event.preventDefault();select(event.key==='Home'?0:event.key==='End'?23:Math.round(position)+delta[event.key]);}});
-    $$('[data-pivot]').forEach(button=>button.addEventListener('click',()=>select(Number(button.dataset.pivot))));
-    $('#solar-play').addEventListener('click',()=>{if(playing){stop();return;}$('#solar-play').textContent='Ⅱ 暂停';$('#solar-play').setAttribute('aria-pressed','true');let last=performance.now();const tick=now=>{position+=Math.min(now-last,100)/1000*.7;last=now;if(position>23)position=0;render();playing=requestAnimationFrame(tick);};playing=requestAnimationFrame(tick);});
-    document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});render();
+    milestones.forEach(button => button.addEventListener('click', () => select(Number(button.dataset.pivot))));
+    $('#solar-play').addEventListener('click', () => {
+      if (playing !== null) { stop(); return; }
+      $('#solar-play').textContent = 'Ⅱ 暂停';
+      $('#solar-play').setAttribute('aria-pressed', 'true');
+      let last = performance.now();
+      const tick = now => {
+        position += Math.min(now - last, 100) / 1000 * .7;
+        last = now;
+        if (position > 23) position = 0;
+        render();
+        onTermChange(Math.round(position));
+        playing = requestAnimationFrame(tick);
+      };
+      playing = requestAnimationFrame(tick);
+    });
+    $('#solar a[href="#atlas-term-article"]').addEventListener('click', stop);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+    render();
+    return showTerm;
   }
 })();

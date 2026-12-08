@@ -63,7 +63,7 @@
     const city=M.cities[$('#city').value],minutes=Number($('#time').value),clock=`${String(Math.floor(minutes/60)).padStart(2,'0')}:${String(minutes%60).padStart(2,'0')}`;
     $('#time-output').value=clock;$('#clock-label').textContent=`${$('#date').value} ${clock} · UTC+8`;
     $('#place-label').textContent=`${city.name} · 北纬${city.lat.toFixed(2)}°`;
-    $('#farm-link').href=term>=0?`index.html?term=${term}`:'index.html';$('#sun-link').href=term>=0?`sun.html?term=${term}`:'sun.html';
+    $('#farm-link').href=term>=0?`index.html?term=${term}`:'index.html';$('#atlas-link').href=term>=0?`terms.html?term=${term}`:'terms.html';
     document.querySelectorAll('[data-term]').forEach(b=>b.classList.toggle('selected',Number(b.dataset.term)===term));
   }
   function pause(){playing=false;if(stel)stel.core.time_speed=0;$('#play').textContent='播放时间';$('#play').setAttribute('aria-pressed','false');}
@@ -98,11 +98,11 @@
     stel.core.lock=null;stel.lookAt(stel.convertFrame(stel.observer,'ICRF','OBSERVED',obj.getInfo('radec')),matchMedia('(prefers-reduced-motion: reduce)').matches?0:0.7);
     stel.zoomTo(65*stel.D2R,0.5);showObject(obj);
   }
-  $('#date').addEventListener('change',()=>{if(!dateValid()){ $('#date').reportValidity();return;}term=-1;applyTime();$('#term-note').textContent='当前为自选日期。所有时刻均按北京时间（UTC+8）显示。';$('#farm-link').href='index.html';$('#sun-link').href='sun.html';});
+  $('#date').addEventListener('change',()=>{if(!dateValid()){ $('#date').reportValidity();return;}term=-1;applyTime();$('#term-note').textContent='当前为自选日期。所有时刻均按北京时间（UTC+8）显示。';$('#farm-link').href='index.html';});
   $('#time').addEventListener('input',applyTime);
   $('#city').addEventListener('change',()=>{const c=M.cities[$('#city').value];if(stel){stel.observer.latitude=c.lat*stel.D2R;stel.observer.longitude=c.lon*stel.D2R;}applyTime();});
   document.querySelectorAll('[data-term]').forEach(b=>b.addEventListener('click',()=>{term=Number(b.dataset.term);$('#date').value=M.termDate(term);$('#time').value=1200;applyTime();resetNorth();$('#term-note').textContent=`${FarmModel.getTerm(term).name}夜空 · 使用2026年节气附近示例日期，20:00比较，非精确交节时刻。`;}));
-  $('#now').addEventListener('click',()=>{const n=M.fromUTC(Date.now());$('#date').value=n.date;$('#time').value=n.minutes;term=-1;applyTime();$('#farm-link').href='index.html';$('#sun-link').href='sun.html';$('#term-note').textContent='当前真实日期与时刻；时间显示精确到分钟。';});
+  $('#now').addEventListener('click',()=>{const n=M.fromUTC(Date.now());$('#date').value=n.date;$('#time').value=n.minutes;term=-1;applyTime();$('#farm-link').href='index.html';$('#term-note').textContent='当前真实日期与时刻；时间显示精确到分钟。';});
   $('#north').addEventListener('click',resetNorth);$('#find-dipper').addEventListener('click',()=>focusStar(M.stars[3]));
   $('#zoom-in').addEventListener('click',()=>stel.zoomTo(Math.max(10*stel.D2R,stel.core.fov*.8),.2));$('#zoom-out').addEventListener('click',()=>stel.zoomTo(Math.min(120*stel.D2R,stel.core.fov/ .8),.2));
   $('#play').addEventListener('click',()=>{if(!stel||!dateValid())return;if(playing){pause();return;}stel.core.lock=null;playing=true;simTime=M.toUTC($('#date').value,$('#time').value);last=performance.now();$('#play').textContent='暂停播放';$('#play').setAttribute('aria-pressed','true');});

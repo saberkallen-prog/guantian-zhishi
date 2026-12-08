@@ -126,7 +126,8 @@
     $('#story-term').textContent = term.name;
     $('#story-meaning').textContent = info.meaning;
     $('#story-classic').innerHTML = `“${term.classicQuote}”<cite>—— ${term.classicSource}</cite>`;
-    $('#term-read-link').href = `terms.html?term=${index}`;
+    const atlasHref = `terms.html?term=${index}`;
+    $('#term-read-link').href = $('#nav-atlas-link').href = $('#rail-atlas-link').href = atlasHref;
     const skyHref = `sky.html?term=${index}`;
     $('#nav-sky-link').href = skyHref;
     $('#rail-sky-link').href = skyHref;
@@ -456,8 +457,8 @@
         <div class="sun-orbit" style="--angle:${term.longitude - 90}deg">${icon('sun', 'class="sun-symbol"')}<span class="orbit-dot"></span></div>
         <p class="orbit-caption">当前：<strong>${term.name}</strong> · 太阳视黄经 ${term.longitude}° · ${sky.directionLabel}</p>
         <p>${sky.skyNote}</p>
-        <p class="dialog-note">可在农田右上角切换到「夜晚」查看斗柄随节气旋转，或前往「节气看太阳」观察公转与北纬 35° 正午日影。</p>
-        <a class="dialog-button" href="sun.html?term=${index}">前往「节气看太阳」测影 ↗</a>`;
+        <p class="dialog-note">可在农田右上角切换到「夜晚」查看斗柄随节气旋转，也可以在节气图鉴里观察公转与北纬 35° 正午日影。</p>
+        <a class="dialog-button" href="terms.html?term=${index}#solar">到图鉴观察太阳和影长 ↗</a>`;
     } else if (activeTab === 'cosmology') {
       contentHtml = `
         <p>中国古代先贤对天地结构形成了各具特色的探索，其中最具代表性的为<strong>盖天说、浑天说与宣夜说</strong>，为天球坐标、历法推算与星图绘制奠定了思想基础。</p>
