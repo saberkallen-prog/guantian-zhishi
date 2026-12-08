@@ -3,6 +3,8 @@
 #field-canvas{display:block;width:100%;height:100%}
 .scene-controls-bar{position:absolute;right:28px;top:62px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;z-index:3}
 .scene-controls-bar .weather-switch{position:static}
+.scene-controls-bar .weather-switch > span { font-size: .75rem; padding-inline: 4px; }
+.scene .scene-tools #soundscape-toggle { width: auto; gap: 5px; padding-inline: 9px; font-size: .75rem; white-space: nowrap; }
 .sky-switch{display:flex;align-items:center;gap:2px;background:#f7f8eccf;backdrop-filter:blur(12px);border:1px solid #faffec7a;padding:4px 5px;border-radius:6px;font-size:9px;color:#5f7256}
 .sky-switch button{display:inline-flex;align-items:center;gap:4px;padding:6px 9px;border-radius:4px;font-size:9px;transition:background .2s,color .2s}
 .sky-switch svg{width:12px;height:12px}
@@ -17,7 +19,6 @@
 .scene[data-time-of-day="night"] .term-kicker{color:#b8cab2}
 .scene[data-time-of-day="night"] .term-kicker>span+span{color:#9cb098}
 .scene[data-time-of-day="night"] #term-name{color:#f2ebd3}
-.scene[data-time-of-day="night"] .term-english{color:#c9b884}
 .scene[data-time-of-day="night"] .term-facts{color:#c5d3bc}
 .scene[data-time-of-day="night"] .term-facts i{background:#66816f}
 .scene[data-time-of-day="night"] .term-divider{background:#5d7866}
@@ -239,7 +240,6 @@ dialog.wide-dialog{width:min(780px,calc(100% - 30px))}
   .scene .term-copy { order: 1; margin: 0 16px 15px; max-width: none; width: auto; display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; align-items: center; pointer-events: auto; }
   .scene .term-kicker, .scene .term-facts { grid-column: 1/-1; }
   .scene #term-name { font-size: 2.25rem; margin: 2px 0; }
-  .scene .term-english { font-size: .74rem; margin: 0; text-align: right; }
   .scene .term-divider, .scene .term-phenology { display: none; }
   .scene .term-description { grid-column: 1/-1; }
   .scene .term-description { margin-top: 8px; }

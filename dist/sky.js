@@ -66,7 +66,7 @@
     $('#farm-link').href=term>=0?`index.html?term=${term}`:'index.html';$('#sun-link').href=term>=0?`sun.html?term=${term}`:'sun.html';
     document.querySelectorAll('[data-term]').forEach(b=>b.classList.toggle('selected',Number(b.dataset.term)===term));
   }
-  function pause(){playing=false;if(stel)stel.core.time_speed=0;$('#play').textContent='播放星移';$('#play').setAttribute('aria-pressed','false');}
+  function pause(){playing=false;if(stel)stel.core.time_speed=0;$('#play').textContent='播放时间';$('#play').setAttribute('aria-pressed','false');}
   function applyTime(){if(!dateValid())return;pause();simTime=M.toUTC($('#date').value,$('#time').value);if(stel)stel.observer.utc=stel.date2MJD(simTime);reflect();updateFacts();}
   function resetNorth(){if(!stel)return;stel.core.lock=null;stel.observer.yaw=0;stel.observer.pitch=35*stel.D2R;stel.zoomTo(90*stel.D2R,0);}
   function updateFacts(){
@@ -105,7 +105,7 @@
   $('#now').addEventListener('click',()=>{const n=M.fromUTC(Date.now());$('#date').value=n.date;$('#time').value=n.minutes;term=-1;applyTime();$('#farm-link').href='index.html';$('#sun-link').href='sun.html';$('#term-note').textContent='当前真实日期与时刻；时间显示精确到分钟。';});
   $('#north').addEventListener('click',resetNorth);$('#find-dipper').addEventListener('click',()=>focusStar(M.stars[3]));
   $('#zoom-in').addEventListener('click',()=>stel.zoomTo(Math.max(10*stel.D2R,stel.core.fov*.8),.2));$('#zoom-out').addEventListener('click',()=>stel.zoomTo(Math.min(120*stel.D2R,stel.core.fov/ .8),.2));
-  $('#play').addEventListener('click',()=>{if(!stel||!dateValid())return;if(playing){pause();return;}stel.core.lock=null;playing=true;simTime=M.toUTC($('#date').value,$('#time').value);last=performance.now();$('#play').textContent='暂停星移';$('#play').setAttribute('aria-pressed','true');});
+  $('#play').addEventListener('click',()=>{if(!stel||!dateValid())return;if(playing){pause();return;}stel.core.lock=null;playing=true;simTime=M.toUTC($('#date').value,$('#time').value);last=performance.now();$('#play').textContent='暂停播放';$('#play').setAttribute('aria-pressed','true');});
   function tick(t){if(playing&&stel){simTime+=Math.min(t-last,100)*600;const n=M.fromUTC(simTime);if(n.date>'2100-12-31'){pause();return;}$('#date').value=n.date;$('#time').value=n.minutes;stel.observer.utc=stel.date2MJD(simTime);reflect();}last=t;requestAnimationFrame(tick);}requestAnimationFrame(tick);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
   const toggles={lines:()=>{stel.core.constellations.lines_visible=$('#lines').checked;stel.core.constellations.labels_visible=$('#lines').checked;},atmosphere:()=>stel.core.atmosphere.visible=$('#atmosphere').checked,landscape:()=>stel.core.landscapes.visible=$('#landscape').checked,grid:()=>stel.core.lines.azimuthal.visible=$('#grid').checked};

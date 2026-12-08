@@ -40,18 +40,16 @@
     <a class="rail-link" href="terms.html" aria-label="节气图鉴"><svg><use href="#i-book"/></svg><span>图鉴</span></a>
     <a class="rail-link" href="sun.html" aria-label="节气看太阳"><svg><use href="#i-sun"/></svg><span>观日</span></a>
     <a class="rail-link" id="rail-sky-link" href="sky.html" aria-label="星空探索"><svg><use href="#i-moon"/></svg><span>星空</span></a>
-    <span class="rail-caption">循天时 · 见生长</span>
-    <button class="rail-help icon-button" data-open="help" aria-label="体验说明"><svg><use href="#i-help"/></svg></button>
   </aside>
   <div class="page">
     <header class="header">
-      <a class="brand" href="#"><strong>观天知时</strong><span>THE RHYTHM OF NATURE</span></a>
+      <a class="brand" href="#"><strong>观天知时</strong></a>
       <nav aria-label="页面导航"><a class="nav-active" href="#experience">节气农田</a><a href="terms.html">节气图鉴</a><a href="sun.html">节气看太阳</a><a id="nav-sky-link" href="sky.html">星空探索</a></nav>
     </header>
     <main>
       <section class="intro" aria-labelledby="page-title">
-        <div><p class="eyebrow"><span></span> 二十四节气 · 南北农田</p><h1 id="page-title">把一年，种进一方田<span>。</span></h1></div>
-        <div class="intro-aside"><p>同一个节气，南北两地在忙什么？<br>选一块田，拖动时间，看庄稼迎来雨雪与收获。</p></div>
+        <h1 id="page-title">节气农田</h1>
+        <div class="intro-aside"><p>选江南或华北，拖动节气，看看同一时节两地种什么、忙什么。</p></div>
       </section>
       <section id="experience" class="experience" aria-label="节气农田互动体验">
         <div class="farm-regions" role="group" aria-label="选择农区">
@@ -65,11 +63,11 @@
           </button>
         </div>
         <div class="field-console">
-          <div class="scrubber"><div class="scrub-caption"><label for="season-progress">拖动节气 <span>立春</span></label><output id="scrub-readout" for="season-progress">芒种</output><span>大寒</span></div><input id="season-progress" type="range" min="0" max="23" step="0.01" value="8" aria-label="拖动节气进度，观察庄稼生长" aria-valuetext="芒种"></div>
+          <div class="scrubber"><div class="scrub-caption"><label for="season-progress">选择节气 <span>立春</span></label><output id="scrub-readout" for="season-progress">芒种</output><span>大寒</span></div><input id="season-progress" type="range" min="0" max="23" step="0.01" value="8" aria-label="拖动节气进度，观察庄稼生长" aria-valuetext="芒种"></div>
           <div class="timeline-actions">
             <button id="open-compare" class="tool-chip" type="button"><svg><use href="#i-compare"/></svg><span>节气对比</span></button>
-            <button id="speed-toggle" class="tool-chip speed-chip" type="button" aria-label="切换播放倍速">1×</button>
-            <button id="autoplay" class="play-button" aria-pressed="false"><svg id="play-icon"><use href="#i-play"/></svg><span id="play-label">播放生长</span></button>
+            <button id="speed-toggle" class="tool-chip speed-chip" type="button" aria-label="切换播放速度">速度 1×</button>
+            <button id="autoplay" class="play-button" aria-pressed="false"><svg id="play-icon"><use href="#i-play"/></svg><span id="play-label">播放四季</span></button>
           </div>
         </div>
         <div class="scene-stage">
@@ -77,7 +75,7 @@
             <div class="landscape" id="landscape">
               <canvas id="field-canvas" role="img" aria-label="随节气连续生长的江南稻田"></canvas>
               <button id="inspect-field-crop" type="button" aria-haspopup="dialog" aria-label="点击田里的水稻，拉近观察它的生长">
-                <span class="crop-focus-hint" aria-hidden="true">点庄稼，拉近观察</span>
+                <span class="crop-focus-hint" aria-hidden="true">观察作物</span>
               </button>
             </div>
             <div class="scene-shade"></div>
@@ -85,22 +83,23 @@
             <div class="scene-top">
               <span class="chapter" id="scene-location">江南 · 单季水稻</span>
               <div class="scene-tools">
-                <button id="soundscape-toggle" class="icon-button" aria-label="开启或关闭四时声景" aria-pressed="false" title="四时自然声景"><svg><use href="#i-sound"/></svg></button>
+                <button id="soundscape-toggle" class="icon-button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-sound"/></svg><span>环境音</span></button>
                 <button class="icon-button" data-open="help" aria-label="查看操作说明" title="操作说明"><svg><use href="#i-help"/></svg></button>
               </div>
             </div>
             <div class="scene-controls-bar">
-              <div class="sky-switch" role="group" aria-label="昼夜观象切换">
-                <button data-time-mode="day" aria-pressed="true" title="昼日田间光影"><svg><use href="#i-sun"/></svg><span>昼田</span></button>
-                <button data-time-mode="night" aria-pressed="false" title="夜观北斗与四象星官"><svg><use href="#i-moon"/></svg><span>夜观</span></button>
+              <div class="sky-switch" role="group" aria-label="切换白天和夜晚">
+                <button data-time-mode="day" aria-pressed="true" title="观察白天的农田"><svg><use href="#i-sun"/></svg><span>白天</span></button>
+                <button data-time-mode="night" aria-pressed="false" title="观察夜晚的农田和星空"><svg><use href="#i-moon"/></svg><span>夜晚</span></button>
               </div>
-              <div class="weather-switch" role="group" aria-label="田间天气示意">
-                <button data-weather-mode="auto" aria-pressed="true">随节气</button><button data-weather-mode="clear" aria-pressed="false">晴</button><button data-weather-mode="rain" aria-pressed="false">雨</button><button data-weather-mode="snow" aria-pressed="false">雪</button>
+              <div class="weather-switch" role="group" aria-label="模拟天气">
+                <span aria-hidden="true">天气</span>
+                <button data-weather-mode="auto" aria-pressed="true" title="随节气变换天气">自动</button><button data-weather-mode="clear" aria-pressed="false">晴</button><button data-weather-mode="rain" aria-pressed="false">雨</button><button data-weather-mode="snow" aria-pressed="false">雪</button>
               </div>
             </div>
             <div class="term-copy" aria-live="polite">
-              <div class="term-kicker"><span id="term-season">夏 · SUMMER</span><span id="term-number">09 / 24</span></div>
-              <h2 id="term-name">芒种</h2><p class="term-english" id="term-english">GRAIN IN EAR</p>
+              <div class="term-kicker"><span id="term-season">夏季</span><span id="term-number">09 / 24</span></div>
+              <h2 id="term-name">芒种</h2>
               <div class="term-facts"><span id="term-date">06.05–07</span><i></i><span>太阳黄经 <b id="term-longitude">75°</b></span></div>
               <div class="term-divider"></div>
               <p class="term-description" id="term-description"></p>
@@ -125,15 +124,15 @@
         </div>
         <div class="timeline-panel">
           <div class="timeline-scroll" id="timeline-scroll"><div id="timeline" class="timeline" role="group" aria-label="选择二十四节气"></div></div>
-          <div class="timeline-bottom"><div class="seasons" aria-label="快速选择季节"><button data-season="0"><span class="season-dot spring-dot"></span>春生</button><button data-season="8" class="selected"><span class="season-dot summer-dot"></span>夏长</button><button data-season="16"><span class="season-dot autumn-dot"></span>秋收</button><button data-season="21"><span class="season-dot winter-dot"></span>冬藏</button></div><div class="step-controls"><button id="previous" class="icon-button" aria-label="上一个节气"><svg class="reverse"><use href="#i-arrow"/></svg></button><span id="step-indicator">09 / 24</span><button id="next" class="icon-button" aria-label="下一个节气"><svg><use href="#i-arrow"/></svg></button></div></div>
+          <div class="timeline-bottom"><div class="seasons" aria-label="快速选择季节"><button data-season="0"><span class="season-dot spring-dot"></span>春</button><button data-season="8" class="selected"><span class="season-dot summer-dot"></span>夏</button><button data-season="16"><span class="season-dot autumn-dot"></span>秋</button><button data-season="21"><span class="season-dot winter-dot"></span>冬</button></div><div class="step-controls"><button id="previous" class="icon-button" aria-label="上一个节气"><svg class="reverse"><use href="#i-arrow"/></svg></button><span id="step-indicator">09 / 24</span><button id="next" class="icon-button" aria-label="下一个节气"><svg><use href="#i-arrow"/></svg></button></div></div>
           <div class="field-moments"><strong>田间看点</strong><div id="field-moments"></div></div>
           <p class="farm-scope">以江南单季稻作、华北部分地区的麦玉轮作为例。农时随地区、品种和天气变化，雨雪是情景演示。</p>
         </div>
       </section>
-      <section class="term-story"><div><p class="eyebrow">READ THE SOLAR TERM</p><h2><span id="story-term">芒种</span>，名字里藏着什么？</h2><blockquote class="classic-quote" id="story-classic"></blockquote></div><div><p id="story-meaning"></p><a class="text-link" id="term-read-link" href="terms.html?term=8">认识这个节气 <svg><use href="#i-arrow"/></svg></a></div></section>
-      <section class="wisdom"><div class="wisdom-symbol"><svg><use href="#i-sun"/></svg></div><div><p class="eyebrow">观象授时 · 顺时而作</p><h2>天上的刻度，地上的生活。</h2><p>古人白日以圭表测影、夜晚观北斗斗柄与二十八宿，逐步认识时间与季节。<br class="desktop-break">二十四节气以太阳周年视运动为依据，而一方田里的播种与收获，还要顺应当地的气候、水土与作物。</p><button class="text-link" data-open="astronomy">了解古代天文与观象仪器 <svg><use href="#i-arrow"/></svg></button></div><div class="wisdom-mark" aria-hidden="true">时<br>序</div></section>
+      <section class="term-story"><div><h2><span id="story-term">芒种</span>，名字里藏着什么？</h2><blockquote class="classic-quote" id="story-classic"></blockquote></div><div><p id="story-meaning"></p><a class="text-link" id="term-read-link" href="terms.html?term=8">认识这个节气 <svg><use href="#i-arrow"/></svg></a></div></section>
+      <section class="wisdom"><div class="wisdom-symbol"><svg><use href="#i-sun"/></svg></div><div><h2>古人怎样用天象定农时？</h2><p>古人白日以圭表测影、夜晚观北斗斗柄与二十八宿，逐步认识时间与季节。<br class="desktop-break">二十四节气以太阳周年视运动为依据，而一方田里的播种与收获，还要顺应当地的气候、水土与作物。</p><button class="text-link" data-open="astronomy">了解古代天文与观象仪器 <svg><use href="#i-arrow"/></svg></button></div><div class="wisdom-mark" aria-hidden="true">时<br>序</div></section>
     </main>
-    <footer><span>观天知时 <i>／</i> 中国古代天文学与二十四节气数字互动展示</span><button data-open="sources">内容依据与示意说明 <svg><use href="#i-arrow"/></svg></button><span class="footer-edition">课程作品 · 农田体验原型 02</span></footer>
+    <footer><span>观天知时 <i>／</i> 中国古代天文学与二十四节气数字互动展示</span><button data-open="sources">内容依据与示意说明 <svg><use href="#i-arrow"/></svg></button></footer>
   </div>
   <dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-head"><span class="eyebrow" id="dialog-kicker">田间观察</span><button class="icon-button" id="close-dialog" aria-label="关闭弹窗"><svg><use href="#i-close"/></svg></button></div><h2 id="dialog-title"></h2><div id="dialog-body"></div></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

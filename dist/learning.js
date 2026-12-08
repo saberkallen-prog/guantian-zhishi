@@ -266,7 +266,7 @@
       const a=s.earthLongitude*rad,x=340+185*Math.cos(a),y=270-185*Math.sin(a);
       $('#orbit-earth').setAttribute('transform',`translate(${x} ${y})`);$('#sunlight-line').setAttribute('x2',x);$('#sunlight-line').setAttribute('y2',y);
       $$('.orbit-stop').forEach(item=>{item.classList.toggle('selected',Number(item.dataset.index)===index);item.setAttribute('aria-pressed',String(Number(item.dataset.index)===index));});
-      $('#solar-term').textContent=term.name;$('#solar-date').textContent=term.date;$('#solar-english').textContent=term.english;
+      $('#solar-term').textContent=term.name;$('#solar-date').textContent=term.date;
       $('#solar-longitude').innerHTML=`${s.longitude.toFixed(position%1===0?0:1)}<span>°</span>`;
       $('#degree-fill').style.width=`${s.longitude/360*100}%`;
       $('#solar-declination').textContent=Math.abs(s.declination)<.05?'赤道附近':`${s.declination>0?'北纬':'南纬'} ${Math.abs(s.declination).toFixed(1)}°`;

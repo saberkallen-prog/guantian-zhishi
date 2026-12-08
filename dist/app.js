@@ -28,7 +28,6 @@
   const field = window.FarmField.create($('#field-canvas'));
   const soundscape = window.FarmSoundscape;
 
-  const seasonEnglish = { 春: 'SPRING', 夏: 'SUMMER', 秋: 'AUTUMN', 冬: 'WINTER' };
   timeline.innerHTML = Array.from({ length: 24 }, (_, i) => {
     const term = getTerm(i);
     return `<button class="term-button" data-term="${i}" aria-label="${term.name}，${term.date}" aria-pressed="false"><span class="term-dot"></span><span class="term-text">${term.name}</span></button>`;
@@ -117,14 +116,13 @@
     scene.dataset.scene = term.scene;
     scene.dataset.timeOfDay = timeOfDay;
     $('#term-name').textContent = term.name;
-    $('#term-english').textContent = term.english;
     $('#term-date').textContent = term.date;
     $('#term-longitude').textContent = `${term.longitude}°`;
     $('#term-number').textContent = `${String(index + 1).padStart(2, '0')} / 24`;
     $('#step-indicator').textContent = $('#term-number').textContent;
-    $('#term-season').textContent = `${term.season} · ${seasonEnglish[term.season]}`;
+    $('#term-season').textContent = `${term.season}季`;
     $('#term-description').textContent = region === 'north' ? info.meaning : term.description;
-    $('#term-phenology').textContent = `三候物候：${term.phenology.join(' · ')}`;
+    $('#term-phenology').textContent = `三候：${term.phenology.join(' · ')}`;
     $('#story-term').textContent = term.name;
     $('#story-meaning').textContent = info.meaning;
     $('#story-classic').innerHTML = `“${term.classicQuote}”<cite>—— ${term.classicSource}</cite>`;
@@ -186,7 +184,7 @@
     cancelAnimationFrame(playback);
     playback = null;
     $('#autoplay').setAttribute('aria-pressed', 'false');
-    $('#play-label').textContent = '播放生长';
+    $('#play-label').textContent = '播放四季';
     $('#play-icon use').setAttribute('href', '#i-play');
     $('#play-harvest').textContent = '看一遍收割';
   }
@@ -270,13 +268,13 @@
 
   $('#speed-toggle').addEventListener('click', () => {
     speedIndex = (speedIndex + 1) % speeds.length;
-    $('#speed-toggle').textContent = `${speeds[speedIndex]}×`;
+    $('#speed-toggle').textContent = `速度 ${speeds[speedIndex]}×`;
   });
 
   $('#autoplay').addEventListener('click', () => {
     if (playback) { stopPlayback(); return; }
     $('#autoplay').setAttribute('aria-pressed', 'true');
-    $('#play-label').textContent = '暂停生长';
+    $('#play-label').textContent = '暂停播放';
     $('#play-icon use').setAttribute('href', '#i-pause');
     let last = performance.now();
     const tick = now => {
@@ -309,16 +307,16 @@
 
   $('#soundscape-toggle').addEventListener('click', () => {
     if (!soundscape?.isSupported()) {
-      toast('当前浏览器不支持 Web Audio 环境声景。');
+      toast('当前浏览器无法播放环境音。');
       return;
     }
     const active = soundscape.toggle();
     $('#soundscape-toggle').setAttribute('aria-pressed', String(active));
     if (active) {
       soundscape.update({ weather: getWeatherProfile(position, weatherMode, region), timeOfDay, position });
-      toast('已开启四时自然声景（随晴雨与昼夜变化）。');
+      toast('环境音已开启，会随天气和昼夜变化。');
     } else {
-      toast('已静音四时自然声景。');
+      toast('环境音已关闭。');
     }
   });
 
@@ -458,7 +456,7 @@
         <div class="sun-orbit" style="--angle:${term.longitude - 90}deg">${icon('sun', 'class="sun-symbol"')}<span class="orbit-dot"></span></div>
         <p class="orbit-caption">当前：<strong>${term.name}</strong> · 太阳视黄经 ${term.longitude}° · ${sky.directionLabel}</p>
         <p>${sky.skyNote}</p>
-        <p class="dialog-note">可在农田右上角切换「夜观」查看斗柄随节气旋转，或前往「节气看太阳」观察公转与北纬 35° 正午日影。</p>
+        <p class="dialog-note">可在农田右上角切换到「夜晚」查看斗柄随节气旋转，或前往「节气看太阳」观察公转与北纬 35° 正午日影。</p>
         <a class="dialog-button" href="sun.html?term=${index}">前往「节气看太阳」测影 ↗</a>`;
     } else if (activeTab === 'cosmology') {
       contentHtml = `
@@ -468,7 +466,7 @@
           <div class="tab-card"><h4>浑天说</h4><p>东汉张衡在《灵宪》中系统阐述：“浑天如鸡子，天体圆如弹丸，地如鸡子中黄”。将群星与日月视作附着于天球之上运行，极接近现代天球坐标概念。</p></div>
           <div class="tab-card"><h4>宣夜说</h4><p>“日月众星，自然浮生于虚空之中，其行其止，皆须气焉”。突破固态天壳束缚，提出天体漂浮于气体虚空的见解，展现惊人的宇宙想象力。</p></div>
         </div>
-        <p class="dialog-note">在农田“夜观”模式下，可结合北斗绕北极旋转感受古人仰观天象、以天体方位定岁时的视角。</p>`;
+        <p class="dialog-note">在农田的夜晚模式下，可结合北斗绕北极旋转感受古人仰观天象、以天体方位定岁时的视角。</p>`;
     } else {
       contentHtml = `
         <p>把肉眼观象转化为精确时间刻度，离不开古代天文仪器的持续革新：</p>
@@ -562,8 +560,8 @@
       openDialog(
         '让一年，在手中生长',
         `<div class="guide-step"><b>1</b><p>选江南水田或华北旱田，再拖动节气滑杆。你可以看水稻的一年生长，也可以看冬小麦和夏玉米怎样接茬。</p></div>
-         <div class="guide-step"><b>2</b><p>点击场景右上角的「昼田 / 夜观」切换昼夜：白日看太阳光影与农田生态，夜晚看北斗七星斗柄随节气旋转与四象星官提示。</p></div>
-         <div class="guide-step"><b>3</b><p>可开启「四时自然声景」，点击「节气对比」并排查看两个节气，或从「星空探索」进入当前节气的星图。</p></div>
+         <div class="guide-step"><b>2</b><p>点击场景右上角的「白天 / 夜晚」切换昼夜：白日看太阳光影与农田生态，夜晚看北斗七星斗柄随节气旋转与四象星官提示。</p></div>
+         <div class="guide-step"><b>3</b><p>可开启「环境音」，点击「节气对比」并排查看两个节气，或从「星空探索」进入当前节气的星图。</p></div>
          <p class="dialog-note">收获时段可以点击「看一遍收割」。田间看点会把时间轴带到适合观察的位置。</p>`,
         'EXPERIENCE GUIDE · 体验说明'
       );

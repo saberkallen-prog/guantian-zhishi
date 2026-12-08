@@ -18,8 +18,24 @@ const isSky=()=>$('#solver-mode').value==='skysolver';
 let queryErrors=0,queryGeneration=0;
 const stateNames={queued:'已提交，等待服务器分配任务…',solving:'正在解析恒星排列…',success:'解析成功。',failure:'未能解析这张照片。'};
 async function api(url,options){const r=await fetch(url,options);let data;try{data=await r.json();}catch{throw Error('本地 API 不可用，请重新运行 node preview.cjs 后刷新页面。');}if(!r.ok){const e=Error((data.error||'请求失败')+(data.retryAfter?` 请等待至少${data.retryAfter}秒。`:''));e.status=r.status;e.stage=data.stage;throw e;}return data;}
-function refreshButton(){$('#submit-photo').disabled=loadingCache||!(isLocal()?localReady:isSky()?skyReady:configured)||!prepared||uploading;$('#submit-photo').textContent=isLocal()?'在本机解析':isSky()?'发送到SkySolver解析':'上传并解析';}
-function updateMode(){const local=isLocal(),sky=isSky();$('#consent').required=!local;$('.consent').hidden=local;$('.consent').lastChild.textContent=`我同意将处理后的照片发送给 ${sky?'skysolver.app':'nova.astrometry.net'} 进行解析。`;$('.consent').nextElementSibling.hidden=local;$('.consent').nextElementSibling.textContent=sky?'本次会发送处理后的照片。SkySolver官方声明仅在内存处理、不保存图片和结果。本浏览器会保存最近一次照片与结果，便于返回恢复。':'请求设为不公开，并禁止商业使用和修改；这不表示第三方不保存图片。本浏览器会保存最近一次照片与结果，便于返回恢复。';$('#local-note').hidden=!local;$('#setup').hidden=local||sky;$('#service-status').textContent=local?'本地Python模式，不依赖在线服务。':sky?'SkySolver无需API Key。'+networkLabel:(configured?'Astrometry.net API 已配置。':'尚未配置Astrometry.net API Key。')+networkLabel;refreshButton();}
+function refreshButton(){
+  const local=isLocal(),ready=local?localReady:isSky()?skyReady:configured;
+  $('#submit-photo').disabled=loadingCache||!ready||!prepared||uploading;
+  $('#submit-photo').textContent=uploading?'正在识别…':local?'在本机识别':'开始识别';
+}
+function updateMode(){
+  const local=isLocal(),sky=isSky();
+  const provider=sky?'SkySolver':'Astrometry.net';
+  $('#consent').required=!local;
+  $('.consent').hidden=local;
+  $('.consent').lastChild.textContent=`我同意将处理后的照片发送给 ${provider} 进行识别。`;
+  $('#local-status').hidden=!local;
+  $('#local-note').hidden=!local;
+  $('#setup').hidden=local||sky;
+  $('#network-status').textContent=local?'':networkLabel;
+  $('#service-status').textContent=local?'使用本机解析。':sky?'使用 SkySolver 在线识别，无需密钥。':configured?'使用 Astrometry.net 在线识别。':'Astrometry.net 需要先设置密钥。';
+  refreshButton();
+}
 $('#solver-mode').addEventListener('change',()=>{stop();$('#consent').checked=false;updateMode();scheduleSave();});
 function stop(){queryGeneration++;clearTimeout(timer);timer=null;polling=false;$('#stop-poll').hidden=true;$('#resume-poll').hidden=!current||['tetra3','skysolver'].includes(current.provider)||current.status==='success';}
 function link(parent,label,url){const a=document.createElement('a');a.textContent=label;a.href=url;a.target='_blank';a.rel='noopener noreferrer';parent.append(a);}
