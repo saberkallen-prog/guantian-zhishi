@@ -3,40 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f5ef">
+  <meta name="theme-color" content="#0b2839">
   <title>二十四节气图鉴 · 观天知时</title>
   <link rel="icon" href="assets/favicon.svg">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="learning.css">
   <link rel="stylesheet" href="terms.css">
+  <link rel="stylesheet" href="journey.css">
+  <link rel="stylesheet" href="almanac.css">
+  <script src="journey.js" defer></script>
   <script src="model.js" defer></script>
   <script src="learning.js" defer></script>
 </head>
 <body data-page="terms">
-  <aside class="rail">
-    <a class="seal" href="index.html" aria-label="返回农田"><span>观天</span><span>知时</span></a>
-    <div class="rail-line"></div>
-    <a class="rail-link" href="index.html">农田</a>
-    <a class="rail-link active" href="terms.html" aria-current="page">图鉴</a>
-    <a class="rail-link" id="rail-sky-link" href="sky.html" aria-label="星空探索">星空</a>
-    <a class="rail-link" href="photo.html" aria-label="拍照识星">识星</a>
-  </aside>
+  <header class="journey-header">
+    <a class="site-name" href="index.html" aria-label="观天知时首页">
+      <span class="site-seal" aria-hidden="true">观天<br>知时</span>观天知时
+    </a>
+    <nav aria-label="页面导航">
+      <a data-route="terms" href="terms.html?term=8" aria-current="page">节气图鉴</a>
+      <a data-route="farm" href="farm.html?term=8">节气农田</a>
+      <a data-route="sky" href="sky.html?term=8">星空探索</a>
+      <a data-route="photo" href="photo.html?term=8">拍照识星</a>
+    </nav>
+  </header>
   <div class="page learning-page">
-    <header class="header">
-      <a class="brand" href="index.html"><strong>观天知时</strong></a>
-      <nav aria-label="页面导航">
-        <a href="index.html">节气农田</a>
-        <a class="nav-active" href="terms.html" aria-current="page">节气图鉴</a>
-        <a id="nav-sky-link" href="sky.html">星空探索</a>
-        <a href="photo.html">拍照识星</a>
-      </nav>
-    </header>
-
     <main>
       <section class="intro atlas-intro">
         <div>
           <h1>二十四节气图鉴</h1>
-          <p>从立春到大寒，看看每个节气的天象、物候和农事。</p>
+          <p>古人怎样看日影、辨时节？选一个节气，看看太阳的位置和地上的变化。</p>
         </div>
         <nav class="atlas-jump-links" aria-label="图鉴内导航">
           <a href="#solar">看太阳和影长 ↓</a>
@@ -72,7 +68,7 @@
             <div class="article-section"><div><h3>名字的由来</h3><p id="article-meaning"></p></div></div>
             <div class="article-section"><div><h3>这个时节的自然变化</h3><p id="article-nature"></p></div></div>
             <div class="article-section"><div><h3>生活与农事</h3><p id="article-life"></p></div></div>
-            <a class="article-farm" id="article-farm" href="index.html">去农田看这个节气 ↗</a>
+            <a class="article-farm" id="article-farm" data-route="farm" href="farm.html?term=8"></a>
           </div>
         </article>
         <section class="atlas-phenology" id="atlas-phenology" aria-labelledby="phenology-title">
@@ -127,7 +123,7 @@
           <p>点公转图或拖动节气。图鉴会跟着切换，下方也能比较白昼和正午影长。</p>
         </div>
         <section class="solar-experience">
-        <div class="solar-controls"><div class="solar-control-heading"><strong>拖动时间，观察太阳的刻度</strong><button id="solar-play" aria-pressed="false">▷ 播放一年</button></div><div class="solar-scrub-caption"><span>立春</span><output id="solar-output" for="solar-progress">芒种</output><span>大寒</span></div><input id="solar-progress" class="solar-range" type="range" min="0" max="23" step="0.01" value="8" aria-label="拖动节气观察太阳"><div class="solar-pivots"><button type="button" aria-pressed="false" data-pivot="3">春分 · 0°</button><button type="button" aria-pressed="false" data-pivot="9">夏至 · 90°</button><button type="button" aria-pressed="false" data-pivot="15">秋分 · 180°</button><button type="button" aria-pressed="false" data-pivot="21">冬至 · 270°</button></div></div>
+        <div class="solar-controls"><div class="solar-control-heading"><strong>拖动时间，观察太阳的刻度</strong><button id="solar-play" aria-pressed="false">▷ 播放一年</button></div><div class="solar-scrub-caption"><span>立春</span><output id="solar-output" for="solar-progress">芒种</output><span>大寒</span></div><input id="solar-progress" class="solar-range" type="range" min="0" max="23" step="0.01" value="8" aria-label="拖动节气观察太阳"><div class="solar-pivots"><button type="button" aria-pressed="false" data-pivot="3">春分 · 0°</button><button type="button" aria-pressed="false" data-pivot="8">芒种 · 75°</button><button type="button" aria-pressed="false" data-pivot="9">夏至 · 90°</button><button type="button" aria-pressed="false" data-pivot="15">秋分 · 180°</button><button type="button" aria-pressed="false" data-pivot="21">冬至 · 270°</button></div></div>
         <div class="orbit-panel"><div class="orbit-top"><span>日心公转示意</span><span>可点击节气 · 图形非比例</span></div><svg id="orbit-diagram" viewBox="0 0 680 560" role="group" aria-label="地球在一年中的公转位置与二十四节气示意"><defs><radialGradient id="sun-glow"><stop offset="0" stop-color="#f9e3a4"/><stop offset=".44" stop-color="#e7b25e"/><stop offset="1" stop-color="#d7974300"/></radialGradient><radialGradient id="planet-fill" cx=".3" cy=".3"><stop stop-color="#a7d6bf"/><stop offset=".6" stop-color="#538c82"/><stop offset="1" stop-color="#214e50"/></radialGradient></defs><circle cx="340" cy="270" r="245" class="outer-guide"/><circle cx="340" cy="270" r="185" class="orbit-guide"/><circle cx="340" cy="270" r="139" class="inner-guide"/><g id="orbit-terms"></g><line id="sunlight-line" x1="340" y1="270" x2="155" y2="270"/><circle cx="340" cy="270" r="73" fill="url(#sun-glow)"/><circle cx="340" cy="270" r="25" fill="#edc471" stroke="#f5db9e"/><text x="340" y="318" class="sun-label">太阳</text><g id="orbit-earth"><circle r="24" fill="#9fd2bc14"/><circle r="15" fill="url(#planet-fill)"/><path d="M-6-11 0-8 0-3 7 1 6 8 0 11-3 5-7 2-10-6Z" fill="#c4cf9277" stroke="none"/><text y="39" class="earth-label">地球</text></g><text x="340" y="538" class="orbit-bottom-label">地球绕太阳公转 · 从北黄极方向俯视的简化示意</text></svg><div class="orbit-legend"><span><i class="sun-key"></i>太阳</span><span><i class="earth-key"></i>地球当前位置</span><span><i class="term-key"></i>24个节气刻度</span></div></div>
         <aside class="solar-reading" aria-live="polite"><div class="solar-title"><h3 id="solar-term">芒种</h3><span id="solar-date"></span></div><div class="longitude-reading"><span>从地球看太阳 · 视黄经</span><strong id="solar-longitude">0<span>°</span></strong><div class="degree-meter"><i id="degree-fill"></i></div></div><p id="solar-explanation"></p><div class="declination-reading"><span>太阳直射纬度（近似）</span><strong id="solar-declination"></strong></div><a class="text-link" href="#atlas-term-article">返回本节气介绍 ↑</a><p class="solar-side-note">公转图标注地球的位置；节气依据从地球看太阳的视黄经。两者在此简化模型中方向相差180°。</p></aside>
         </section>
@@ -156,6 +152,10 @@
           <p>节气按太阳视位置划定。各地的物候和农事还受气候、地形和当年天气影响。图鉴日期给出常见公历范围，具体交节时刻随年份变化。</p>
         </div>
       </section>
+      <section class="next-stop">
+        <div><h2 id="field-question"></h2><p id="field-prompt"></p></div>
+        <a id="to-field" href="farm.html?term=8" data-route="farm"></a>
+      </section>
       <section class="source-line" aria-label="资料来源">
         <span>资料依据</span>
         <a href="https://www.hko.gov.hk/sc/gts/time/24solarterms.htm" target="_blank" rel="noopener">香港天文台 · 二十四节气</a>
@@ -166,7 +166,7 @@
         <a href="https://www.ihchina.cn/solar_terms.html" target="_blank" rel="noopener">中国非物质文化遗产网</a>
       </section>
     </main>
-    <footer><span>观天知时 ／ 节气图鉴</span><a href="index.html">回到节气农田 ↗</a></footer>
+    <footer><span>观天知时 ／ 节气图鉴</span><a href="index.html">返回首页 ↑</a></footer>
   </div>
 </body>
 </html>

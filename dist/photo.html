@@ -1,7 +1,21 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>观天知时 · 拍照识星</title><link rel="stylesheet" href="sky.css"><link rel="stylesheet" href="photo.css"><script src="photo-cache.js" defer></script><script src="photo-projection.js" defer></script><script src="photo-chinese-model.js" defer></script><script src="photo-viewer.js" defer></script><script src="photo-chinese.js?v=20261208-svg-visibility" defer></script><script src="photo.js" defer></script></head>
-<body><header class="sky-header"><a class="brand" href="index.html">观天知时</a><nav aria-label="页面导航"><a href="index.html">节气农田</a><a href="terms.html">节气图鉴</a><a href="sky.html">星空探索</a><a class="active" href="photo.html" aria-current="page">拍照识星</a></nav></header>
-<main><h1>拍照识星</h1><p>选一张星点清晰的夜空照片，找出它拍到的恒星和星官。</p>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>观天知时 · 拍照识星</title><link rel="stylesheet" href="sky.css"><link rel="stylesheet" href="photo.css"><link rel="stylesheet" href="journey.css">
+  <script src="journey.js" defer></script>
+  <script src="photo-cache.js" defer></script><script src="photo-projection.js" defer></script><script src="photo-chinese-model.js" defer></script><script src="photo-viewer.js" defer></script><script src="photo-chinese.js?v=20261208-svg-visibility" defer></script><script src="photo.js" defer></script></head>
+<body>
+  <header class="journey-header">
+    <a class="site-name" href="index.html" aria-label="观天知时首页">
+      <span class="site-seal" aria-hidden="true">观天<br>知时</span>观天知时
+    </a>
+    <nav aria-label="页面导航">
+      <a data-route="terms" href="terms.html?term=8">节气图鉴</a>
+      <a data-route="farm" href="farm.html?term=8">节气农田</a>
+      <a data-route="sky" href="sky.html?term=8">星空探索</a>
+      <a data-route="photo" href="photo.html?term=8" aria-current="page">拍照识星</a>
+    </nav>
+  </header>
+
+<main><h1>拍照识星</h1><p>选一张星点清晰的夜空照片。识别后打开中文标注，和星图里的星官连线对照。</p>
 <section class="photo-layout">
   <form id="upload-form">
     <div class="photo-choice">
@@ -49,4 +63,4 @@
 </div>
 <aside id="chinese-panel"><h2>中国星官</h2><button id="match-chinese" type="button" disabled>生成中文标注</button><details class="photo-more"><summary>标注显示选项</summary><div class="annotation-options"><label><input id="chinese-visible" type="checkbox" checked>显示中文标注</label><label><input id="chinese-all" type="checkbox" checked>全部星官连线</label><label><input id="chinese-names" type="checkbox" checked>星官名称</label><label><input id="chinese-star-names" type="checkbox">恒星名称</label><label><input id="chinese-predicted" type="checkbox">补充推算位置（虚线）</label></div></details><div class="actions"><button id="chinese-clear" type="button">清除选择</button><button id="chinese-focus" type="button" disabled>定位所选星官</button></div><p class="annotation-legend">实线：匹配成员连线　虚线：含推算位置<br>圆环：恒星；单星星官也用圆环表示</p><p id="chinese-status" role="status"></p><div id="chinese-selected" aria-live="polite"></div><label for="chinese-search">查找照片中的星官或恒星</label><input id="chinese-search" type="search" placeholder="如：箕、斗宿一"><div id="chinese-list"></div><p class="note">虚线和推算星点是参考位置。</p></aside>
 </section>
-</main><footer><a href="sky.html">返回星空探索</a><a href="https://astrometry.net/doc/net/api.html" target="_blank" rel="noopener noreferrer">Astrometry.net 官方 API 文档</a></footer></body></html>
+</main><footer><a href="sky.html" data-route="sky">回到星图对照 ↗</a><a href="index.html">返回首页</a><a href="https://astrometry.net/doc/net/api.html" target="_blank" rel="noopener noreferrer">Astrometry.net 官方 API 文档</a></footer></body></html>

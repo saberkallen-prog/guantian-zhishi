@@ -1,0 +1,81 @@
+/* Illustrated chapter headings for the almanac and the fields. */
+:root {
+  --paper: #f8f4e9;
+  --ink: #173e3d;
+  --brush: "STXingkai", "STKaiti", "KaiTi", "Kaiti SC", var(--serif);
+  --chapter-shadow: 0 7px 24px #5c482611, 0 1px 4px #5c48260c;
+}
+body { overflow-x: clip; background: linear-gradient(#f3e7cc, transparent 440px), var(--paper); }
+.journey-header {
+  width: 100%;
+  max-width: none;
+  padding: 15px max(4%, calc(50% - 690px));
+  color: #fff6dd;
+  background: linear-gradient(90deg, #08213799, #0b2839aa), url("assets/guantian-landscape.png") center 8% / cover;
+  border-bottom: 2px solid #bc9359;
+}
+.journey-header nav a:hover, .journey-header [aria-current] { color: #ffda91; }
+.journey-header [aria-current]::after { background: #efbf70; inset-inline: 0; }
+.site-seal { transform: rotate(-4deg); background: #b3432d; }
+.intro {
+  position: relative;
+  isolation: isolate;
+  align-items: center;
+  min-height: clamp(132px, 10.8vw, 180px);
+  margin-bottom: 22px;
+  padding-block: 22px;
+}
+.intro::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(50% - 50vw);
+  background: linear-gradient(90deg, #f9eacf 8%, #f9eacfe6 24%, #f9eacf00 54%),
+              url("assets/almanac-banner.webp") center 44% / 100% auto no-repeat #f8eacf;
+  border-bottom: 1px solid #b494645e;
+}
+.intro h1, .atlas-term-header h2, #term-name, #solar-term { font-family: var(--brush); }
+.intro h1 { font-size: clamp(34px, 3.55vw, 56px); letter-spacing: .08em; }
+.intro p { margin: 6px 0 0; font-size: 14px; line-height: 1.75; color: #384b40; }
+.atlas-jump-links { gap: 10px; }
+.atlas-jump-links a, #guide-settings-open {
+  background: #fffaeefa;
+  color: #1b4945;
+  border: 1px solid #b3925c;
+  border-radius: 6px;
+  font-size: 13px;
+  box-shadow: 0 2px 6px #33250820;
+  padding: 10px 15px;
+}
+.atlas-jump-links a:hover, #guide-settings-open:hover { color: #fff7dc; background: #184d4b; }
+.experience, .term-article, .term-guide, .atlas-phenology, .solar-experience {
+  box-shadow: var(--chapter-shadow);
+  border-color: #d8ceba;
+  background: #fffdf6;
+}
+.next-stop h2, .atlas-solar-intro h2, .wisdom h2, .term-story h2 {
+  font-family: "STKaiti", "KaiTi", var(--serif);
+  font-weight: 600;
+}
+@media (max-width: 1050px) {
+  .intro p { max-width: 26em; text-wrap: balance; }
+  .atlas-jump-links { flex-direction: column; }
+}
+@media (max-width: 760px) {
+  .journey-header { padding-block: 11px; }
+  .intro { min-height: auto; margin-bottom: 14px; gap: 10px; padding: 17px 0; }
+  .intro p { font-size: 13px; }
+  .intro::before {
+    background-size: auto, auto 245%;
+    background-position: center, 54% 48%;
+    background-image: linear-gradient(90deg, #faebcf 6%, #faebcfd9 52%, #faebcf22), url("assets/almanac-banner.webp");
+  }
+  .atlas-jump-links a, #guide-settings-open { font-size: 12px; padding: 9px 10px; white-space: nowrap; }
+}
+@media (max-width: 600px) {
+  .atlas-jump-links { flex-direction: row; margin-top: 5px; }
+  .intro p { max-width: 23em; text-wrap: pretty; }
+  .intro:has(#page-title) { position: relative; display: block; }
+  .home-intro-actions { position: absolute; right: 0; top: 17px; }
+  #guide-settings-open { margin-top: 2px; }
+}
