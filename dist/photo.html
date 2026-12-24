@@ -29,7 +29,13 @@
   <aside class="photo-result">
     <h2>识别结果</h2><p id="job-status" role="status" aria-live="polite">选择照片后，识别进度和结果会显示在这里。</p>
     <div class="actions"><button id="stop-poll" hidden>停止查询</button><button id="resume-poll" hidden>继续查询</button><a id="submission-link" hidden target="_blank" rel="noopener noreferrer">查看官方提交记录</a></div>
-    <div id="result" hidden><h3>拍摄方向和视野</h3><dl id="calibration"></dl><h3>视野内的天体</h3><p class="note">目录列出的天体有些在照片里看不见。</p><ul id="objects"></ul><div id="result-links" class="actions"></div><button id="download-result">下载结果 JSON</button></div>
+    <div id="result" hidden>
+      <h3>拍摄方向和视野</h3><dl id="calibration"></dl>
+      <h3 id="objects-title">视野内的天体</h3>
+      <p id="objects-description" class="note"></p><ul id="objects"></ul>
+      <div id="result-links" class="actions"></div><button id="download-result" type="button">下载结果 JSON</button>
+      <p id="result-note" class="note"></p>
+    </div>
   </aside>
 </section>
 <details class="photo-more photo-local">

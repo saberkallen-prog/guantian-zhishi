@@ -48,22 +48,38 @@ function display(job,options={}){current=job;try{if(['tetra3','skysolver'].inclu
   $('#result').hidden=false;const c=job.result.calibration,box=$('#calibration');box.replaceChildren();
   const fields=job.provider==='tetra3'?[['ra','中心赤经','°'],['dec','中心赤纬','°'],['horizontalFov','水平视野','°'],['roll','tetra3旋转角','°']]:[['ra','中心赤经','°'],['dec','中心赤纬','°'],['orientation','图像旋转角','°'],['pixscale','像素尺度','角秒/像素'],['radius','视野半径','°']];
   for(const [key,label,unit]of fields){const row=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=Number.isFinite(c[key])?`${c[key].toFixed(4)} ${unit}`:'未提供';row.append(dt,dd);box.append(row);}
-  $('#objects').replaceChildren();for(const name of job.result.objectsInField){const li=document.createElement('li');li.textContent=String(name);$('#objects').append(li);}if(!job.result.objectsInField.length)$('#objects').textContent='已确定天空方向，但服务没有返回目录目标名称。';
-  if(job.provider==='tetra3'){
-    $('#objects').replaceChildren();const match=job.result.matches;
-    for(const id of match?.catalogIds||[]){const li=document.createElement('li');li.textContent=(match.catalog==='hip_main'?'HIP ':match.catalog+' ')+(Array.isArray(id)?id.join('-'):id);$('#objects').append(li);}
-    const p=document.createElement('p');p.textContent=`匹配星点：${job.result.diagnostics.Matches}；残差：${Number(job.result.diagnostics.RMSE).toFixed(2)}角秒。匹配点坐标与目录编号可下载JSON；本地结果暂不提供WCS文件。`;$('#objects').append(p);
+  const {matches, diagnostics, objectsInField, links, solution}=job.result;
+  const objects=$('#objects'), objectTitle=$('#objects-title'), description=$('#objects-description');
+  const resultNote=$('#result-note'), resultLinks=$('#result-links');
+  const addObject=text=>{const item=document.createElement('li');item.textContent=String(text);objects.append(item);};
+  objects.replaceChildren();
+  resultLinks.replaceChildren();
+  for(const [key,label]of [['annotatedImage','官方标注图'],['wcs','WCS 文件'],['correspondences','匹配对应点'],['annotations','原始目录标注']]){
+    if(links?.[key])link(resultLinks,label,links[key]);
   }
-  $('#objects').previousElementSibling.textContent=job.provider==='tetra3'?'下面列出解算器返回的HIP编号，中文标注与成员列表显示在照片旁。':'这些是服务返回的视野内目录目标，不代表每一个都已在照片中逐星检测确认。';
-  $('#objects').previousElementSibling.previousElementSibling.textContent=job.provider==='tetra3'?'已匹配的恒星':'视野内的目录目标';
-  $('#result > p.note:last-child').textContent=job.provider==='tetra3'?'可在下方匹配本地中文目录，完成后再次下载JSON可保留关联结果。':'已保留WCS与对应点文件入口；Astrometry.net结果的中文关联尚未接入。';
-  $('#result-links').replaceChildren();for(const [key,label]of [['annotatedImage','官方标注图'],['wcs','WCS 文件'],['correspondences','匹配对应点'],['annotations','原始目录标注']])if(job.result.links[key])link($('#result-links'),label,job.result.links[key]);
   if(job.provider==='skysolver'){
-    $('#objects').textContent=`实际匹配${job.result.diagnostics.matches??job.result.matches.stars.length}个星点（Gaia DR3），残差${Number(job.result.diagnostics.rms_px).toFixed(3)}像素。完整匹配点请下载JSON。`;
-    $('#objects').previousElementSibling.textContent='这些是参与解算的Gaia匹配点，中文标注与成员列表显示在下方照片区域。';$('#objects').previousElementSibling.previousElementSibling.textContent='匹配星点';
-    $('#result > p.note:last-child').textContent='已保留坐标模型与匹配点。官方标注采用西方星座；本地中文匹配在下方单独显示，匹配后再次下载JSON可保留关联结果。';
-    if(job.result.solution.fits_header){const b=document.createElement('button');b.textContent='下载FITS WCS头';b.type='button';b.onclick=()=>download(job.result.solution.fits_header,'skysolver-wcs.hdr','text/plain');$('#result-links').append(b);}
+    objectTitle.textContent='匹配星点';
+    description.textContent='中文标注与成员列表显示在下方照片区域。';
+    const count=diagnostics?.matches??matches?.stars?.length??0;
+    const residual=Number.isFinite(diagnostics?.rms_px)?`，残差 ${diagnostics.rms_px.toFixed(3)} 像素`:'';
+    addObject(`实际匹配 ${count} 个星点（Gaia DR3）${residual}。`);
+    resultNote.textContent='下载 JSON 可保留坐标模型、匹配点和已生成的中文关联。';
+    if(solution?.fits_header){const b=document.createElement('button');b.textContent='下载FITS WCS头';b.type='button';b.onclick=()=>download(solution.fits_header,'skysolver-wcs.hdr','text/plain');resultLinks.append(b);}
     $('#annotate-photo').hidden=!!job.imported||!job.id||!photoBound;$('#annotation-state').textContent='可另外请求官方西方星座标注。中文标注在本地生成。';
+  }else if(job.provider==='tetra3'){
+    objectTitle.textContent='已匹配的恒星';
+    description.textContent='中文标注与成员列表显示在下方照片区域。';
+    const prefix=matches?.catalog==='hip_main'?'HIP ':`${matches?.catalog||'目录'} `;
+    for(const id of matches?.catalogIds||[])addObject(prefix+(Array.isArray(id)?id.join('-'):id));
+    const count=diagnostics?.Matches??matches?.catalogIds?.length??0;
+    const residual=Number.isFinite(diagnostics?.RMSE)?`，残差 ${diagnostics.RMSE.toFixed(2)} 角秒`:'';
+    resultNote.textContent=`匹配 ${count} 个星点${residual}。下载 JSON 可保留匹配点、目录编号和已生成的中文关联。`;
+  }else{
+    objectTitle.textContent='视野内的天体';
+    description.textContent='目录列出的天体有些在照片里看不见。';
+    for(const name of objectsInField||[])addObject(name);
+    if(!objects.children.length)addObject('已确定天空方向，但服务没有返回目录目标名称。');
+    resultNote.textContent='可下载解算结果和可用的 WCS 文件。Astrometry.net 的中文关联尚未接入。';
   }
 }
 function download(content,name,type){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
