@@ -316,6 +316,8 @@
   }
 
   function initSolar(initialTerm, onTermChange) {
+    const dial = window.createGuibiao(select, toggleCalendar);
+    let resumeCalendar=false;
     let position = initialTerm;
     let playing = null;
     const milestones = $$('[data-pivot]');
@@ -327,18 +329,18 @@
       stop.innerHTML=`<circle cx="${x}" cy="${y}" r="3"/><text x="${lx}" y="${ly+4}">${getTerm(i).name}</text>`;
       stop.addEventListener('click',()=>select(i));stop.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();select(i);}});$('#orbit-terms').append(stop);
     }
-    function stop(){cancelAnimationFrame(playing);playing=null;$('#solar-play').textContent='▷ 播放一年';$('#solar-play').setAttribute('aria-pressed','false');}
-    function showTerm(value) {
+    function stop(){resumeCalendar=false;cancelAnimationFrame(playing);playing=null;dial.stopYear();$('#solar-play').textContent='▷ 播放一年';$('#solar-play').setAttribute('aria-pressed','false');}
+    function showTerm(value,day) {
       stop();
-      position = Math.max(0, Math.min(23, value));
-      render();
+      position = Math.max(0, Math.min(24, value));
+      render(day);
     }
-    function select(value) {
-      showTerm(value);
-      onTermChange(Math.round(position));
+    function select(value,day) {
+      showTerm(value,day);
+      onTermChange(Math.round(position)%24);
     }
-    function render(){
-      const index=Math.round(position),term=getTerm(index),s=getSolarState(position),rad=Math.PI/180;
+    function render(day){
+      const index=Math.round(position)%24,term=getTerm(index),s=getSolarState(position),rad=Math.PI/180;
       const a=s.earthLongitude*rad,x=340+185*Math.cos(a),y=270-185*Math.sin(a);
       $('#orbit-earth').setAttribute('transform',`translate(${x} ${y})`);$('#sunlight-line').setAttribute('x2',x);$('#sunlight-line').setAttribute('y2',y);
       $$('.orbit-stop').forEach(item=>{item.classList.toggle('selected',Number(item.dataset.index)===index);item.setAttribute('aria-pressed',String(Number(item.dataset.index)===index));});
@@ -347,34 +349,48 @@
       $('#degree-fill').style.width=`${s.longitude/360*100}%`;
       $('#solar-declination').textContent=Math.abs(s.declination)<.05?'赤道附近':`${s.declination>0?'北纬':'南纬'} ${Math.abs(s.declination).toFixed(1)}°`;
       $('#solar-explanation').textContent=({3:'春分，太阳直射赤道附近。以此为黄经0°的起点，沿黄道每前进15°，就迎来下一个节气。',9:'夏至，太阳直射北回归线附近。北半球大多数地区白昼较长，中原地区正午太阳较高。',15:'秋分，太阳再次直射赤道附近。此后北半球白昼继续缩短，逐渐走向冬季。',21:'冬至，太阳直射南回归线附近。北半球大多数地区白昼较短；之后日照渐长，寒冷却不会立即结束。'})[index]||`当前接近${term.name}。从地球看，太阳沿黄道的视位置约为${s.longitude.toFixed(1)}°。太阳直射纬度随之变化，各地的日照和正午日影也会改变。`;
-      $('#solar-progress').value=position;$('#solar-progress').style.setProperty('--progress',`${position/23*100}%`);
-      const label=position%1===0?term.name:`${getTerm(Math.floor(position)).name} → ${getTerm(Math.min(23,Math.ceil(position))).name}`;
+      $('#solar-progress').value=position;$('#solar-progress').style.setProperty('--progress',`${position/24*100}%`);
+      const label=position%1===0?term.name:`${getTerm(Math.floor(position)).name} → ${getTerm(Math.ceil(position)).name}`;
       $('#solar-output').textContent=label;$('#solar-progress').setAttribute('aria-valuetext',label);
       milestones.forEach(button => {
         button.setAttribute('aria-pressed', String(Number(button.dataset.pivot) === index));
       });
-      $('#noon-altitude').textContent=`${s.noonAltitude.toFixed(1)}°`;$('#shadow-length').textContent=`${s.shadowRatio.toFixed(2)} m`;
-      const minutes=Math.round(s.daylight*60);$('#daylight').textContent=`${Math.floor(minutes/60)}时${String(minutes%60).padStart(2,'0')}分`;
-      const shadow=s.shadowRatio*90,sunX=180-80/Math.tan(s.noonAltitude*rad);
-      $('#ground-shadow').setAttribute('width',shadow);$('#noon-sun').setAttribute('transform',`translate(${sunX} 30)`);
-      for(const [name,value] of Object.entries({x1:sunX,y1:30,x2:180+shadow,y2:200}))$('#sun-ray').setAttribute(name,value);
-      $('#shadow-term-label').textContent=`${term.name} · 北纬35° · 正午比较`;
-      $('#orbit-diagram').dataset.longitude=s.longitude.toFixed(2);$('#shadow-diagram').dataset.shadow=s.shadowRatio.toFixed(3);
+      $('#orbit-diagram').dataset.longitude=s.longitude.toFixed(2);
+      dial.update(s,position,label,playing!==null,day);
     }
     $('#solar-progress').addEventListener('input',()=>select(Number($('#solar-progress').value)));
-    $('#solar-progress').addEventListener('keydown',event=>{const delta={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1};if(event.key in delta||event.key==='Home'||event.key==='End'){event.preventDefault();select(event.key==='Home'?0:event.key==='End'?23:Math.round(position)+delta[event.key]);}});
+    $('#solar-progress').addEventListener('keydown',event=>{const delta={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1};if(event.key in delta||event.key==='Home'||event.key==='End'){event.preventDefault();select(event.key==='Home'?0:event.key==='End'?24:Math.round(position)+delta[event.key]);}});
     milestones.forEach(button => button.addEventListener('click', () => select(Number(button.dataset.pivot))));
+    function toggleCalendar(current){
+      if(playing!==null){stop();resumeCalendar=true;return}
+      const first=resumeCalendar&&current<365?current:1;
+      resumeCalendar=false;
+      $('#solar-play').textContent='Ⅱ 暂停';
+      $('#solar-play').setAttribute('aria-pressed','true');
+      const start=performance.now();
+      let previous=0;
+      function tick(now){
+        const day=Math.min(365,first+Math.floor((now-start)/65));
+        if(previous!==day){
+          previous=day;position=dial.positionFor(day);render(day);
+          onTermChange(Math.round(position)%24);
+        }
+        if(day===365)stop();else playing=requestAnimationFrame(tick);
+      }
+      playing=requestAnimationFrame(tick);
+    }
     $('#solar-play').addEventListener('click', () => {
       if (playing !== null) { stop(); return; }
+      resumeCalendar=false;
       $('#solar-play').textContent = 'Ⅱ 暂停';
       $('#solar-play').setAttribute('aria-pressed', 'true');
       let last = performance.now();
       const tick = now => {
         position += Math.min(now - last, 100) / 1000 * .7;
         last = now;
-        if (position > 23) position = 0;
+        if (position >= 24) position -= 24;
         render();
-        onTermChange(Math.round(position));
+        onTermChange(Math.round(position)%24);
         playing = requestAnimationFrame(tick);
       };
       playing = requestAnimationFrame(tick);
