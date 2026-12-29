@@ -1,5 +1,6 @@
 node_modules/
 *.tar.gz
+/dist/source/**/*.zip
 *.log
 .build-tools/
 .env

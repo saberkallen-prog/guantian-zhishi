@@ -27,6 +27,7 @@
   const scrubber = $('#season-progress');
   const field = window.FarmField.create($('#field-canvas'));
   const soundscape = window.FarmSoundscape;
+  const guibiao = window.createGuibiao(setPosition, stopPlayback);
 
   timeline.innerHTML = Array.from({ length: 24 }, (_, i) => {
     const term = getTerm(i);
@@ -166,8 +167,11 @@
     soundscape?.update({ weather: getWeatherProfile(position, weatherMode, region), timeOfDay, position });
   }
 
-  function setPosition(value) {
-    position = Math.max(0, Math.min(23, value));
+  function setPosition(value, day) {
+    // The field slider ends at 大寒. Keep the exact date on the instrument until 立春.
+    const fieldPosition = day !== undefined && value > 23 ? Math.round(value) % 24 : value;
+    position = Math.max(0, Math.min(23, fieldPosition));
+    guibiao.update(day === undefined ? position : value, day);
     const nearest = Math.round(position);
     if (nearest !== index) {
       index = nearest;
@@ -178,6 +182,7 @@
   }
 
   function stopPlayback() {
+    guibiao.stopYear();
     cancelAnimationFrame(playback);
     playback = null;
     $('#autoplay').setAttribute('aria-pressed', 'false');
@@ -226,9 +231,7 @@
 
   function selectTerm(nextIndex) {
     stopPlayback();
-    index = getTerm(nextIndex).index;
-    position = index;
-    render();
+    setPosition(getTerm(nextIndex).index);
   }
 
   function switchRegion(nextRegion) {
@@ -308,6 +311,7 @@
 
   $('#autoplay').addEventListener('click', () => {
     if (playback) { stopPlayback(); return; }
+    guibiao.stopYear();
     $('#autoplay').setAttribute('aria-pressed', 'true');
     $('#play-label').textContent = '暂停播放';
     $('#play-icon use').setAttribute('href', '#i-pause');
@@ -489,8 +493,8 @@
         <div class="sun-orbit" style="--angle:${term.longitude - 90}deg">${icon('sun', 'class="sun-symbol"')}<span class="orbit-dot"></span></div>
         <p class="orbit-caption">当前：<strong>${term.name}</strong> · 太阳视黄经 ${term.longitude}° · ${sky.directionLabel}</p>
         <p>${sky.skyNote}</p>
-        <p class="dialog-note">可在农田右上角切换到「夜晚」查看斗柄随节气旋转，也可以在节气图鉴里观察公转与北纬 35° 正午日影。</p>
-        <a class="dialog-button" href="terms.html?term=${index}#solar">到图鉴观察太阳和影长 ↗</a>`;
+        <p class="dialog-note">切换到「夜晚」看斗柄随节气旋转，或在农田下方用圭表测量正午影长。</p>
+        <a class="dialog-button" href="terms.html?term=${index}#solar">到图鉴观察地球公转 ↗</a>`;
     } else if (activeTab === 'cosmology') {
       contentHtml = `
         <p>中国古代先贤对天地结构形成了各具特色的探索，其中最具代表性的为<strong>盖天说、浑天说与宣夜说</strong>，为天球坐标、历法推算与星图绘制奠定了思想基础。</p>
@@ -623,4 +627,5 @@
 
   renderFarmControls();
   render(false);
+  guibiao.update(position);
 })();

@@ -9,7 +9,7 @@
 1. `node tools/match-chinese-stars.cjs` 在真实本地 WASM 与星表中解析所有相关 HIP 标识，生成 `engine-matches.json`。不依赖在线查询，也不按名称相似度猜配。
 2. `python tools/build-chinese-catalogue.py` 生成 `dist/data` 下的 JSON、浏览器 JS、UTF-8 BOM CSV、缺项报告及运行时星官图层。
 3. `node --test tests/asterisms.test.cjs` 与 `node tests/engine-smoke.cjs` 校验资料关系和原生对象接口。
-4. 本地4173端口空闲时，`node tests/sky-http-smoke.cjs` 检查页面、数据、WASM与下载包的HTTP加载，测试结束自动退出自身服务。
+4. 运行 `node tests/sky-http-smoke.cjs`，通过临时端口检查页面、数据、WASM 和引擎源码包的 HTTP 加载。测试结束后自动关闭服务。
 
 `tools/patches/chinese-asterisms-engine.patch` 保留本次相对项目原引擎源码包的修改；完整已修改源码及构建说明在 `dist/vendor/stellarium/engine-source.zip`，无需依赖被Git忽略的本地工具链目录来保存修改。
 

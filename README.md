@@ -4,7 +4,7 @@
 
 Windows 安装 Node.js 22 或更新版本后，双击 `启动观天知时.cmd` 进入[首页](http://127.0.0.1:4191/index.html)。也可以在此目录运行 `node preview.cjs`。
 
-- [圭表](http://127.0.0.1:4191/terms.html?term=21#guibiao)和[日晷](http://127.0.0.1:4191/terms.html?term=3#sundial)在节气图鉴的“节气看太阳”下方，也可双击对应的演示脚本。
+- [圭表](http://127.0.0.1:4191/farm.html?term=21#guibiao)在节气农田的时间轴下方，[日晷](http://127.0.0.1:4191/terms.html?term=3#sundial)在节气图鉴的“节气看太阳”下方，也可双击对应的演示脚本。
 - 在[星空探索](http://127.0.0.1:4191/sky.html)中搜索“土星”“月球”或“天玑”，选中后点击“查看三维模型”。
 - 分享包不含私人密钥。需要 AI 问答时，在节气农田的“AI 共用设置”中配置。
 
@@ -42,11 +42,11 @@ SkySolver 或 tetra3 解算成功后可匹配中文星名与星官，并在照�
 - 收录318个中国星官及3,034个天体条目，提供中文名／现代名称／HIP搜索、成员列表、全部星官总开关、选中恒星关联高亮和单星圆环。300个星官成员完整匹配、12个部分匹配、6个原资料缺图形；2,954个天体匹配本地星表，缺项保留说明。另支持时间播放、三城市切换、大气／地景／网格开关及本地手记。
 - 固定 UTC+8 显示，季节按钮选择2026年节气附近示例日期的21:00，不代表精确交节瞬间；原太阳页仍使用北纬35°教学模型。
 - `sky-model.js` 管理观测数据，`sky.js` 负责引擎适配和页面交互，`asterism-model.js` 管理星官关联。固定来源、可重建数据管线、统计口径和后续扩展方式见 `data-sources/chinese/README.md`。文化故事暂未扩展。
-- `sky-sources.html` 提供来源、许可与源码下载。新接入代码按 AGPL-3.0 提供，上游依赖和素材保留各自许可。
+- `sky-sources.html` 提供资料来源、许可、引擎源码下载和[项目源码](https://github.com/saberkallen-prog/guantian-zhishi)链接。新接入代码按 AGPL-3.0 提供，上游依赖和素材保留各自许可。
 - 校验：`node --test tests/model.test.cjs tests/learning.test.cjs tests/sky.test.cjs tests/asterisms.test.cjs`；`node tests/engine-smoke.cjs` 验证实际 WASM 初始化、坐标转换、312个星官对象及独立于恒星选择的高亮，不包含画面渲染测试。
 - 验证限制：当前浏览器自动化连接不可用，桌面/手机实际渲染、触摸和视觉布局仍需在浏览器检查。不得将核心测试通过视为视觉验收通过。
 
-引擎构建使用 Emscripten 1.39.17（与上游 Dockerfile 一致），工具仅安装于被 Git 忽略的 `.build-tools/`。对应源码包包含 Windows 构建适配、高分屏画布尺寸修复、触屏坐标修复，以及具名恒星 HIP 编号补全。完整步骤见源码包中的 `BUILDING-GUANTIAN.txt`。新修改后运行 `python tools/package-sky-source.py` 更新下载包。
+引擎构建使用 Emscripten 1.39.17（与上游 Dockerfile 一致），工具仅安装于被 Git 忽略的 `.build-tools/`。对应源码包包含 Windows 构建适配、高分屏画布尺寸修复、触屏坐标修复，以及具名恒星 HIP 编号补全。完整步骤见源码包中的 `BUILDING-GUANTIAN.txt`。如需本地项目源码包，可运行 `python tools/package-sky-source.py`。生成的 `dist/source/guantian-source.zip` 仅供本地使用，不提交到 Git。
 
 二维互动农田原型采用原生 HTML / CSS / JavaScript；新增星空页使用本地 Stellarium Web Engine。
 

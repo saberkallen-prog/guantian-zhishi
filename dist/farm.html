@@ -13,11 +13,13 @@
   <link rel="stylesheet" href="guide-settings.css">
   <link rel="stylesheet" href="journey.css">
   <link rel="stylesheet" href="almanac.css">
+  <link rel="stylesheet" href="guibiao.css">
   <script src="journey.js" defer></script>
   <script src="model.js" defer></script>
   <script src="weather.js" defer></script>
   <script src="field.js" defer></script>
   <script src="soundscape.js" defer></script>
+  <script src="guibiao.js" defer></script>
   <script src="app.js" defer></script>
   <script src="guide-settings.js" defer></script>
 </head>
@@ -57,7 +59,8 @@
           <h1 id="page-title">节气农田</h1>
           <p>同一个节气，两地在忙什么？切换江南和华北，拖动时间看庄稼生长。</p>
         </div>
-        <div class="home-intro-actions">
+        <div class="home-intro-actions atlas-jump-links">
+          <a href="#guibiao">用圭表测影长 ↓</a>
           <button id="guide-settings-open" type="button" hidden aria-haspopup="dialog">AI 共用设置</button>
         </div>
       </section>
@@ -137,6 +140,25 @@
           <div class="timeline-bottom"><div class="seasons" aria-label="快速选择季节"><button data-season="0"><span class="season-dot spring-dot"></span>春</button><button data-season="8" class="selected"><span class="season-dot summer-dot"></span>夏</button><button data-season="16"><span class="season-dot autumn-dot"></span>秋</button><button data-season="21"><span class="season-dot winter-dot"></span>冬</button></div><div class="step-controls"><button id="previous" class="icon-button" aria-label="上一个节气"><svg class="reverse"><use href="#i-arrow"/></svg></button><span id="step-indicator">09 / 24</span><button id="next" class="icon-button" aria-label="下一个节气"><svg><use href="#i-arrow"/></svg></button></div></div>
           <div class="field-moments"><strong>田间看点</strong><div id="field-moments"></div></div>
           <p class="farm-scope">以江南单季稻作、华北部分地区的麦玉轮作为例。农时随地区、品种和天气变化，雨雪是情景演示。</p>
+        </div>
+      </section>
+      <section class="shadow-section" id="guibiao" aria-labelledby="guibiao-title">
+        <div class="shadow-copy">
+          <div class="gb-kicker">圭 表 看 节 气　 /　 北纬 35°</div>
+          <h2 id="guibiao-title">正午的影子有多长？</h2>
+          <p>铜表立在南端，横梁中心距圭面 1 米。正午时沿铜圭向北读出横梁的影子，比较不同节气的影长。</p>
+          <div class="gb-terms"><button data-season="3">春分</button><button data-season="9">夏至</button><button data-season="15">秋分</button><button data-season="21">冬至</button></div>
+          <div class="shadow-stats"><div><span>太阳高度</span><strong id="noon-altitude"></strong></div><div><span id="gb-kind">正午影长</span><strong id="shadow-length"></strong></div><div><span>白昼约</span><strong id="daylight"></strong></div></div>
+          <div class="gb-time"><label for="gb-date">2026 年</label><output id="gb-day" for="gb-date"></output><span>当地正午</span></div>
+          <input id="gb-date" aria-label="2026 年观测日期" type="range" min="1" max="365" step="1" value="1">
+          <div class="gb-scale"><span>1月1日</span><span>4月</span><span>7月</span><span>10月</span><span>12月31日</span></div>
+          <div class="gb-actions"><button id="gb-prev">前一天</button><button id="gb-year" aria-pressed="false">▷ 播放全年</button><button id="gb-next">后一天</button></div>
+          <p class="gb-note" id="gb-note">每天在当地正午读尺，红点离表越远，影子越长。节气之间按日期近似推算。</p><a href="terms.html?term=8#sundial" data-route="terms" data-anchor="#sundial">回图鉴用日晷读时刻 →</a>
+        </div>
+        <div class="gb-stage">
+          <canvas id="shadow-diagram" aria-label="三维圭表，拖动旋转视角，方向键微调" tabindex="0"></canvas>
+          <div id="gb-pin" hidden><b></b></div><div class="gb-top"><strong id="shadow-term-label"></strong><button id="gb-full">⛶ 全屏演示</button></div>
+          <div class="gb-bottom"><span>拖动旋转</span><button id="gb-out" aria-label="缩小">−</button><button id="gb-in" aria-label="放大">＋</button><button id="gb-ray" aria-pressed="true">光线</button><button id="gb-side">侧视</button><button id="gb-above">俯视</button><button id="gb-home">复位</button></div>
         </div>
       </section>
       <section class="term-story"><div><h2><span id="story-term">芒种</span>，名字里藏着什么？</h2><blockquote class="classic-quote" id="story-classic"></blockquote></div><div><p id="story-meaning"></p><a class="text-link" data-route="terms" id="term-read-link" href="terms.html?term=8">认识这个节气 <svg><use href="#i-arrow"/></svg></a></div></section>

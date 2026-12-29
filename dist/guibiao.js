@@ -1,4 +1,5 @@
-window.createGuibiao = function(select, toggleCalendar) {
+window.createGuibiao = function(setPosition, stopPlayback) {
+  const {getTerm, getSolarState} = window.FarmModel;
   const $ = id => document.getElementById(id);
   const panel=$('guibiao'), canvas=$('shadow-diagram'), ctx=canvas.getContext('2d');
   const slider=$('gb-date'), year=$('gb-year'), ray=$('gb-ray');
@@ -156,10 +157,45 @@ window.createGuibiao = function(select, toggleCalendar) {
     if(i===0&&f<10.5/15)i=24;
     return Math.min(365,Math.max(1,Math.round(anchors[i]+f*(anchors[i+1]-anchors[i]))));
   }
-  function chooseDay(day){select(positionFor(day),day)}
-  function stopAnnual(){year.textContent='▷ 播放全年';year.setAttribute('aria-pressed','false')}
-  function update(s,pos,label,annual,day=dayFor(pos)){
-    solar=s;
+  let playing = null, paused = false;
+  function stopAnnual(){
+    cancelAnimationFrame(playing);
+    playing = null;
+    paused = false;
+    year.textContent='▷ 播放全年';
+    year.setAttribute('aria-pressed','false');
+  }
+  function toggleCalendar(){
+    if(playing !== null){
+      stopAnnual();
+      paused = true;
+      return;
+    }
+    const first = paused && +slider.value < 365 ? +slider.value : 1;
+    stopPlayback();
+    year.textContent='Ⅱ 暂停播放';
+    year.setAttribute('aria-pressed','true');
+    const start=performance.now();
+    let previous=0;
+    function tick(now){
+      const day=Math.min(365,first+Math.floor((now-start)/65));
+      if(day!==previous){
+        previous=day;
+        setPosition(positionFor(day),day);
+      }
+      if(day===365)stopAnnual();
+      else playing=requestAnimationFrame(tick);
+    }
+    playing=requestAnimationFrame(tick);
+  }
+  function chooseDay(day){
+    stopPlayback();
+    setPosition(positionFor(day),day);
+  }
+  function update(pos,day=dayFor(pos)){
+    solar=getSolarState(pos);
+    const from=getTerm(Math.floor(pos)),to=getTerm(Math.ceil(pos));
+    const label=from.index===to.index?from.name:from.name+' → '+to.name;
     const dt=new Date(Date.UTC(2026,0,day));
     const date=(dt.getUTCMonth()+1)+'月'+dt.getUTCDate()+'日';
     slider.value=day;
@@ -168,16 +204,14 @@ window.createGuibiao = function(select, toggleCalendar) {
     $('shadow-term-label').textContent=label+' · 正午';
     $('gb-prev').disabled=day===1;
     $('gb-next').disabled=day===365;
-    $('daylight').textContent=clock(Math.round(s.daylight*60));
+    $('daylight').textContent=clock(Math.round(solar.daylight*60));
     panel.querySelectorAll('[data-season]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.season)===pos%24));
-    if(annual){year.textContent='Ⅱ 暂停播放';year.setAttribute('aria-pressed','true')}
     draw();
   }
-  panel.querySelectorAll('[data-season]').forEach(b=>b.onclick=()=>select(+b.dataset.season));
   slider.oninput=()=>chooseDay(+slider.value);
   $('gb-prev').onclick=()=>chooseDay(+slider.value-1);
   $('gb-next').onclick=()=>chooseDay(+slider.value+1);
-  year.onclick=()=>toggleCalendar(+slider.value);
+  year.onclick=toggleCalendar;
   ray.onclick=()=>{light=!light;ray.setAttribute('aria-pressed',light);draw()};
   function view(a,b){yaw=a;pitch=Math.max(.14,Math.min(PI/2,b));draw()}
   $('gb-side').onclick=()=>{zoom=1;view(0,.14)};
@@ -194,5 +228,5 @@ window.createGuibiao = function(select, toggleCalendar) {
   document.addEventListener('fullscreenchange',()=>$('gb-full').textContent=document.fullscreenElement?'退出全屏':'⛶ 全屏演示');
   new ResizeObserver(draw).observe(canvas);
   if(location.hash==='#guibiao')window.addEventListener('load',()=>panel.scrollIntoView({block:'center',behavior:'instant'}));
-  return {update,positionFor,stopYear:stopAnnual};
+  return {update,stopYear:stopAnnual};
 };

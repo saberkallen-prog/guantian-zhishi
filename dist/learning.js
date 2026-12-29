@@ -6,6 +6,10 @@
   const requested=query===null?NaN:Number(query);
   const valid=Number.isFinite(requested)&&requested>=0&&requested<=23;
   if (document.body.dataset.page === 'terms') {
+    if (location.hash === '#guibiao') {
+      location.replace('farm.html' + location.search + '#guibiao');
+      return;
+    }
     let selected = valid ? Math.round(requested) : 8;
     let filter = 'all';
     const catalog = $('#term-catalog');
@@ -316,8 +320,6 @@
   }
 
   function initSolar(initialTerm, onTermChange) {
-    const dial = window.createGuibiao(select, toggleCalendar);
-    let resumeCalendar=false;
     let position = initialTerm;
     let playing = null;
     const milestones = $$('[data-pivot]');
@@ -329,17 +331,17 @@
       stop.innerHTML=`<circle cx="${x}" cy="${y}" r="3"/><text x="${lx}" y="${ly+4}">${getTerm(i).name}</text>`;
       stop.addEventListener('click',()=>select(i));stop.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();select(i);}});$('#orbit-terms').append(stop);
     }
-    function stop(){resumeCalendar=false;cancelAnimationFrame(playing);playing=null;dial.stopYear();$('#solar-play').textContent='▷ 播放一年';$('#solar-play').setAttribute('aria-pressed','false');}
-    function showTerm(value,day) {
+    function stop(){cancelAnimationFrame(playing);playing=null;$('#solar-play').textContent='▷ 播放一年';$('#solar-play').setAttribute('aria-pressed','false');}
+    function showTerm(value) {
       stop();
       position = Math.max(0, Math.min(24, value));
-      render(day);
+      render();
     }
-    function select(value,day) {
-      showTerm(value,day);
+    function select(value) {
+      showTerm(value);
       onTermChange(Math.round(position)%24);
     }
-    function render(day){
+    function render(){
       const index=Math.round(position)%24,term=getTerm(index),s=getSolarState(position),rad=Math.PI/180;
       const a=s.earthLongitude*rad,x=340+185*Math.cos(a),y=270-185*Math.sin(a);
       $('#orbit-earth').setAttribute('transform',`translate(${x} ${y})`);$('#sunlight-line').setAttribute('x2',x);$('#sunlight-line').setAttribute('y2',y);
@@ -356,32 +358,12 @@
         button.setAttribute('aria-pressed', String(Number(button.dataset.pivot) === index));
       });
       $('#orbit-diagram').dataset.longitude=s.longitude.toFixed(2);
-      dial.update(s,position,label,playing!==null,day);
     }
     $('#solar-progress').addEventListener('input',()=>select(Number($('#solar-progress').value)));
     $('#solar-progress').addEventListener('keydown',event=>{const delta={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1};if(event.key in delta||event.key==='Home'||event.key==='End'){event.preventDefault();select(event.key==='Home'?0:event.key==='End'?24:Math.round(position)+delta[event.key]);}});
     milestones.forEach(button => button.addEventListener('click', () => select(Number(button.dataset.pivot))));
-    function toggleCalendar(current){
-      if(playing!==null){stop();resumeCalendar=true;return}
-      const first=resumeCalendar&&current<365?current:1;
-      resumeCalendar=false;
-      $('#solar-play').textContent='Ⅱ 暂停';
-      $('#solar-play').setAttribute('aria-pressed','true');
-      const start=performance.now();
-      let previous=0;
-      function tick(now){
-        const day=Math.min(365,first+Math.floor((now-start)/65));
-        if(previous!==day){
-          previous=day;position=dial.positionFor(day);render(day);
-          onTermChange(Math.round(position)%24);
-        }
-        if(day===365)stop();else playing=requestAnimationFrame(tick);
-      }
-      playing=requestAnimationFrame(tick);
-    }
     $('#solar-play').addEventListener('click', () => {
       if (playing !== null) { stop(); return; }
-      resumeCalendar=false;
       $('#solar-play').textContent = 'Ⅱ 暂停';
       $('#solar-play').setAttribute('aria-pressed', 'true');
       let last = performance.now();

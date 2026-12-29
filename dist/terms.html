@@ -15,7 +15,6 @@
   <script src="model.js" defer></script>
   <link rel="stylesheet" href="guibiao.css">
   <script type="module" src="sundial.js"></script>
-  <script src="guibiao.js" defer></script>
   <script src="learning.js" defer></script>
 </head>
 <body data-page="terms">
@@ -38,7 +37,7 @@
           <p>古人怎样看日影、辨时节？选一个节气，看看太阳的位置和地上的变化。</p>
         </div>
         <nav class="atlas-jump-links" aria-label="图鉴内导航">
-          <a href="#solar">看太阳和影长 ↓</a>
+          <a href="#solar">看太阳和日晷 ↓</a>
           <a href="#atlas-guide">节气问答与测验 ↓</a>
         </nav>
       </section>
@@ -123,7 +122,7 @@
       <section class="atlas-solar" id="solar" aria-labelledby="solar-title">
         <div class="atlas-solar-intro">
           <h2 id="solar-title">节气看太阳</h2>
-          <p>点公转图或拖动节气。图鉴会跟着切换，下方也能比较白昼和正午影长。</p>
+          <p>点击公转图上的节气，观察太阳直射纬度的变化。再用下方的日晷读时刻。</p>
         </div>
         <section class="solar-experience">
         <div class="solar-controls"><div class="solar-control-heading"><strong>拖动时间，观察太阳的刻度</strong><button id="solar-play" aria-pressed="false">▷ 播放一年</button></div><div class="solar-scrub-caption"><span>立春</span><output id="solar-output" for="solar-progress">芒种</output><span>次年立春</span></div><input id="solar-progress" class="solar-range" type="range" min="0" max="24" step="0.01" value="8" aria-label="拖动节气观察太阳"><div class="solar-pivots"><button type="button" aria-pressed="false" data-pivot="3">春分 · 0°</button><button type="button" aria-pressed="false" data-pivot="8">芒种 · 75°</button><button type="button" aria-pressed="false" data-pivot="9">夏至 · 90°</button><button type="button" aria-pressed="false" data-pivot="15">秋分 · 180°</button><button type="button" aria-pressed="false" data-pivot="21">冬至 · 270°</button></div></div>
@@ -146,26 +145,6 @@
             </div>
           </dl>
         </section>
-        <section class="shadow-section" id="guibiao">
-  <div class="shadow-copy">
-    <div class="gb-kicker">圭 表 看 节 气　 /　 北纬 35°</div>
-    <h3>正午的影子有多长？</h3>
-    <p>铜表立在南端，横梁中心距圭面 1 米。正午时沿铜圭向北读出横梁的影子，比较不同节气的影长。</p>
-    <div class="gb-terms"><button data-season="3">春分</button><button data-season="9">夏至</button><button data-season="15">秋分</button><button data-season="21">冬至</button></div>
-    <div class="shadow-stats"><div><span>太阳高度</span><strong id="noon-altitude"></strong></div><div><span id="gb-kind">正午影长</span><strong id="shadow-length"></strong></div><div><span>白昼约</span><strong id="daylight"></strong></div></div>
-    <div class="gb-time"><label for="gb-date">2026 年</label><output id="gb-day" for="gb-date"></output><span>当地正午</span></div>
-    <input id="gb-date" aria-label="2026 年观测日期" type="range" min="1" max="365" step="1" value="1">
-    <div class="gb-scale"><span>1月1日</span><span>4月</span><span>7月</span><span>10月</span><span>12月31日</span></div>
-    <div class="gb-actions"><button id="gb-prev">前一天</button><button id="gb-year" aria-pressed="false">▷ 播放全年</button><button id="gb-next">后一天</button></div>
-    <p class="gb-note" id="gb-note">每天在当地正午读尺，红点离表越远，影子越长。节气之间按日期近似推算。</p><a href="#sundial">↓ 用 3D 日晷看时辰</a>
-  </div>
-  <div class="gb-stage">
-    <canvas id="shadow-diagram" aria-label="三维圭表，拖动旋转视角，方向键微调" tabindex="0"></canvas>
-    <div id="gb-pin" hidden><b></b></div><div class="gb-top"><strong id="shadow-term-label"></strong><button id="gb-full">⛶ 全屏演示</button></div>
-    <div class="gb-bottom"><span>拖动旋转</span><button id="gb-out" aria-label="缩小">−</button><button id="gb-in" aria-label="放大">＋</button><button id="gb-ray" aria-pressed="true">光线</button><button id="gb-side">侧视</button><button id="gb-above">俯视</button><button id="gb-home">复位</button></div>
-  </div>
-</section>
-
         <section class="shadow-section" id="sundial">
   <div class="shadow-copy">
     <div class="gb-kicker">日 晷 看 时 间　 /　 北纬 35°</div>
@@ -178,7 +157,7 @@
     <div class="gb-scale"><span>07:00</span><span>12:00</span><span>17:00</span></div>
     <div class="gb-actions"><button id="sd-play">▷ 播放一天</button><button id="sd-top">正对盘面</button></div>
     <p class="gb-note">以春分为例。红点标出针影的方向，关掉「辅助」可自己读盘。真太阳时与手表时间可能不同。</p>
-    <a href="#guibiao">↑ 回到圭表看节气</a>
+    <a href="farm.html?term=8#guibiao" data-route="farm" data-anchor="#guibiao">去农田用圭表测影长 →</a>
   </div>
   <div class="gb-stage">
     <canvas id="sd-view" tabindex="0" aria-label="三维水平日晷，拖动或用方向键旋转"></canvas>
