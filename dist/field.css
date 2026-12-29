@@ -319,7 +319,6 @@ dialog.plant-dialog {
 .plant-photo { min-width: 0; margin: 0; }
 .plant-image { position: relative; }
 .plant-empty { position: absolute; inset: auto auto 12px 12px; padding: 6px 11px; border-radius: 6px; color: #fffdf3; background: #254235; font-size: .84rem; }
-.plant-photo figcaption { margin-top: 6px; color: #526752; font-size: .73rem; text-align: end; }
 #plant-canvas {
   display: block;
   width: 100%;

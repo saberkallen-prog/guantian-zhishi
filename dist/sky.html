@@ -1,8 +1,10 @@
 <!doctype html>
 <html lang="zh-CN">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b141c"><title>观天知时 · 星空探索</title><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="sky.css"><link rel="stylesheet" href="sky-catalogue.css"><link rel="stylesheet" href="sky-guide.css"><link rel="stylesheet" href="journey.css">
+  <link rel="stylesheet" href="almanac.css">
   <script src="journey.js" defer></script>
-  <script src="model.js" defer></script><script src="sky-model.js" defer></script><script src="vendor/stellarium/stellarium-web-engine.js" defer></script><script src="data/chinese-asterisms.js" defer></script><script src="asterism-model.js" defer></script><script src="sky-guide.js" defer></script><script src="sky.js" defer></script></head>
+  <link rel="stylesheet" href="planet-viewer.css">
+  <script src="model.js" defer></script><script src="sky-model.js" defer></script><script src="vendor/stellarium/stellarium-web-engine.js" defer></script><script src="data/chinese-asterisms.js" defer></script><script src="asterism-model.js" defer></script><script src="sky-guide.js" defer></script><script src="sky-planets.js" defer></script><script src="sky-stars.js" defer></script><script src="planet-viewer.js" defer></script><script src="sky.js" defer></script></head>
 <body>
   <header class="journey-header">
     <a class="site-name" href="index.html" aria-label="观天知时首页">
@@ -18,7 +20,12 @@
   </header>
 
 <main>
-  <div class="heading"><h1>星空探索</h1><p>同一片夜空，换个季节，北斗的斗柄还指向原来的方向吗？</p></div>
+  <div class="heading intro">
+    <div>
+      <h1>星空探索</h1>
+      <p>同一片夜空，换个季节，<span>北斗的斗柄还指向原来的方向吗？</span></p>
+    </div>
+  </div>
   <section class="dipper-view" aria-label="四季北斗">
     <button id="compare-dipper" disabled>对比四季北斗</button>
     <div class="seasons" aria-label="四季夜空">
@@ -32,9 +39,25 @@
       <div class="view-caption"><span id="place-label">杭州 · 北纬30.27°</span><span id="clock-label"></span><span id="sky-term"></span></div>
       <div class="view-tools"><button id="north" disabled>面向北方</button><button id="find-dipper" disabled>寻找北斗</button><button id="zoom-in" disabled aria-label="放大星空">＋</button><button id="zoom-out" disabled aria-label="缩小星空">−</button></div>
       <div id="loading" class="loading" role="status"><span class="loading-orbit"></span><strong>正在展开星空</strong><p id="load-message">加载本地天文引擎与星表…</p><button id="retry" hidden onclick="location.reload()">重新加载</button></div>
-      <p class="view-hint">拖动环顾 · 滚轮缩放 · 点击恒星查看信息</p><span class="engine-credit">Stellarium Web Engine</span>
+      <p class="view-hint">拖动环顾 · 滚轮缩放 · 点击天体查看信息</p><span class="engine-credit">Stellarium Web Engine</span>
     </div>
-    <aside class="knowledge"><label class="search-label" for="sky-search">查找星官与恒星</label><input id="sky-search" type="search" placeholder="如：北斗、瑶光、HIP 67301" autocomplete="off"><div id="search-results" aria-label="查找结果"></div><p id="search-status" class="note" role="status"></p><h2 id="object-name">选择一颗星</h2><p id="object-kind" class="object-kind">星官与恒星</p><p id="object-description">点击恒星，显示其所属星官；开启“全部星官”可展开当前视野内的全部图形。右侧成员列表会随选择切换。</p><div id="star-buttons" class="star-buttons" aria-label="当前关联星官的成员"></div><dl id="star-facts" hidden><div><dt>目录编号</dt><dd id="star-id"></dd></div><div><dt>地平高度</dt><dd id="star-alt"></dd></div><div><dt>视星等</dt><dd id="star-mag"></dd></div></dl><p id="modern-names" class="note"></p><div id="asterism-info"></div><p id="visibility-note" class="note"></p><button id="save-note" class="primary" disabled>记下这次观天</button><p id="save-status" role="status" class="note"></p></aside>
+    <aside class="knowledge">
+      <label class="search-label" for="sky-search">查找日月、星官、恒星与行星</label>
+      <input id="sky-search" type="search" placeholder="如：太阳、月球、北斗、荧惑" autocomplete="off">
+      <div id="search-results" aria-label="查找结果"></div><p id="search-status" class="note" role="status"></p>
+      <h2 id="object-name">选择一个天体</h2><p id="object-kind" class="object-kind">日月、星官、恒星与行星</p>
+      <p id="object-description">单击查看资料，双击日月、恒星或行星打开三维模型。</p>
+      <div id="sky-model-actions" hidden>
+        <p id="sky-star-history" hidden></p>
+        <button id="planet-open" type="button" aria-haspopup="dialog" aria-controls="planet-dialog">查看三维模型</button>
+        <p id="model-hint" class="note">也可以双击星图里的这个天体打开模型。</p>
+        <div id="planet-sources" class="note" aria-label="天体资料来源"></div>
+      </div>
+      <div id="star-buttons" class="star-buttons" aria-label="当前关联星官的成员"></div>
+      <dl id="star-facts" hidden><div id="star-catalogue-id"><dt>目录编号</dt><dd id="star-id"></dd></div><div><dt>地平高度</dt><dd id="star-alt"></dd></div><div><dt>视星等</dt><dd id="star-mag"></dd></div><div id="moon-phase-row" hidden><dt>月面照亮比例</dt><dd id="moon-phase"></dd></div></dl>
+      <p id="modern-names" class="note"></p><div id="asterism-info"></div><p id="visibility-note" class="note"></p>
+      <button id="save-note" class="primary" disabled>记下这次观天</button><p id="save-status" role="status" class="note"></p>
+    </aside>
   </section>
   <details id="sky-guide" class="sky-guide">
     <summary id="sky-guide-title">问问AI · 星空向导</summary>
@@ -53,7 +76,7 @@
   <section class="time-panel" aria-label="观测条件">
     <div class="control-row"><label>观测地点<select id="city"><option value="hangzhou">杭州</option><option value="beijing">北京</option><option value="luoyang">洛阳</option></select></label><label>观测日期<input type="date" id="date" min="1900-01-01" max="2100-12-31" required></label><span class="timezone">北京时间 UTC+8</span><button id="play" class="primary" disabled aria-pressed="false">播放时间</button><button id="now">回到现在</button></div>
     <div class="time-track"><span>00:00</span><input type="range" id="time" min="0" max="1439" step="1" value="1260" aria-label="北京时间"><output id="time-output" for="time">21:00</output><span>24:00</span></div>
-    <div class="control-row bottom"><div class="toggles"><label><input id="lines" type="checkbox">全部星官（连线／单星标记）</label><label><input id="atmosphere" type="checkbox" checked>大气</label><label><input id="landscape" type="checkbox" checked>地景</label><label><input id="grid" type="checkbox">方位网格</label></div></div><p class="note" id="term-note">季节按钮使用2026年节气附近的示例日期，统一在21:00比较，不代表精确交节时刻。</p>
+    <div class="control-row bottom"><div class="toggles"><label><input id="lines" type="checkbox">全部星官（连线／单星标记）</label><label><input id="atmosphere" type="checkbox" checked>大气</label><label><input id="landscape" type="checkbox" checked>地景</label><label><input id="grid" type="checkbox">方位网格</label></div></div><p class="note" id="term-note">四季对比选取 2026 年各节气前后的日期，观测时间固定为北京时间 21:00。</p>
   </section>
   <p class="note" id="catalogue-summary"></p><p class="note">星官采用有来源的综合整理版本，含后世增补，并非某一朝代的完整复原。总开关关闭时，仅高亮所选恒星的关联星官。<a href="sky-sources.html#chinese">查看资料范围与配对缺项</a></p>
   <section class="next-stop">
@@ -62,5 +85,35 @@
   </section>
 </main>
 <footer><span>观天知时 · 观象与生活</span><span id="engine-status">引擎准备中</span><a href="sky-sources.html">开源引擎、素材与源码</a></footer>
-<dialog id="about"><button id="about-close" class="dialog-close" aria-label="关闭说明">关闭</button><h2>从一颗星开始观天</h2><p>拖动天空改变朝向，滚轮缩放；点击北斗星名可定位目标。播放以每秒约10分钟推进观测时间，保持地面视角。</p><p>本版以现代观测条件认识中国星官，不是特定朝代的星空复原。节气按钮使用示例日期；地景为引擎附带的法国 Guéreins 示例，不对应所选城市实景。</p><p>引擎、基础星表、银河与地景均从本项目本地加载。观天记录保存在当前浏览器。AI问答另行使用服务端配置的DeepSeek密钥；只有点击提问时，才发送问题、目标资料、模拟观测条件及最近两轮问答。</p><a href="sky-sources.html">查看实现与资料来源</a></dialog>
+<dialog id="planet-dialog" aria-labelledby="planet-dialog-title">
+  <div class="planet-dialog-header">
+    <h2 id="planet-dialog-title">天体三维模型</h2>
+    <form method="dialog"><button type="submit" autofocus>关闭</button></form>
+  </div>
+  <div class="planet-preview">
+    <canvas id="planet-canvas" tabindex="0" aria-label="天体三维模型，拖动或按方向键旋转" hidden></canvas>
+    <p id="planet-viewer-status" role="status"></p>
+    <span id="star-sun-marker" aria-hidden="true" hidden>＋</span>
+  </div>
+  <div id="star-compare-labels" class="note" hidden>
+    <span>太阳 · 1 个太阳半径</span>
+    <span id="star-compare-label"></span>
+  </div>
+  <p id="star-sun-marker-note" class="note" hidden>太阳在此比例下不足一像素，十字标出它的位置。</p>
+  <fieldset id="planet-view-controls" aria-label="模型操作" disabled>
+    <button id="planet-zoom-out" type="button" aria-label="缩小模型">−</button>
+    <button id="planet-zoom-in" type="button" aria-label="放大模型">＋</button>
+    <button id="planet-reset-view" type="button">重置视角</button>
+    <button id="star-compare" type="button" aria-pressed="false" hidden>与太阳对比</button>
+    <button id="moon-near" type="button" hidden>月球正面</button>
+    <button id="moon-far" type="button" hidden>月球背面</button>
+    <span>拖动或用方向键旋转</span>
+  </fieldset>
+  <p id="planet-model-feature"></p>
+  <p id="star-model-parameters" hidden></p>
+  <p id="star-model-note" class="note" hidden>颜色按温度近似映射。对比模式按列出的半径比例绘制。</p>
+  <p id="moon-model-credit" class="note" hidden><a href="https://science.nasa.gov/svs/cgi-moon-kit/" target="_blank" rel="noopener noreferrer">月面贴图 · NASA GSFC / LRO / LROC</a></p>
+  <p id="planet-model-credit" class="note">贴图来自 <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener noreferrer">Solar System Scope / INOVE</a>，按 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 授权。</p>
+</dialog>
+<dialog id="about"><button id="about-close" class="dialog-close" aria-label="关闭说明">关闭</button><h2>从一颗星开始观天</h2><p>拖动天空改变朝向，滚轮缩放；点击北斗星名可定位目标。播放以每秒约10分钟推进观测时间，保持地面视角。</p><p>本版以现代观测条件认识中国星官，不是特定朝代的星空复原。星图使用法国 Guéreins 地景，与所选城市的实际景观不同。</p><p>引擎、基础星表、银河与地景均从本项目本地加载。观天记录保存在当前浏览器。AI问答另行使用服务端配置的DeepSeek密钥；只有点击提问时，才发送问题、目标资料、模拟观测条件及最近两轮问答。</p><a href="sky-sources.html">查看实现与资料来源</a></dialog>
 </body></html>

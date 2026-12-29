@@ -46,7 +46,7 @@
       const rms=Math.sqrt(residuals.reduce((n,d)=>n+d*d,0)/residuals.length);
       const reported=Number(result.diagnostics?.rms_px);
       if(residuals.length<3||!Number.isFinite(rms)||rms>Math.max(3,Number.isFinite(reported)?reported*4:3)){projector=null;projectionNote='坐标模型与已有匹配点未通过一致性检查，暂仅标注匹配点。';}
-    }else projectionNote=result.solution?.projection?'此全景或鱼眼模型暂仅显示已匹配点，连线为成员关系示意。':'当前结果仅显示已有匹配点。';
+    }else projectionNote=result.solution?.projection?'此全景或鱼眼模型暂仅显示已匹配点，连线只表示星官成员之间的关系。':'当前结果仅显示已有匹配点。';
     const byId=new Map(accepted.map(m=>[m.id,m])),predicted=[];
     if(projector)for(const s of stars){
       const id='HIP '+s.hip,entry=catalogue.objects[id];if(!entry||byId.has(id)||ambiguous.some(a=>a.hip===s.hip||a.candidates?.some(c=>c.hip===s.hip)))continue;

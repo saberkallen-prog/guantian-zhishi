@@ -1,4 +1,13 @@
-# 观天知时 · 节气农田
+# 观天知时
+
+## 运行最终版
+
+Windows 安装 Node.js 22 或更新版本后，双击 `启动观天知时.cmd` 进入[首页](http://127.0.0.1:4191/index.html)。也可以在此目录运行 `node preview.cjs`。
+
+- [圭表](http://127.0.0.1:4191/terms.html?term=21#guibiao)和[日晷](http://127.0.0.1:4191/terms.html?term=3#sundial)在节气图鉴的“节气看太阳”下方，也可双击对应的演示脚本。
+- 在[星空探索](http://127.0.0.1:4191/sky.html)中搜索“土星”“月球”或“天玑”，选中后点击“查看三维模型”。
+- 分享包不含私人密钥。需要 AI 问答时，在节气农田的“AI 共用设置”中配置。
+
 
 ## 星空AI问答
 
@@ -8,7 +17,7 @@
 
 本地预览使用 Node.js 22 或更新版本。在本机农田首页的「AI 共用设置」保存 DeepSeek 密钥，也可以在项目根目录的 `.env` 中配置 `DEEPSEEK_API_KEY`。项目配置优先，未填写时读取同名环境变量。[DeepSeek 密钥管理](https://platform.deepseek.com/api_keys)
 
-运行 `node preview.cjs`，在浏览器打开 [二十四节气图鉴](http://127.0.0.1:4173/terms.html)。若端口已被占用，可运行 `node preview.cjs --port=4183` 并打开 [备用端口的图鉴](http://127.0.0.1:4183/terms.html)。保存密钥后即可提问，也可以在「对比两个节气」中选择另一个节气再问。同一节气可接着追问，切换节气或对比对象会清空当前问答。未配置密钥时，介绍按钮会显示本地图鉴资料。
+运行 `node preview.cjs`，在浏览器打开 [二十四节气图鉴](http://127.0.0.1:4191/terms.html)。若端口已被占用，可运行 `node preview.cjs --port=4183` 并打开 [备用端口的图鉴](http://127.0.0.1:4183/terms.html)。保存密钥后即可提问，也可以在「对比两个节气」中选择另一个节气再问。同一节气可接着追问，切换节气或对比对象会清空当前问答。未配置密钥时，介绍按钮会显示本地图鉴资料。
 
 「考考我」使用本地资料出题和判分，答完可以让 AI 讲解。未配置密钥时仍能使用测验。
 
@@ -18,7 +27,7 @@
 
 ## 拍照识星
 
-打开 `http://127.0.0.1:4173/photo.html`，也可从星空页进入。拍照页默认使用 SkySolver，另有 Astrometry.net 与 tetra3。在线方式在确认后上传所选照片。tetra3 需要在当前机器安装本地解析器，安装后可离线运行。[tetra3 安装说明](docs/TETRA3.md)
+打开 `http://127.0.0.1:4191/photo.html`，也可从星空页进入。拍照页默认使用 SkySolver，另有 Astrometry.net 与 tetra3。在线方式在确认后上传所选照片。tetra3 需要在当前机器安装本地解析器，安装后可离线运行。[tetra3 安装说明](docs/TETRA3.md)
 
 SkySolver 或 tetra3 解算成功后可匹配中文星名与星官，并在照片上缩放、平移和查看标注。也可导入已有的解算 JSON 并关联原照片。索引覆盖 8,818 颗部分 HIP 亮星，其中 2,256 颗有中文目录条目。TAN 和 TAN-SIP 投影支持补充推算位置，默认关闭。[中文关联方式和适用范围](docs/PHOTO-CHINESE.md)
 
@@ -26,7 +35,7 @@ SkySolver 或 tetra3 解算成功后可匹配中文星名与星官，并在照�
 
 ## 星空探索试验接入
 
-运行 `node preview.cjs`，打开 `http://127.0.0.1:4173/sky.html`。原有三个页面的导航已加入星空入口，并传递当前节气。星空页必须通过 HTTP 打开，不能直接双击 HTML。
+运行 `node preview.cjs`，打开 `http://127.0.0.1:4191/sky.html`。原有三个页面的导航已加入星空入口，并传递当前节气。星空页必须通过 HTTP 打开，不能直接双击 HTML。
 
 - Stellarium Web Engine 已从固定源码提交 `2103935134e09ba1715171241769fce03cebebe4` 编译为本地 JS/WASM；无需 API Key，无云端计算费用。
 - 基础星表、银河、日月低分辨率纹理和 Guéreins 示例地景均位于 `dist/vendor/stellarium`，本版运行所需资源不依赖外部 CDN。并非完整 Gaia 星表。
@@ -79,3 +88,5 @@ SkySolver 或 tetra3 解算成功后可匹配中文星名与星官，并在照�
 - `ASSET-PROMPT.md`：图像生成提示词及工具说明。
 
 数据来源可在网页“素材与出处”中查看。
+
+

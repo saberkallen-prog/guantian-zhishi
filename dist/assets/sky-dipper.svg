@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 150">
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#fff8db"/>
+      <stop offset=".22" stop-color="#ffcf79" stop-opacity=".65"/>
+      <stop offset=".55" stop-color="#ffbe5a" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#f9b64f" stop-opacity="0"/>
+    </radialGradient>
+    <g id="star">
+      <circle r="19" fill="url(#halo)"/>
+      <path fill="#ffe1a1" d="M0-15 1.7-2 12 0 1.7 2 0 15-1.7 2-12 0-1.7-2Z"/>
+      <circle r="4" fill="#fffced"/>
+    </g>
+  </defs>
+  <!-- 天枢至摇光，按站内星表的相对位置和星官连线绘制。 -->
+  <polyline points="380,47 369,121 259,128 239,68 167,44 111,20 20,44"
+            fill="none" stroke="#ffda8c" stroke-opacity=".88" stroke-width="1.5"/>
+  <use href="#star" x="380" y="47"/>
+  <use href="#star" x="369" y="121"/>
+  <use href="#star" x="259" y="128"/>
+  <use href="#star" x="239" y="68"/>
+  <use href="#star" x="167" y="44"/>
+  <use href="#star" x="111" y="20"/>
+  <use href="#star" x="20" y="44"/>
+</svg>

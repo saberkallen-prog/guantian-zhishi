@@ -410,7 +410,6 @@
              <canvas id="plant-canvas" role="img" aria-label="${cropName}生长近景"></canvas>
              <span class="plant-empty" id="plant-empty" aria-hidden="true" hidden></span>
            </div>
-           <figcaption id="plant-caption">AI 生成的作物形态示意</figcaption>
          </figure>
          <div class="plant-controls">
            <div class="plant-reading" aria-live="polite">
@@ -450,8 +449,7 @@
       const labels = {
         'plant-term': term.name,
         'plant-stage': view.label,
-        'plant-description': inspectionDetails[crop][photo] ?? view.detail,
-        'plant-caption': empty ? '空田示意' : 'AI 生成的作物形态示意'
+        'plant-description': inspectionDetails[crop][photo] ?? view.detail
       };
       for (const [id, text] of Object.entries(labels)) {
         const node = document.getElementById(id);
@@ -548,7 +546,7 @@
            <div class="compare-bars" id="compare-right-bars"></div>
          </div>
        </div>
-       <p class="dialog-note">${farms[region].name}示意。太阳高度与昼长按北纬 ${farms[region].latitude}° 估算。</p>`,
+       <p class="dialog-note">${farms[region].name}的太阳高度与昼长按北纬 ${farms[region].latitude}° 估算。</p>`,
       'SEASONAL COMPARISON · 时序对照',
       true
     );
@@ -604,7 +602,7 @@
     if (panel === 'sources') {
       openDialog(
         '内容依据与素材说明',
-        `<h3>二十四节气与古代天文</h3><ul><li><a href="https://www.hko.gov.hk/sc/gts/time/24solarterms.htm" target="_blank" rel="noopener">香港天文台：二十四节气与黄经</a></li><li><a href="https://www.ihchina.cn/details/6967.html" target="_blank" rel="noopener">中国非物质文化遗产网：节气总说</a></li><li><a href="https://igsnrr.cas.cn/cbkx/kpyd/zybk/qhzy/202009/t20200910_5692918.html" target="_blank" rel="noopener">中国科学院地理资源所：什么是二十四节气？</a></li><li><a href="https://hsta.ustc.edu.cn/2016/0707/c2779a21167/page.htm" target="_blank" rel="noopener">冯时：中国古代的天文与人文</a>（研究线索）</li><li>古籍引文参考《逸周书·时训解》《月令七十二候集解》《尚书·尧典》《鹖冠子·环流》常见释义。</li></ul><h3>农田示意与适用范围</h3><p>江南水田以单季稻作为例，华北旱田以冬小麦和夏玉米接茬轮作为例。农时取代表性窗口，实际种收随品种、地块和天气变化。<a href="https://cnafun.moa.gov.cn/ldcrl/" target="_blank" rel="noopener">农业农村部农时日历</a>。玉米画面展示现在常见的种植安排。</p><h3>视觉与声音</h3><p>田园底景和作物近景由 OpenAI 图像生成工具制作；水稻、冬小麦、夏玉米、星象与雨雪通过 Canvas 分层实时绘制；自然声景基于浏览器 Web Audio API 实时合成。</p><p class="dialog-note">当前原型不提供实时天气、作物预测或农业种植指导。</p>`,
+        `<h3>二十四节气与古代天文</h3><ul><li><a href="https://www.hko.gov.hk/sc/gts/time/24solarterms.htm" target="_blank" rel="noopener">香港天文台：二十四节气与黄经</a></li><li><a href="https://www.ihchina.cn/details/6967.html" target="_blank" rel="noopener">中国非物质文化遗产网：节气总说</a></li><li><a href="https://igsnrr.cas.cn/cbkx/kpyd/zybk/qhzy/202009/t20200910_5692918.html" target="_blank" rel="noopener">中国科学院地理资源所：什么是二十四节气？</a></li><li><a href="https://hsta.ustc.edu.cn/2016/0707/c2779a21167/page.htm" target="_blank" rel="noopener">冯时：中国古代的天文与人文</a>（研究线索）</li><li>古籍引文参考《逸周书·时训解》《月令七十二候集解》《尚书·尧典》《鹖冠子·环流》常见释义。</li></ul><h3>农时与适用范围</h3><p>江南水田以单季稻作为例，华北旱田以冬小麦和夏玉米接茬轮作为例。农时取代表性窗口，实际种收随品种、地块和天气变化。<a href="https://cnafun.moa.gov.cn/ldcrl/" target="_blank" rel="noopener">农业农村部农时日历</a>。玉米画面展示现在常见的种植安排。</p><h3>视觉与声音</h3><p>水稻、冬小麦、夏玉米、星象与雨雪通过 Canvas 分层实时绘制；自然声景基于浏览器 Web Audio API 实时合成。</p><p class="dialog-note">当前原型不提供实时天气、作物预测或农业种植指导。</p>`,
         'SOURCES & CREDITS · 资料来源'
       );
     }

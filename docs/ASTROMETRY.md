@@ -6,8 +6,8 @@
 
 1. 登录 https://nova.astrometry.net/ ，在 API / Profile 页面获取自己的 API Key。官方说明：https://astrometry.net/doc/net/api.html 。
 2. 在项目根目录创建 `.local` 文件夹，把 `astrometry.example.json` 复制为 `.local/astrometry.json`，将其中的 `apiKey` 值换成自己的 Key。也可以设置服务端环境变量 `ASTROMETRY_API_KEY`，它优先于文件配置。文件以明文存放在本机，不应分享；`.local` 已被 Git 和源码打包排除。
-3. 在项目根目录执行 `node preview.cjs`。如果 4173 端口已被占用，可以运行 `node preview.cjs --port=4183`，并在下方地址中使用对应端口。也可以通过环境变量 `PORT` 设置端口。
-4. 打开 http://127.0.0.1:4173/photo.html ，或从“星空探索”的“拍照识星”进入。
+3. 在项目根目录执行 `node preview.cjs`。如果 4191 端口已被占用，可以运行 `node preview.cjs --port=4183`，并在下方地址中使用对应端口。也可以通过环境变量 `PORT` 设置端口。
+4. 打开 http://127.0.0.1:4191/photo.html ，或从“星空探索”的“拍照识星”进入。
 5. 选择12 MB以内JPEG/PNG，预览，勾选发送说明，点击“上传并解析”。浏览器按EXIF朝向解码，最长边缩为3072，再编码JPEG以移除原始EXIF等元数据。请先从HEIC/RAW导出JPEG。
 6. 等待排队、解析，成功后查看坐标、目录目标和官方标注图，下载结果JSON及WCS文件。画面保留的是待上传预览，当前没有在原照片上生成中文星官叠加。
 

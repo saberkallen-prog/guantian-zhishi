@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>观天知时 · 拍照识星</title><link rel="stylesheet" href="sky.css"><link rel="stylesheet" href="photo.css"><link rel="stylesheet" href="journey.css">
+  <link rel="stylesheet" href="almanac.css">
   <script src="journey.js" defer></script>
   <script src="photo-cache.js" defer></script><script src="photo-projection.js" defer></script><script src="photo-chinese-model.js" defer></script><script src="photo-viewer.js" defer></script><script src="photo-chinese.js?v=20261208-svg-visibility" defer></script><script src="photo.js" defer></script></head>
 <body>
@@ -15,7 +16,13 @@
     </nav>
   </header>
 
-<main><h1>拍照识星</h1><p>选一张星点清晰的夜空照片。识别后打开中文标注，和星图里的星官连线对照。</p>
+<main>
+  <div class="heading intro">
+    <div>
+      <h1>拍照识星</h1>
+      <p><span>选一张星点清晰的夜空照片。</span><span>识别后打开中文标注，</span><span>和星图里的星官连线对照。</span></p>
+    </div>
+  </div>
 <section class="photo-layout">
   <form id="upload-form">
     <div class="photo-choice">
@@ -43,7 +50,13 @@
   <aside class="photo-result">
     <h2>识别结果</h2><p id="job-status" role="status" aria-live="polite">选择照片后，识别进度和结果会显示在这里。</p>
     <div class="actions"><button id="stop-poll" hidden>停止查询</button><button id="resume-poll" hidden>继续查询</button><a id="submission-link" hidden target="_blank" rel="noopener noreferrer">查看官方提交记录</a></div>
-    <div id="result" hidden><h3>拍摄方向和视野</h3><dl id="calibration"></dl><h3>视野内的天体</h3><p class="note">目录列出的天体有些在照片里看不见。</p><ul id="objects"></ul><div id="result-links" class="actions"></div><button id="download-result">下载结果 JSON</button></div>
+    <div id="result" hidden>
+      <h3>拍摄方向和视野</h3><dl id="calibration"></dl>
+      <h3 id="objects-title">视野内的天体</h3>
+      <p id="objects-description" class="note"></p><ul id="objects"></ul>
+      <div id="result-links" class="actions"></div><button id="download-result" type="button">下载结果 JSON</button>
+      <p id="result-note" class="note"></p>
+    </div>
   </aside>
 </section>
 <details class="photo-more photo-local">

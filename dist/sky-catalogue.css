@@ -19,7 +19,7 @@
 .star-buttons .member-button{font-size:13px;padding:6px 9px;margin:3px 5px 3px 0}
 @media(max-width:760px){.knowledge{max-height:none}}
 
-.heading:has(+ .dipper-view) { margin-bottom: 0; }
+#about-open:hover { background: #ffffff18; color: #ffda91; }
 @media (min-width: 761px) {
   .observatory .knowledge { max-height: clamp(510px, 64vh, 730px); }
   .observatory .sky-view { min-height: clamp(510px, 64vh, 730px); }

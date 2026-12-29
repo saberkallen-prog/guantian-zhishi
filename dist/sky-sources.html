@@ -16,14 +16,29 @@
 <p>“全部星官”默认关闭，开启后显示当前视野中可绘制的星官。多星结构沿资料中的原始线段绘制，单星用圆环标记。关闭后仅突出所选恒星的关联星官；切换选择时移除上一目标的高亮。信息卡仍显示实际选择的恒星，所属星官可展开查看成员和缺项。</p>
 <h2>本地运行，无需 API Key</h2>
 <p>拍照识星页另使用从 <a href="https://github.com/esa/tetra3">tetra3</a> 默认 Hipparcos 数据库导出的部分坐标索引（8818颗星，其中2256颗有本项目中文条目）。固定提交为 <code>f9fa2eb9a32a5efc529e2d86f0b59f35b1e9028d</code>；坐标历元、原始文件校验值保存在 <a href="data/photo-hip-index.json">索引文件</a>。该索引经过抽稀，不是完整星表。<a href="data/tetra3-LICENSE.txt">上游许可与署名</a>。照片坐标对应是待核对候选，不是官方Gaia–HIP交叉编号。</p>
-<p>JavaScript、WASM、基础恒星目录、星官资料、银河和示例地景均随项目分发。浏览器在本机计算和绘制天空，不调用云端天文计算服务。需要通过本地 HTTP 服务启动；基础星表不包含完整 Gaia 数据库或高分辨率巡天影像。</p>
+<p>JavaScript、WASM、基础恒星目录、星官资料、银河和地景均随项目分发。浏览器在本机计算和绘制天空，不调用云端天文计算服务。需要通过本地 HTTP 服务启动；基础星表不包含完整 Gaia 数据库或高分辨率巡天影像。</p>
 <h2>开源引擎</h2>
 <p><a href="https://github.com/Stellarium/stellarium-web-engine">Stellarium Web Engine</a>，Copyright © Stellarium Labs SRL 及各贡献者。上游提交 <code>2103935134e09ba1715171241769fce03cebebe4</code>，使用 Emscripten 1.39.17 从源码编译。本集成代码按 AGPL-3.0 提供，数据及各第三方组件保留原许可。新增了独立星官高亮属性、单星圆环及清除选择的接口修复。</p>
 <p><a href="vendor/stellarium/LICENSE-AGPL-3.0.txt">AGPL-3.0</a> · <a href="vendor/stellarium/engine-source.zip" download>引擎对应源码和构建说明</a> · <a href="source/guantian-source.zip" download>项目对应源码</a></p>
-<h2>数据和示例素材</h2>
-<p>基础恒星数据、银河、日月纹理与 Guéreins 地景取自同一引擎提交的 <code>apps/test-skydata</code>。原属性、描述与作者信息保留。Guéreins 为法国示例地景，非杭州、北京或洛阳的实景，未接入当地天气及光污染数据。</p>
+<h2>数据与素材</h2>
+<p>基础恒星数据、银河、日月纹理与 Guéreins 地景取自同一引擎提交的 <code>apps/test-skydata</code>。原属性、描述与作者信息保留。星图采用法国 Guéreins 的地景，非杭州、北京或洛阳的实景，未接入当地天气及光污染数据。</p>
+<h2>行星介绍与三维贴图</h2>
+<p>传统五星的介绍参考《史记·天官书》和中国科学院新疆天文台的科普资料。行星卡片提供具体出处。三维视图在浏览器绘制球体与土星环，采用教学比例和模拟光照。</p>
+<p>贴图由 Solar System Scope / INOVE 提供，依据 CC BY 4.0 分发。<a href="assets/planets/ATTRIBUTION.md">贴图文件及署名</a> · <a href="https://www.solarsystemscope.com/textures/">上游贴图库</a></p>
+<h2>太阳与月球</h2>
+<p>太阳光球的颗粒与黑子由程序生成，表现明暗差异。月球模型使用本地保存的 NASA 月球勘测轨道飞行器影像，正面以月面经度 0° 为中心。为方便比较两面地貌，模型使用固定光照。侧栏的月面照亮比例由 Stellarium 根据星图时刻及观测位置计算。</p>
+<p><a href="https://science.nasa.gov/svs/cgi-moon-kit/">NASA CGI Moon Kit · Ernie Wright / NASA GSFC / LRO</a> · <a href="https://science.nasa.gov/sun/sunspots/">NASA · 太阳黑子</a> · <a href="https://www.hko.gov.hk/sc/education/astronomy-and-time/time-service/00413-the-chinese-agricultural-calendar-explained.html">香港天文台 · 农历历法</a></p>
+<h2 id="star-models">恒星三维模型</h2>
+<p>选中恒星时，浏览器从本地 Stellarium 星表读取 B−V 色指数、视星等、视差和光谱型。模型用色指数估算温度，再用视差、视星等和热改正估算光度，结合温度换算半径。颜色和表面纹理用于教学。星际消光、双星叠光和视差误差都会影响估算。</p>
+<p>缺少适用色指数的恒星采用中性颜色。只有具备半径资料或可以估算半径时，才提供与太阳的同尺度对比。<a href="https://arxiv.org/abs/1008.3913">Flower 经验关系及 Torres 校订系数（表 1、表 2）</a></p>
+<p>以下三颗星优先使用单独研究的参数。</p>
+<ul>
+  <li>天玑采用论文的平均半径，代表温度由总光度和平均半径估算。<a href="https://chara.gsu.edu/files/papers/Paper123.pdf#page=12">Jones 等的测量与模型（表 6）</a></li>
+  <li>大角采用论文给出的有效温度和半径。<a href="https://arxiv.org/abs/1109.4425">Ramírez 与 Allende Prieto 的研究</a></li>
+  <li>心宿二采用红超巨主星的有效温度和估计半径。<a href="https://arxiv.org/abs/1304.4800">Ohnaka 等的干涉观测</a></li>
+</ul>
 <h2>时间与观察边界</h2>
-<p>界面统一使用北京时间 UTC+8。四季按钮选择2026年节气附近的示例日期与20:00，不计算精确交节瞬间。恒星位置由引擎根据时间和地点计算。农田页面为江南稻作示意，太阳页面采用北纬35°教学模型。</p>
+<p>界面统一使用北京时间 UTC+8。四季对比选取 2026 年各节气前后的日期，观测时间固定为 21:00，并非精确交节时刻。恒星位置由引擎根据时间和地点计算。农田页面展示江南水田和华北旱田，正午影长按北纬 35° 计算。</p>
 <h2>二次开发</h2>
 <p><code>sky.js</code> 负责页面和引擎适配，<code>asterism-model.js</code> 管理星官关联及检索。原始资料在 <code>data-sources/chinese</code>，先运行 <code>node tools/match-chinese-stars.cjs</code> 核对本地星表，再运行 <code>python tools/build-chinese-catalogue.py</code> 生成运行数据和报告。数据保存稳定星官ID、对象ID、直接成员关系、命名关联及来源版本，后续文化内容可另表按ID关联，不需改动恒星坐标或连线。</p>
 </main></body></html>

@@ -6,6 +6,8 @@
   let term=params.has('term')?Number(params.get('term')):3;if(!Number.isInteger(term)||term<0||term>23)term=3;
   if (params.get('region') === 'north') $('#city').value = 'beijing';
   let stel=null,selected=null,playing=false,last=0,simTime=0,ready=false;
+  let selectedModel = null;
+  let lastModelClick = null;
   $('#date').value=M.termDate(term);
   const clearSelection=document.createElement('button');clearSelection.textContent='清除选择';clearSelection.disabled=true;clearSelection.addEventListener('click',()=>{stel.core.selection=null;showObject(null);});$('.view-tools').append(clearSelection);
   $('#catalogue-summary').textContent=`已收录 ${data.stats.asterisms} 个星官（${data.stats.singleStarAsterisms} 个单星星官）。${data.stats.completeAsterisms} 个成员全部匹配；其余保留缺项说明。`;
@@ -39,17 +41,107 @@
     }
     if(object)row(object.id.startsWith('HIP ')?'当前恒星':'当前天体',object.displayName||object.names[0]||object.id);
   }
+  function designations(object) {
+    try { return object?.designations() || []; }
+    catch { return []; }
+  }
+
+  function modelFor(object, names, entry) {
+    return window.SkyPlanets.fromDesignations(names) || window.SkyStarModels.forSelection(object, names, entry);
+  }
+
+  function renderModelActions(target, located = true) {
+    $('#moon-phase-row').hidden = target?.id !== 'moon';
+    $('#sky-model-actions').hidden = !target;
+    if (!target) return;
+    const history = $('#sky-star-history');
+    history.textContent = target.science || (target.stellar ? target.history : '') || '';
+    if (target.stellar && !history.textContent) {
+      history.textContent = [
+        target.spectralType && `光谱型 ${target.spectralType}`,
+        target.temperature && `估算温度 ${target.temperature.toLocaleString('zh-CN')} K`,
+        target.radiusSolar && `估算半径约为太阳的 ${target.radiusSolar} 倍`
+      ].filter(Boolean).join(' · ');
+    }
+    history.hidden = !history.textContent;
+    $('#model-hint').hidden = !located;
+    const sources = $('#planet-sources');
+    sources.replaceChildren();
+    for (const source of target.sources) {
+      const link = document.createElement('a');
+      link.href = source.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = source.title;
+      sources.append(link);
+    }
+  }
+
+  function renderSolarSystemBody(body) {
+    highlight(null);
+    renderGroups(null);
+    window.SkyGuide?.setTarget(null);
+    $('#object-name').textContent = body.ancientName ? `${body.name} · ${body.ancientName}` : body.name;
+    $('#object-kind').textContent = body.category || (body.ancientName
+      ? ['传统五星', ...body.aliases].join(' · ')
+      : '现代天文学 · 冰巨星');
+    $('#object-description').textContent = body.history;
+    $('#modern-names').textContent = `现代英文名：${body.english}`;
+    $('#star-catalogue-id').hidden = true;
+    $('#star-facts').hidden = false;
+    updateFacts();
+  }
+
+  function openModel(target) {
+    if (!target) return;
+    pause();
+    window.CelestialViewer.open(target);
+  }
+  $('#planet-open').addEventListener('click', () => openModel(selectedModel));
+
   $('#sky-search').addEventListener('input',()=>{
     const results=$('#search-results');results.replaceChildren();
-    const query=$('#sky-search').value,found=A.search(query);
-    if(query.trim()&&!found.length){results.textContent='没有找到对应名称或编号。';return;}
+    const query = $('#sky-search').value.trim().replace(/^HIP\s*(\d+)$/i, 'HIP $1');
+    const found = A.search(query);
+    const hipQuery = query.match(/^HIP ([1-9]\d{0,5})$/);
+    if (hipQuery && !A.objects['HIP ' + hipQuery[1]]) {
+      const hip = Number(hipQuery[1]);
+      const button = document.createElement('button');
+      button.textContent = `查找 HIP ${hip} · 本地星表`;
+      button.addEventListener('click', () => {
+        if (!ready) { $('#search-status').textContent = '星表准备中，请稍后再试。'; return; }
+        const star = stel.getObj(`HIP ${hip}`);
+        if (!star) { $('#search-status').textContent = '本地星图暂未找到这个编号。'; return; }
+        focusObject(star, 65);
+        $('#search-status').textContent = `已定位 HIP ${hip}。`;
+      });
+      results.append(button);
+    }
+    const bodies = window.SkyPlanets.search(query);
+    if(query.trim()&&!found.length&&!bodies.length&&!results.childElementCount){results.textContent='没有找到对应名称或编号。';return;}
+    for (const body of bodies) {
+      const button = document.createElement('button');
+      button.textContent = [body.name, body.ancientName, body.category || '行星'].filter(Boolean).join(' · ');
+      button.addEventListener('click', () => {
+        if (!ready) { $('#search-status').textContent = '星表准备中，请稍后再试。'; return; }
+        const object = stel.getObj(`NAME ${body.english}`);
+        if (!object) { $('#search-status').textContent = '暂未找到这个天体，请稍后再试。'; return; }
+        focusObject(object, 35);
+        $('#search-status').textContent = `已定位${body.name}。`;
+      });
+      results.append(button);
+    }
     for(const item of found){const b=document.createElement('button');b.textContent=`${item.label} · ${item.kind==='group'?'星官':item.id}`;
       b.addEventListener('click',()=>{if(!ready){$('#search-status').textContent='星表准备中，请稍后再试。';return;}
         const g=item.kind==='group'?A.groups.get(item.id):null;
         const id=g?g.members.find(k=>A.objects[k].matched):item.id;
         if(!id||!A.objects[id]?.matched){
-          stel.core.selection=null;selected=null;highlight(null);$('#star-facts').hidden=true;$('#visibility-note').textContent='';
+          stel.core.selection=null;showObject(null);
           const entry=A.objects[id];$('#object-name').textContent=item.label;
+          if (entry && !g) {
+            selectedModel = window.SkyStarModels.forSelection(null, [entry.id], entry);
+            renderModelActions(selectedModel, false);
+          }
           renderHierarchy(entry,g);
           $('#object-description').textContent=g?`${g.englishName}。本版本仅有星官名称，未提供可绘制的成员和连线，待补充核对。`:`中国星名：${entry.names.join('、')||entry.englishNames.join('、')}。`;
           $('#modern-names').textContent=entry?`现代标识：${entry.modernNames.join(' / ')}`:'';renderGroups(entry);
@@ -74,18 +166,33 @@
   function resetNorth(){if(!stel)return;stel.core.lock=null;stel.observer.yaw=0;stel.observer.pitch=35*stel.D2R;stel.zoomTo(90*stel.D2R,0);}
   function updateFacts(){
     if(!stel||!selected)return;
+    $('#star-alt').textContent = $('#star-mag').textContent = $('#moon-phase').textContent = '—';
     try{
       const v=selected.getInfo('radec'),observed=stel.convertFrame(stel.observer,'ICRF','OBSERVED',v),alt=stel.c2s(observed)[1]*stel.R2D,mag=selected.getInfo('vmag');
       $('#star-alt').textContent=`${alt.toFixed(1)}°`;$('#star-mag').textContent=Number.isFinite(mag)?mag.toFixed(2):'—';
       $('#visibility-note').textContent=alt<0?'当前目标在地平线以下。可改变时刻，或暂时关闭地景观察其位置。':'当前目标在地平线上方；实际肉眼可见度还取决于日光、天气和光污染。';
+      if (selectedModel?.id === 'sun' && alt >= 0) {
+        $('#visibility-note').textContent = '太阳在地平线上方。可观察地面上的日影，请勿直视太阳。';
+      }
+      if (selectedModel?.id === 'moon') {
+        const phase = selected.getInfo('phase');
+        if (Number.isFinite(phase)) $('#moon-phase').textContent = `${(phase * 100).toFixed(1)}%`;
+      }
     }catch{ $('#visibility-note').textContent='目标坐标正在加载。'; }
   }
   function showObject(obj){
     selected=obj;
-    if(!obj){window.SkyGuide?.setTarget(null);highlight(null);$('#object-name').textContent='选择一颗星';$('#object-kind').textContent='星官与恒星';$('#object-description').textContent='点击天空中的恒星，或搜索中国星名、星官名及 HIP 编号。';$('#star-facts').hidden=true;renderGroups(null);$('#modern-names').textContent='';$('#visibility-note').textContent='';return;}
-    let names=[];try{names=obj.designations();}catch{}
+    const names = designations(obj);
+    const entry = A.objectFor(names);
+    const model = modelFor(obj, names, entry);
+    if (selectedModel?.id !== model?.id) lastModelClick = null;
+    selectedModel = model;
+    renderModelActions(model);
+    if (model && (!model.stellar || model.id === 'sun')) { renderSolarSystemBody(model); return; }
+    $('#star-catalogue-id').hidden = false;
+    if(!obj){window.SkyGuide?.setTarget(null);highlight(null);$('#object-name').textContent='选择一个天体';$('#object-kind').textContent='日月、星官、恒星与行星';$('#object-description').textContent='单击查看资料，双击日月、恒星或行星打开三维模型。';$('#star-facts').hidden=true;renderGroups(null);$('#modern-names').textContent='';$('#visibility-note').textContent='';return;}
     const known=M.stars.find(s=>names.some(n=>n===`HIP ${s.hip}`));
-    const entry=A.objectFor(names),groups=A.groupsFor(entry);highlight(entry);renderGroups(entry);
+    const groups=A.groupsFor(entry);highlight(entry);renderGroups(entry);
     window.SkyGuide?.setTarget(entry?{kind:'star',id:entry.id}:null);
     $('#object-name').textContent=known?.name||entry?.displayName||entry?.names[0]||(names[0]||'已选天体').replace(/^NAME /,'');
     renderHierarchy(entry);
@@ -97,10 +204,14 @@
   function focusStar(star){
     if(!stel)return;const obj=stel.getObj(`HIP ${star.hip}`);
     if(!obj){$('#save-status').textContent='星表正在准备，请稍后再试。';return;}
+    focusObject(obj,65);
+  }
+  function focusObject(obj, fieldOfView) {
+    lastModelClick = null;
     pause();stel.core.selection=obj;
     // Look at a fixed horizon direction, rather than locking onto a star during playback.
     stel.core.lock=null;stel.lookAt(stel.convertFrame(stel.observer,'ICRF','OBSERVED',obj.getInfo('radec')),matchMedia('(prefers-reduced-motion: reduce)').matches?0:0.7);
-    stel.zoomTo(65*stel.D2R,0.5);showObject(obj);
+    stel.zoomTo(fieldOfView*stel.D2R,0.5);showObject(obj);
   }
   $('#date').addEventListener('change',()=>{if(!dateValid()){ $('#date').reportValidity();return;}term=-1;applyTime();$('#term-note').textContent='当前为自选日期。所有时刻均按北京时间（UTC+8）显示。';});
   $('#time').addEventListener('input',applyTime);
@@ -119,7 +230,7 @@
     stel.core.selection = star;
     showObject(star);
     $('#compare-note').textContent = '晚上九点，面向北方。部分星星可能在地平线下。';
-    $('#term-note').textContent = '四季对比使用 2026 年节气附近的示例日期，固定在北京时间 21:00。';
+    $('#term-note').textContent = '四季对比选取 2026 年各节气前后的日期，观测时间固定为北京时间 21:00。';
   }
   $('#compare-dipper').addEventListener('click', () => compareDipper(term));
   document.querySelectorAll('[data-term]').forEach(button => {
@@ -153,6 +264,26 @@
       c.planets.addDataSource({url:base+'surveys/sso/moon',key:'moon'});c.planets.addDataSource({url:base+'surveys/sso/sun',key:'sun'});
       c.constellations.labels_visible=false;c.constellations.images_visible=false;c.constellations.show_only_pointed=false;Object.values(toggles).forEach(fn=>fn());
       applyTime();resetNorth();stel.change((obj,attr)=>{if(obj.path==='core'&&attr==='selection')showObject(c.selection);});
+      stel.on('click', ({ point }) => {
+        // The engine calls this before its normal hit test and selection update.
+        queueMicrotask(() => {
+          if (!ready) return;
+          const object = c.selection;
+          const names = designations(object);
+          const target = modelFor(object, names, A.objectFor(names));
+          if (!target) { lastModelClick = null; return; }
+          const time = performance.now();
+          const previous = lastModelClick;
+          if (previous?.id === target.id && time - previous.time <= 500
+            && Math.hypot(point.x - previous.x, point.y - previous.y) <= 12) {
+            lastModelClick = null;
+            openModel(target);
+            return;
+          }
+          lastModelClick = { id: target.id, time, x: point.x, y: point.y };
+        });
+        return 0;
+      });
       const check=setInterval(()=>{const probe=stel.getObj('HIP 59774'),culture=stel.getObj('CON chinese 039');if(!probe||!culture){probe?.destroy();culture?.destroy();return;}probe.destroy();culture.destroy();clearInterval(check);clearTimeout(watchdog);ready=true;$('#loading').hidden=true;
         if (location.hash === '#dipper' && term >= 0 && Number($('#time').value) === comparisonMinutes) compareDipper(term);
         $('#engine-status').textContent='本地引擎 · 中国星官资料 · 无需 API Key';document.querySelectorAll('.view-tools button,#star-buttons button,#play,#save-note,#compare-dipper,.dipper-view [data-term]').forEach(b=>b.disabled=false);},300);
