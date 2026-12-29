@@ -12,7 +12,7 @@
   const requestedTerm = queryTerm === null ? NaN : Number(queryTerm);
   let index = Number.isFinite(requestedTerm) && requestedTerm >= 0 && requestedTerm <= 23 ? Math.round(requestedTerm) : 8;
   let position = index;
-  let region = 'south';
+  let region = new URLSearchParams(location.search).get('region') === 'north' ? 'north' : 'south';
   let weatherMode = 'auto';
   let timeOfDay = 'day';
   let playback = null;
@@ -126,13 +126,9 @@
     $('#story-term').textContent = term.name;
     $('#story-meaning').textContent = info.meaning;
     $('#story-classic').innerHTML = `“${term.classicQuote}”<cite>—— ${term.classicSource}</cite>`;
-    const atlasHref = `terms.html?term=${index}`;
-    $('#term-read-link').href = $('#nav-atlas-link').href = $('#rail-atlas-link').href = atlasHref;
-    const skyHref = `sky.html?term=${index}`;
-    $('#nav-sky-link').href = skyHref;
-    $('#rail-sky-link').href = skyHref;
-    $('#scene-sky-link').href = skyHref;
-
+    window.updateJourney(index, region);
+    $('#sky-action').textContent = '看' + term.name + '的夜空';
+    $('#to-sky').textContent = '看' + term.name + '的夜空 →';
 
     $$('.term-button').forEach((button, i) => {
       button.classList.toggle('selected', i === index);
@@ -189,6 +185,44 @@
     $('#play-icon use').setAttribute('href', '#i-play');
     $('#play-harvest').textContent = '看一遍收割';
   }
+
+  function enterSky(event) {
+    if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+        matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    event.preventDefault();
+    stopPlayback();
+    const destination = event.currentTarget.href;
+    const curtain = document.createElement('dialog');
+    curtain.className = 'dusk';
+    curtain.dataset.time = timeOfDay;
+    curtain.setAttribute('aria-label', '从田野进入星空');
+    curtain.innerHTML = '<canvas></canvas><span class="setting-sun"></span><p></p><button>跳过过渡 →</button>';
+    curtain.querySelector('p').textContent = getTerm(index).name + ' · ' + (region === 'north' ? '北京' : '杭州') + '夜空';
+    const source = $('#field-canvas');
+    const canvas = curtain.querySelector('canvas');
+    canvas.width = source.width;
+    canvas.height = source.height;
+    canvas.getContext('2d').drawImage(source, 0, 0);
+    document.body.append(curtain);
+    curtain.showModal();
+    const proceed = () => {
+      clearTimeout(timer);
+      location.assign(destination);
+    };
+    const timer = setTimeout(proceed, 2000);
+    curtain.querySelector('button').addEventListener('click', proceed);
+    curtain.addEventListener('close', () => {
+      clearTimeout(timer);
+      curtain.remove();
+    });
+    window.addEventListener('pagehide', () => {
+      clearTimeout(timer);
+      curtain.remove();
+    }, { once: true });
+  }
+
+  $('#scene-sky-link').addEventListener('click', enterSky);
+  $('#to-sky').addEventListener('click', enterSky);
 
   function selectTerm(nextIndex) {
     stopPlayback();

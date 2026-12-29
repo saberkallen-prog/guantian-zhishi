@@ -18,3 +18,37 @@
 .star-buttons summary{cursor:pointer;color:#d9bd82;font-size:14px}
 .star-buttons .member-button{font-size:13px;padding:6px 9px;margin:3px 5px 3px 0}
 @media(max-width:760px){.knowledge{max-height:none}}
+
+.heading:has(+ .dipper-view) { margin-bottom: 0; }
+@media (min-width: 761px) {
+  .observatory .knowledge { max-height: clamp(510px, 64vh, 730px); }
+  .observatory .sky-view { min-height: clamp(510px, 64vh, 730px); }
+}
+.dipper-view {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  padding: 18px 0;
+  font-size: 14px;
+}
+.dipper-view p { margin: 0; color: #53645e; }
+.dipper-view button { padding: 8px 16px; }
+#compare-dipper { color: #fff4d6; background: #1c343d; }
+#compare-dipper:hover { background: #304c53; }
+#sky-term { color: #f4d99d; }
+@media (max-width: 760px) {
+  .dipper-view { padding: 14px 0; gap: 9px; }
+  .dipper-view .seasons { width: auto; flex: 1; gap: 4px; }
+  .dipper-view p { font-size: 12px; }
+  .dipper-view button { white-space: nowrap; font-size: 13px; }
+  .observatory .sky-view { min-height: 380px; height: 54svh; }
+  .observatory .knowledge { max-height: none; }
+  .dipper-view button { padding: 8px; }
+  .view-tools { flex-wrap: wrap; right: 10px; top: auto; bottom: 12px; gap: 5px; }
+  .sky-view .view-hint { display: none; }
+  .sky-view .engine-credit { left: auto; right: 12px; bottom: 56px; font-size: 10px; }
+  .view-tools button { padding: 6px 8px; font-size: 12px; }
+  .view-caption { right: 10px; }
+  .view-caption { font-size: 11px; }
+}

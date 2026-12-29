@@ -1,162 +1,54 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f5ef">
-  <meta name="description" content="拖动二十四节气，观察江南水稻与华北冬小麦、夏玉米怎样生长、成熟和收获。">
-  <title>观天知时 · 节气农田</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="field.css">
-  <link rel="stylesheet" href="learning.css">
-  <link rel="stylesheet" href="guide-settings.css">
-  <script src="model.js" defer></script>
-  <script src="weather.js" defer></script>
-  <script src="field.js" defer></script>
-  <script src="soundscape.js" defer></script>
-  <script src="app.js" defer></script>
-  <script src="guide-settings.js" defer></script>
+  <meta name="theme-color" content="#092338">
+  <title>观天知时 · 中国古代天文学与二十四节气</title>
+  <meta name="description" content="从芒种出发，循着日影、农田和北斗，探索中国古代天文学与二十四节气。">
+  <script>
+    // Retain bookmarked field views from before the introduction was added.
+    if (new URLSearchParams(location.search).has('term') || ['#experience', '#growth'].includes(location.hash)) {
+      location.replace('farm.html' + location.search + location.hash);
+    }
+  </script>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="journey.css">
+  <link rel="stylesheet" href="home.css">
 </head>
-<body>
-  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
-    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4c-8-1-15 2-15 9a6 6 0 0 0 6 6c7 0 10-7 9-15Z"/><path d="M4 21 16 9M8 17v-5m0 5h5"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></symbol>
-    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5C8 3 5 3 2 4v15c3-1 6-1 10 1 4-2 7-2 10-1V4c-3-1-6-1-10 1Zm0 0v15"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7Z"/></symbol>
-    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M16 5v14"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 6-7 11-7 11S5 16 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></symbol>
-    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
-    <symbol id="i-compare" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/><path d="M12 2v20"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
-    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 5m0 2v1"/></symbol>
-  </defs></svg>
-  <a class="skip-link" href="#experience">跳至农田体验</a>
-  <aside class="rail" aria-label="快捷导航">
-    <a class="seal" href="#" aria-label="观天知时首页"><span>观天</span><span>知时</span></a>
-    <div class="rail-line"></div>
-    <a class="rail-link active" href="#experience" aria-label="节气农田"><svg><use href="#i-leaf"/></svg><span>农田</span></a>
-    <a class="rail-link" id="rail-atlas-link" href="terms.html" aria-label="节气图鉴"><svg><use href="#i-book"/></svg><span>图鉴</span></a>
-    <a class="rail-link" id="rail-sky-link" href="sky.html" aria-label="星空探索"><svg><use href="#i-moon"/></svg><span>星空</span></a>
-    <a class="rail-link" href="photo.html" aria-label="拍照识星"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l2-3h4l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><circle cx="12" cy="13" r="3.5"/></svg><span>识星</span></a>
-  </aside>
-  <div class="page">
-    <header class="header">
-      <a class="brand" href="#"><strong>观天知时</strong></a>
-      <nav aria-label="页面导航"><a class="nav-active" href="#experience">节气农田</a><a id="nav-atlas-link" href="terms.html">节气图鉴</a><a id="nav-sky-link" href="sky.html">星空探索</a><a href="photo.html">拍照识星</a></nav>
-    </header>
-    <main>
-      <section class="intro" aria-labelledby="page-title">
-        <h1 id="page-title">节气农田</h1>
-        <div class="home-intro-actions">
-          <div class="intro-aside"><p>选江南或华北，拖动节气，看看同一时节两地种什么、忙什么。</p></div>
-          <button id="guide-settings-open" type="button" hidden aria-haspopup="dialog">AI 共用设置</button>
-        </div>
-      </section>
-      <section id="experience" class="experience" aria-label="节气农田互动体验">
-        <div class="farm-regions" role="group" aria-label="选择农区">
-          <button class="farm-region" type="button" data-region-choice="south" aria-pressed="true">
-            <span class="region-thumb" aria-hidden="true"></span><span class="region-copy"><strong>江南水田</strong><small>单季水稻</small></span>
-            <svg class="region-check" aria-hidden="true"><use href="#i-check"/></svg>
-          </button>
-          <button class="farm-region" type="button" data-region-choice="north" aria-pressed="false">
-            <span class="region-thumb" aria-hidden="true"></span><span class="region-copy"><strong>华北旱田</strong><small>冬小麦、夏玉米</small></span>
-            <svg class="region-check" aria-hidden="true"><use href="#i-check"/></svg>
-          </button>
-        </div>
-        <div class="field-console">
-          <div class="scrubber"><div class="scrub-caption"><label for="season-progress">选择节气 <span>立春</span></label><output id="scrub-readout" for="season-progress">芒种</output><span>大寒</span></div><input id="season-progress" type="range" min="0" max="23" step="0.01" value="8" aria-label="拖动节气进度，观察庄稼生长" aria-valuetext="芒种"></div>
-          <div class="timeline-actions">
-            <button id="open-compare" class="tool-chip" type="button"><svg><use href="#i-compare"/></svg><span>节气对比</span></button>
-            <button id="speed-toggle" class="tool-chip speed-chip" type="button" aria-label="切换播放速度">速度 1×</button>
-            <button id="autoplay" class="play-button" aria-pressed="false"><svg id="play-icon"><use href="#i-play"/></svg><span id="play-label">播放四季</span></button>
-          </div>
-        </div>
-        <div class="scene-stage">
-          <div class="scene" data-scene="summer" data-time-of-day="day" data-region="south">
-            <div class="landscape" id="landscape">
-              <canvas id="field-canvas" role="img" aria-label="随节气连续生长的江南稻田"></canvas>
-              <button id="inspect-field-crop" type="button" aria-haspopup="dialog" aria-label="点击田里的水稻，拉近观察它的生长">
-                <span class="crop-focus-hint" aria-hidden="true">观察作物</span>
-              </button>
-            </div>
-            <div class="scene-shade"></div>
-            <div class="scene-grain"></div>
-            <div class="scene-top">
-              <span class="chapter" id="scene-location">江南 · 单季水稻</span>
-              <div class="scene-tools">
-                <button id="soundscape-toggle" class="icon-button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-sound"/></svg><span>环境音</span></button>
-                <button class="icon-button" data-open="help" aria-label="查看操作说明" title="操作说明"><svg><use href="#i-help"/></svg></button>
-              </div>
-            </div>
-            <div class="scene-controls-bar">
-              <div class="sky-switch" role="group" aria-label="切换白天和夜晚">
-                <button data-time-mode="day" aria-pressed="true" title="观察白天的农田"><svg><use href="#i-sun"/></svg><span>白天</span></button>
-                <button data-time-mode="night" aria-pressed="false" title="观察夜晚的农田和星空"><svg><use href="#i-moon"/></svg><span>夜晚</span></button>
-              </div>
-              <div class="weather-switch" role="group" aria-label="模拟天气">
-                <span aria-hidden="true">天气</span>
-                <button data-weather-mode="auto" aria-pressed="true" title="随节气变换天气">自动</button><button data-weather-mode="clear" aria-pressed="false">晴</button><button data-weather-mode="rain" aria-pressed="false">雨</button><button data-weather-mode="snow" aria-pressed="false">雪</button>
-              </div>
-            </div>
-            <div class="term-copy" aria-live="polite">
-              <div class="term-kicker"><span id="term-season">夏季</span><span id="term-number">09 / 24</span></div>
-              <h2 id="term-name">芒种</h2>
-              <div class="term-facts"><span id="term-date">06.05–07</span><i></i><span>太阳黄经 <b id="term-longitude">75°</b></span></div>
-              <div class="term-divider"></div>
-              <p class="term-description" id="term-description"></p>
-              <p class="term-phenology" id="term-phenology"></p>
-            </div>
-            <div class="scene-note">
-              <div class="farm-note-heading"><span id="note-eyebrow">水稻</span><span id="weather-label" class="weather-label">田间雨景</span></div>
-              <strong id="farm-stage">移栽返青</strong>
-              <p id="scene-note">秧苗入田。</p>
-              <a class="text-link scene-sky-link" id="scene-sky-link" href="sky.html?term=8">看本节气星空 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              <div class="harvest-panel" id="harvest-panel" hidden>
-                <progress id="harvest-progress" max="1" value="0" aria-label="田间收割进度"></progress>
-                <button type="button" id="play-harvest">看一遍收割</button>
-              </div>
-            </div>
-          </div>
-          <section id="growth" class="growth-section" aria-labelledby="growth-title">
-            <h2 id="growth-title">一季稻的一生</h2>
-            <p id="growth-summary">从春日育秧到秋日收获。</p>
-            <div class="growth-track" id="growth-track"></div>
-          </section>
-        </div>
-        <div class="timeline-panel">
-          <div class="timeline-scroll" id="timeline-scroll"><div id="timeline" class="timeline" role="group" aria-label="选择二十四节气"></div></div>
-          <div class="timeline-bottom"><div class="seasons" aria-label="快速选择季节"><button data-season="0"><span class="season-dot spring-dot"></span>春</button><button data-season="8" class="selected"><span class="season-dot summer-dot"></span>夏</button><button data-season="16"><span class="season-dot autumn-dot"></span>秋</button><button data-season="21"><span class="season-dot winter-dot"></span>冬</button></div><div class="step-controls"><button id="previous" class="icon-button" aria-label="上一个节气"><svg class="reverse"><use href="#i-arrow"/></svg></button><span id="step-indicator">09 / 24</span><button id="next" class="icon-button" aria-label="下一个节气"><svg><use href="#i-arrow"/></svg></button></div></div>
-          <div class="field-moments"><strong>田间看点</strong><div id="field-moments"></div></div>
-          <p class="farm-scope">以江南单季稻作、华北部分地区的麦玉轮作为例。农时随地区、品种和天气变化，雨雪是情景演示。</p>
-        </div>
-      </section>
-      <section class="term-story"><div><h2><span id="story-term">芒种</span>，名字里藏着什么？</h2><blockquote class="classic-quote" id="story-classic"></blockquote></div><div><p id="story-meaning"></p><a class="text-link" id="term-read-link" href="terms.html?term=8">认识这个节气 <svg><use href="#i-arrow"/></svg></a></div></section>
-      <section class="wisdom"><div class="wisdom-symbol"><svg><use href="#i-sun"/></svg></div><div><h2>古人怎样用天象定农时？</h2><p>古人白日以圭表测影、夜晚观北斗斗柄与二十八宿，逐步认识时间与季节。<br class="desktop-break">二十四节气以太阳周年视运动为依据，而一方田里的播种与收获，还要顺应当地的气候、水土与作物。</p><button class="text-link" data-open="astronomy">了解古代天文与观象仪器 <svg><use href="#i-arrow"/></svg></button></div><div class="wisdom-mark" aria-hidden="true">时<br>序</div></section>
-    </main>
-    <footer><span>观天知时 <i>／</i> 中国古代天文学与二十四节气数字互动展示</span><button data-open="sources">内容依据与示意说明 <svg><use href="#i-arrow"/></svg></button></footer>
-  </div>
-  <dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-head"><span class="eyebrow" id="dialog-kicker">田间观察</span><button class="icon-button" id="close-dialog" aria-label="关闭弹窗"><svg><use href="#i-close"/></svg></button></div><h2 id="dialog-title"></h2><div id="dialog-body"></div></dialog>
-  <dialog id="guide-settings" aria-labelledby="guide-settings-title">
-    <div class="guide-heading">
-      <h2 id="guide-settings-title">共用 DeepSeek 密钥</h2>
-      <button id="guide-settings-close" type="button">关闭</button>
+<body class="home">
+  <header class="journey-header">
+    <a class="site-name" href="index.html" aria-label="观天知时首页">
+      <span class="site-seal" aria-hidden="true">观天<br>知时</span>观天知时
+    </a>
+    <nav aria-label="页面导航">
+      <a data-route="terms" href="terms.html?term=8">节气图鉴</a>
+      <a data-route="farm" href="farm.html?term=8">节气农田</a>
+      <a data-route="sky" href="sky.html?term=8">星空探索</a>
+      <a data-route="photo" href="photo.html?term=8">拍照识星</a>
+    </nav>
+  </header>
+  <main>
+    <div class="home-copy">
+      <p class="home-subject">中国古代天文学与二十四节气</p>
+      <h1>观天知时</h1>
+      <p class="home-question">古人怎样从日影与星辰中读懂农时？</p>
+      <a class="begin" href="terms.html?term=8">从芒种开始 <span aria-hidden="true">⟶</span></a>
     </div>
-    <form id="guide-settings-form">
-      <label for="guide-shared-key">DeepSeek API 密钥</label>
-      <input id="guide-shared-key" type="password" autocomplete="off" spellcheck="false" maxlength="128" required>
-      <button id="guide-settings-save" type="submit">保存共用密钥</button>
-    </form>
-    <p id="guide-config-status" role="status"></p>
-    <div id="guide-invite" hidden>
-      <label for="guide-invite-link">发给组员的图鉴链接</label>
-      <input id="guide-invite-link" type="text" readonly>
-      <button id="guide-invite-copy" type="button">复制共享链接</button>
-    </div>
-  </dialog>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <nav class="chapters" aria-label="探索主题">
+      <a href="terms.html?term=8#solar">
+        <span class="chapter-art sun" aria-hidden="true"></span>
+        <span><strong>观日知时</strong><small>量日影，辨节气</small></span>
+      </a>
+      <a href="farm.html?term=8">
+        <span class="chapter-art field" aria-hidden="true"></span>
+        <span><strong>应时而耕</strong><small>看江南插秧、华北收麦</small></span>
+      </a>
+      <a href="sky.html?term=8#dipper">
+        <span class="chapter-art dipper" aria-hidden="true"></span>
+        <span><strong>夜观星象</strong><small>寻北斗，认星官</small></span>
+      </a>
+    </nav>
+  </main>
 </body>
 </html>

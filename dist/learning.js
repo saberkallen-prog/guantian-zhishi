@@ -20,7 +20,9 @@
 
     // Each row of the illustration sheet contains one season's six terms.
     function motifPosition(index) {
-      return `${(index % 6) * 20}% ${Math.floor(index / 6) * 100 / 3}%`;
+      // Align the four hand-painted rows in almanac-motifs.webp.
+      const row = [3, 34.5, 66.7, 98][Math.floor(index / 6)];
+      return `${(index % 6) * 20}% ${row}%`;
     }
 
     catalog.innerHTML = Array.from({ length: 24 }, (_, index) => {
@@ -40,8 +42,15 @@
       }
       $('#article-season').textContent = `${term.season}季`;
       $('#article-longitude').textContent = `${term.longitude}°`;
-      $('#nav-sky-link').href = $('#rail-sky-link').href = `sky.html?term=${selected}`;
-      $('#article-farm').href = `index.html?term=${selected}`;
+      window.updateJourney(selected);
+      $('#article-farm').textContent = '去农田看' + term.name + ' →';
+      $('#field-question').textContent = term.name + '到了，南北田里各忙什么？';
+      const south = FarmModel.getFarmView(selected, 'south');
+      const north = FarmModel.getFarmView(selected, 'north');
+      $('#field-prompt').textContent = selected === 8
+        ? '江南水田正忙着插秧，华北麦田却已经开镰。切换两地，看看作物有何不同。'
+        : '江南水田：' + south.label + '。华北旱田：' + north.label + '。切换两地，比较同一节气的农事。';
+      $('#to-field').textContent = '走进' + term.name + '的农田 →';
       article.dataset.season = term.season;
       $('.term-library').dataset.filtered = String(filter !== 'all');
       $('#phenology-title').textContent = term.name + '三候';

@@ -1,0 +1,82 @@
+/* Shared masthead and chapter hand-offs. */
+.journey-header, .next-stop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.journey-header {
+  color: #283f37;
+  width: 92%;
+  max-width: 1380px;
+  margin: auto;
+  padding: 20px 0;
+  border-bottom: 1px solid #28483922;
+  font: 15px/1.5 "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+.journey-header a, .next-stop a { text-decoration: none; color: inherit; }
+.site-name {
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+  font: 600 25px/1.2 "STKaiti", "KaiTi", "Songti SC", serif;
+  letter-spacing: .14em;
+  white-space: nowrap;
+}
+.site-seal {
+  display: block;
+  background: #aa5137;
+  border: 1px solid #fff1cf;
+  outline: 1px solid #aa5137;
+  padding: 3px 3px 3px 4px;
+  border-radius: 3px;
+  letter-spacing: 1px;
+  font: 600 14px/1.08 "STKaiti", "KaiTi", serif;
+  color: #fff4d8;
+}
+.journey-header nav {
+  display: flex;
+  margin-left: auto;
+  gap: clamp(20px, 3.4vw, 60px);
+  letter-spacing: .07em;
+}
+.journey-header nav a { padding: 9px 0; position: relative; white-space: nowrap; }
+.journey-header nav a:hover { color: #97592e; }
+.journey-header [aria-current] { font-weight: 600; }
+.journey-header [aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 15% -3px;
+  height: 2px;
+  background: #b58446;
+}
+body .page { max-width: 1500px; margin: auto; padding-inline: 4%; }
+.next-stop {
+  margin: 28px 0;
+  padding: clamp(22px, 3vw, 38px);
+  color: #fff9e9;
+  background: linear-gradient(100deg, #092339ef, #09233999 66%, #09233955),
+              url("assets/guantian-landscape.png") center 49% / cover;
+  border-radius: 12px;
+}
+.next-stop h2 { font: 500 clamp(21px, 2vw, 29px)/1.45 var(--serif); margin: 0; }
+.next-stop p { margin: 9px 0 0; color: #f1e8d4; font-size: 14px; line-height: 1.8; }
+.next-stop a {
+  flex: none;
+  font-size: 15px;
+  color: #1c342f;
+  background: #f7e6bd;
+  padding: 12px 22px;
+  border-radius: 6px;
+}
+.next-stop a:hover { background: #fff3d6; }
+@media (max-width: 760px) {
+  .journey-header { flex-wrap: wrap; padding: 14px 0 10px; gap: 8px; font-size: 14px; }
+  .site-name { font-size: 22px; gap: 10px; }
+  .site-seal { font-size: 12px; }
+  .journey-header nav { width: 100%; order: 3; justify-content: space-between; gap: 4px; letter-spacing: 0; }
+  .next-stop { align-items: start; flex-direction: column; gap: 16px; }
+}
+@media (max-width: 355px) {
+  .journey-header { font-size: 13px; }
+}

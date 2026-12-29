@@ -10,7 +10,7 @@ const { createLocalSolver } = require('./server/local-solver.cjs');
 const { createSkySolver } = require('./server/skysolver.cjs');
 const { restartWithProxy } = require('./server/preview-network.cjs');
 const root = path.join(__dirname, 'dist');
-const types = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.webp':'image/webp', '.svg':'image/svg+xml', '.ttf':'font/ttf', '.wasm':'application/wasm', '.json':'application/json; charset=utf-8', '.md':'text/plain; charset=utf-8', '.txt':'text/plain; charset=utf-8', '.zip':'application/zip' };
+const types = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.png':'image/png', '.webp':'image/webp', '.svg':'image/svg+xml', '.ttf':'font/ttf', '.wasm':'application/wasm', '.json':'application/json; charset=utf-8', '.md':'text/plain; charset=utf-8', '.txt':'text/plain; charset=utf-8', '.zip':'application/zip' };
 
 function createServer(options = {}, share, shared = false) {
   const handleAstrometry = createAstrometry({ root: __dirname, ...options });
