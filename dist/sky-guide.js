@@ -1,7 +1,7 @@
 /* Selection-aware astronomy questions. Selecting a star never sends an AI request. */
 (()=>{'use strict';
   const $=s=>document.querySelector(s),A=window.AsterismModel(window.ChineseSkyData),M=window.SkyModel;
-  $('#object-description').after($('#sky-guide'));
+  $('#sky-model-actions').after($('#sky-guide'));
   const storage='guantian-sky-guide-v1',threads=new Map();let target=null,key='',pending=null;
   const form=$('#sky-guide-form'),input=$('#sky-guide-question'),log=$('#sky-guide-thread'),status=$('#sky-guide-status');
   const searchCheckbox=$('#sky-guide-web-search');

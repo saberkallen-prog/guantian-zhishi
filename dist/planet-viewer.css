@@ -1,0 +1,60 @@
+#sky-model-actions[hidden], #planet-dialog [hidden] { display: none; }
+#planet-open { color: #f4d99d; border-color: #a68e56; }
+#planet-open:hover { background: #edcc7b25; }
+#planet-sources { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+#planet-sources a { color: #ded0ab; text-decoration: underline; text-underline-offset: 4px; }
+#star-catalogue-id[hidden], #moon-phase-row[hidden], #sky-model-actions [hidden] { display: none; }
+
+#planet-dialog {
+  width: min(92vw, 720px);
+  max-width: none;
+  max-height: 92dvh;
+  padding: 20px;
+  background: #101c27;
+  color: #eaece7;
+  border: 1px solid #617075;
+}
+.planet-dialog-header, #planet-view-controls {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.planet-dialog-header { justify-content: space-between; margin-bottom: 14px; }
+.planet-dialog-header h2 { margin: 0; font-size: clamp(23px, 4vw, 34px); color: #f1d69c; }
+.planet-preview {
+  position: relative;
+  height: clamp(180px, 43dvh, 430px);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff12;
+  background: #070d15;
+  border-radius: 8px;
+}
+#planet-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+#planet-canvas:active { cursor: grabbing; }
+#planet-canvas:focus-visible { outline: 2px solid #e8c77d; outline-offset: -3px; }
+#planet-viewer-status { padding: 12px; text-align: center; color: #d4dfe1; }
+#planet-view-controls { flex-wrap: wrap; margin: 12px 0 0; border: 0; padding: 0; }
+#planet-view-controls span, #planet-dialog .note { color: #b6c3c7; }
+#planet-view-controls span { font-size: 12px; }
+#planet-dialog button { border-color: #7a8d91; padding: 6px 12px; }
+#planet-dialog button:hover { background: #ffffff18; }
+#planet-dialog button[aria-pressed="true"] { color: #101c27; background: #e8c77d; }
+#star-compare-labels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  text-align: center;
+  margin-top: 8px;
+}
+#star-sun-marker {
+  position: absolute;
+  top: 50%;
+  left: 25%;
+  transform: translate(-50%, -50%);
+  line-height: 1;
+  color: #e8c77d;
+  pointer-events: none;
+}
+#planet-dialog p:last-child { margin-bottom: 0; }
